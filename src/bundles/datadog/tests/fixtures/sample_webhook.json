@@ -1,0 +1,6 @@
+{
+  "bundle": "datadog",
+  "delivery_id": "dlv-datadog-001",
+  "event": "metric.anomaly",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

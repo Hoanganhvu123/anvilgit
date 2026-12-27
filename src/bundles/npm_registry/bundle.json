@@ -1,0 +1,26 @@
+{
+  "id": "npm_registry",
+  "name": "npm Registry",
+  "category": "registry",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://registry.npmjs.org",
+  "protocols": [
+    "https",
+    "tarball"
+  ],
+  "supported_events": [
+    "package.published",
+    "dist_tag.updated"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_NPM_REGISTRY_",
+  "entrypoint": "provider:NpmRegistryProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "registry.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

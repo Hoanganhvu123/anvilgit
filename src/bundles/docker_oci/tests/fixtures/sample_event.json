@@ -1,0 +1,9 @@
+{
+  "bundle": "docker_oci",
+  "event_type": "manifest.pushed",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

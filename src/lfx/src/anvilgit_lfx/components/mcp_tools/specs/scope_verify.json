@@ -1,0 +1,12 @@
+{
+  "node_id": "mcp_tools.scope_verify",
+  "category": "mcp_tools",
+  "display_name": "ScopeVerify",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

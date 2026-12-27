@@ -1,0 +1,6 @@
+{
+  "category": "performance",
+  "suite": "smart_http_refs",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

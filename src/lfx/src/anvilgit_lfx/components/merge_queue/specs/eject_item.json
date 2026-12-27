@@ -1,0 +1,12 @@
+{
+  "node_id": "merge_queue.eject_item",
+  "category": "merge_queue",
+  "display_name": "EjectItem",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

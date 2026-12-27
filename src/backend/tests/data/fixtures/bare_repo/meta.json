@@ -1,0 +1,5 @@
+{
+  "fixture": "bare_repo",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

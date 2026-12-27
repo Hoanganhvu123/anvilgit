@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_oci.cosign_check",
+  "category": "registry_oci",
+  "display_name": "CosignCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

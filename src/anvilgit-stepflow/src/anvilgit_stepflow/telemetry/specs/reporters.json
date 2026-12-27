@@ -1,0 +1,5 @@
+{
+  "component": "telemetry.reporters",
+  "version": "1.0.0",
+  "enabled": true
+}

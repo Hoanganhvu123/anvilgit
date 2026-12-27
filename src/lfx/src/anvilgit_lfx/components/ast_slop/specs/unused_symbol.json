@@ -1,0 +1,12 @@
+{
+  "node_id": "ast_slop.unused_symbol",
+  "category": "ast_slop",
+  "display_name": "UnusedSymbol",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

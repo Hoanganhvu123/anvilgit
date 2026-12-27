@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_pypi.wheel_verify",
+  "category": "registry_pypi",
+  "display_name": "WheelVerify",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

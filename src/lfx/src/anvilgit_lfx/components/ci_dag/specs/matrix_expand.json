@@ -1,0 +1,12 @@
+{
+  "node_id": "ci_dag.matrix_expand",
+  "category": "ci_dag",
+  "display_name": "MatrixExpand",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

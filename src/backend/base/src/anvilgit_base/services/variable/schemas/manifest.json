@@ -1,0 +1,22 @@
+{
+  "service": "variable",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "env_merge",
+    "prefix_guard",
+    "freeze_tag"
+  ],
+  "states": [
+    "unset",
+    "inherited",
+    "overridden",
+    "frozen"
+  ],
+  "metrics": [
+    "vars_resolved",
+    "masked_hits",
+    "scope_miss"
+  ],
+  "version": "1.0.0"
+}

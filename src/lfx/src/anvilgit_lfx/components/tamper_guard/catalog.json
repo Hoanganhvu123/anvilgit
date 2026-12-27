@@ -1,0 +1,15 @@
+{
+  "category": "tamper_guard",
+  "description": "Test assertion tampering detection nodes",
+  "nodes": [
+    "assert_removed",
+    "assert_weakened",
+    "skip_added",
+    "xfail_added",
+    "snapshot_rewritten",
+    "mock_overuse",
+    "exit_zero_hack",
+    "tamper_report"
+  ],
+  "version": "1.0.0"
+}

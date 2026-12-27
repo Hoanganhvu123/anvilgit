@@ -1,0 +1,12 @@
+{
+  "node_id": "worktrees.lease_renew",
+  "category": "worktrees",
+  "display_name": "LeaseRenew",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

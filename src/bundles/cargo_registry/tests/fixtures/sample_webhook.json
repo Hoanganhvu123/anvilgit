@@ -1,0 +1,6 @@
+{
+  "bundle": "cargo_registry",
+  "delivery_id": "dlv-cargo_registry-001",
+  "event": "crate.published",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

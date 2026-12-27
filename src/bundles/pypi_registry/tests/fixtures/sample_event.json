@@ -1,0 +1,9 @@
+{
+  "bundle": "pypi_registry",
+  "event_type": "wheel.uploaded",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

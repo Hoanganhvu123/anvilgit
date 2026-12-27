@@ -1,0 +1,26 @@
+{
+  "id": "fly_machines",
+  "name": "Fly Machines",
+  "category": "sandbox",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.machines.dev/v1",
+  "protocols": [
+    "https",
+    "wg"
+  ],
+  "supported_events": [
+    "machine.started",
+    "machine.stopped"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_FLY_MACHINES_",
+  "entrypoint": "provider:FlyMachinesProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "sandbox.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

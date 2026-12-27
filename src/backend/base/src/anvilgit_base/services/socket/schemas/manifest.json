@@ -1,0 +1,22 @@
+{
+  "service": "socket",
+  "subpackage": "schemas",
+  "layer": "realtime",
+  "capabilities": [
+    "sse_stream",
+    "topic_auth",
+    "heartbeat"
+  ],
+  "states": [
+    "connecting",
+    "open",
+    "draining",
+    "closed"
+  ],
+  "metrics": [
+    "connections",
+    "frames_sent",
+    "drops"
+  ],
+  "version": "1.0.0"
+}

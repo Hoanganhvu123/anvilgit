@@ -1,0 +1,13 @@
+{
+  "package": "executor",
+  "description": "Local sequential, parallel asyncio, and dry-run DAG executors",
+  "modules": [
+    "runner",
+    "async_pool",
+    "dry_run",
+    "cancel_token",
+    "retry_policy",
+    "checkpoints"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "trivy",
+  "delivery_id": "dlv-trivy-001",
+  "event": "image.scanned",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

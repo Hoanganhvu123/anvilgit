@@ -1,0 +1,26 @@
+{
+  "id": "aws_s3",
+  "name": "AWS S3",
+  "category": "storage",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://s3.amazonaws.com",
+  "protocols": [
+    "https",
+    "s3"
+  ],
+  "supported_events": [
+    "object.put",
+    "lifecycle.expired"
+  ],
+  "auth_scheme": "sigv4",
+  "env_prefix": "ANVILGIT_BUNDLE_AWS_S3_",
+  "entrypoint": "provider:AwsS3Provider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "storage.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "service": "database",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "sqlite_wal",
+    "postgres_async",
+    "savepoint"
+  ],
+  "states": [
+    "idle",
+    "active",
+    "committed",
+    "rolled_back"
+  ],
+  "metrics": [
+    "query_ms",
+    "pool_checked_out",
+    "tx_retry"
+  ],
+  "version": "1.0.0"
+}

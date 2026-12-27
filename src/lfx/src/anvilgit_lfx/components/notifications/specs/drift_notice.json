@@ -1,0 +1,12 @@
+{
+  "node_id": "notifications.drift_notice",
+  "category": "notifications",
+  "display_name": "DriftNotice",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

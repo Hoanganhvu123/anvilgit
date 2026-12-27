@@ -1,0 +1,15 @@
+{
+  "package": "workflow",
+  "description": "High-level workflow orchestrator across DAG stages",
+  "subpackages": [
+    "builder",
+    "compiler",
+    "runner",
+    "checkpoints",
+    "branching",
+    "fanout",
+    "guards",
+    "events"
+  ],
+  "version": "1.0.0"
+}

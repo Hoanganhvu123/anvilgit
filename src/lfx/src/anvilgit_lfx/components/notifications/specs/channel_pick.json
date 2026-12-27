@@ -1,0 +1,12 @@
+{
+  "node_id": "notifications.channel_pick",
+  "category": "notifications",
+  "display_name": "ChannelPick",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

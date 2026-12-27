@@ -1,0 +1,40 @@
+# Reference OSS clones (never commit nested .git trees)
+reference/repos/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Local data & secrets
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.local
+.runtime.env
+/data/
+/git_storage/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

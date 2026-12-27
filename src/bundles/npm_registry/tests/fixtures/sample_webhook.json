@@ -1,0 +1,6 @@
+{
+  "bundle": "npm_registry",
+  "delivery_id": "dlv-npm_registry-001",
+  "event": "package.published",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

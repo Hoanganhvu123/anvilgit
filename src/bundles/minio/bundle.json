@@ -1,0 +1,26 @@
+{
+  "id": "minio",
+  "name": "MinIO",
+  "category": "storage",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:9000",
+  "protocols": [
+    "https",
+    "s3"
+  ],
+  "supported_events": [
+    "object.put",
+    "bucket.health"
+  ],
+  "auth_scheme": "sigv4",
+  "env_prefix": "ANVILGIT_BUNDLE_MINIO_",
+  "entrypoint": "provider:MinioProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "storage.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

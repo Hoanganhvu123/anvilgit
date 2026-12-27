@@ -1,0 +1,26 @@
+{
+  "id": "claude_code",
+  "name": "Claude Code",
+  "category": "agent",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.anthropic.com/v1",
+  "protocols": [
+    "https",
+    "mcp"
+  ],
+  "supported_events": [
+    "session.started",
+    "trail.submitted"
+  ],
+  "auth_scheme": "api_key_header",
+  "env_prefix": "ANVILGIT_BUNDLE_CLAUDE_CODE_",
+  "entrypoint": "provider:ClaudeCodeProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "agent.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

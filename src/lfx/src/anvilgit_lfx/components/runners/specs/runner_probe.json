@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.runner_probe",
+  "category": "runners",
+  "display_name": "RunnerProbe",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

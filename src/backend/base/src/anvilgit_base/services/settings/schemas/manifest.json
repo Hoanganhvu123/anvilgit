@@ -1,0 +1,22 @@
+{
+  "service": "settings",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "schema_check",
+    "hot_reload",
+    "diff_view"
+  ],
+  "states": [
+    "default",
+    "overridden",
+    "validated",
+    "locked"
+  ],
+  "metrics": [
+    "overrides_active",
+    "reloads",
+    "validation_err"
+  ],
+  "version": "1.0.0"
+}

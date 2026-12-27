@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_oci.layer_index",
+  "category": "registry_oci",
+  "display_name": "LayerIndex",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

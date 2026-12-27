@@ -1,0 +1,6 @@
+{
+  "bundle": "docker_oci",
+  "delivery_id": "dlv-docker_oci-001",
+  "event": "manifest.pushed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

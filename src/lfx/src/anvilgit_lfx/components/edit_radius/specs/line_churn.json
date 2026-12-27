@@ -1,0 +1,12 @@
+{
+  "node_id": "edit_radius.line_churn",
+  "category": "edit_radius",
+  "display_name": "LineChurn",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

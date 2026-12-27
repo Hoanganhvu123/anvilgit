@@ -1,0 +1,15 @@
+{
+  "package": "memory",
+  "description": "Commit-bound memory graph helper primitives",
+  "subpackages": [
+    "nodes",
+    "edges",
+    "sessions",
+    "prompts",
+    "traces",
+    "rebase",
+    "queries",
+    "retention"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "category": "network",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.tailscale.com/api/v2",
+  "protocols": [
+    "https",
+    "wg"
+  ],
+  "supported_events": [
+    "device.authorized",
+    "acl.synced"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_TAILSCALE_",
+  "entrypoint": "provider:TailscaleProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "network.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "gitea",
+  "delivery_id": "dlv-gitea-001",
+  "event": "push",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

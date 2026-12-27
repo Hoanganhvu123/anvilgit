@@ -1,0 +1,26 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "category": "cloud",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.cloudflare.com/client/v4",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "worker.deployed",
+    "zone.purged"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_CLOUDFLARE_",
+  "entrypoint": "provider:CloudflareProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "cloud.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

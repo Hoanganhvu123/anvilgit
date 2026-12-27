@@ -1,0 +1,12 @@
+{
+  "node_id": "secret_scan.allowlist_check",
+  "category": "secret_scan",
+  "display_name": "AllowlistCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

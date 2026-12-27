@@ -1,0 +1,12 @@
+{
+  "node_id": "secret_scan.diff_scan",
+  "category": "secret_scan",
+  "display_name": "DiffScan",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pypi_registry",
+  "name": "PyPI Registry",
+  "category": "registry",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://upload.pypi.org/legacy",
+  "protocols": [
+    "https",
+    "simple"
+  ],
+  "supported_events": [
+    "wheel.uploaded",
+    "release.yanked"
+  ],
+  "auth_scheme": "api_token",
+  "env_prefix": "ANVILGIT_BUNDLE_PYPI_REGISTRY_",
+  "entrypoint": "provider:PypiRegistryProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "registry.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

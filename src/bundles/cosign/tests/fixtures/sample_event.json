@@ -1,0 +1,9 @@
+{
+  "bundle": "cosign",
+  "event_type": "signature.verified",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

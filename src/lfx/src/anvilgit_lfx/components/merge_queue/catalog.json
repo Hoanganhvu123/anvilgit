@@ -1,0 +1,15 @@
+{
+  "category": "merge_queue",
+  "description": "Speculative batch merge queue nodes",
+  "nodes": [
+    "enqueue_trail",
+    "build_batch",
+    "assign_lane",
+    "promote_ff",
+    "eject_item",
+    "priority_sort",
+    "queue_pause",
+    "lane_status"
+  ],
+  "version": "1.0.0"
+}

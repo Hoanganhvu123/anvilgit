@@ -1,0 +1,12 @@
+{
+  "node_id": "stacked_diffs.layer_reorder",
+  "category": "stacked_diffs",
+  "display_name": "LayerReorder",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "codex",
+  "name": "Codex CLI",
+  "category": "agent",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.codex.local/v1",
+  "protocols": [
+    "https",
+    "mcp"
+  ],
+  "supported_events": [
+    "task.completed",
+    "diff.emitted"
+  ],
+  "auth_scheme": "api_key_header",
+  "env_prefix": "ANVILGIT_BUNDLE_CODEX_",
+  "entrypoint": "provider:CodexProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "agent.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

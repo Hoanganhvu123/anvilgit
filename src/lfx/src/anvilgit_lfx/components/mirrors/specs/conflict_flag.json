@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.conflict_flag",
+  "category": "mirrors",
+  "display_name": "ConflictFlag",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

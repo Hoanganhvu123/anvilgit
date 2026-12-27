@@ -1,0 +1,11 @@
+{
+  "package": "planners",
+  "description": "Selective stack-vs-queue execution planners",
+  "modules": [
+    "stack_fast",
+    "queue_full",
+    "bisect_plan",
+    "cache_plan"
+  ],
+  "version": "1.0.0"
+}

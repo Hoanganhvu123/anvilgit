@@ -1,0 +1,26 @@
+{
+  "id": "radicle",
+  "name": "Radicle",
+  "category": "vcs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://seed.radicle.local",
+  "protocols": [
+    "git",
+    "p2p"
+  ],
+  "supported_events": [
+    "cob.updated",
+    "ref.replicated"
+  ],
+  "auth_scheme": "ed25519_key",
+  "env_prefix": "ANVILGIT_BUNDLE_RADICLE_",
+  "entrypoint": "provider:RadicleProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "vcs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

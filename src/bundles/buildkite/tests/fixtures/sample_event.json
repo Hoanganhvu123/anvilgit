@@ -1,0 +1,9 @@
+{
+  "bundle": "buildkite",
+  "event_type": "build.running",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

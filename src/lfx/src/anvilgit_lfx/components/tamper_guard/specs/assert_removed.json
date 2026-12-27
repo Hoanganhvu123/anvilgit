@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.assert_removed",
+  "category": "tamper_guard",
+  "display_name": "AssertRemoved",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

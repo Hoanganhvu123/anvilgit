@@ -1,0 +1,6 @@
+{
+  "bundle": "playwright_e2e",
+  "delivery_id": "dlv-playwright_e2e-001",
+  "event": "e2e.passed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

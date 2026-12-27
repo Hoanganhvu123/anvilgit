@@ -1,0 +1,26 @@
+{
+  "id": "saml",
+  "name": "SAML 2.0",
+  "category": "identity",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://sso.local/saml2",
+  "protocols": [
+    "https",
+    "xml"
+  ],
+  "supported_events": [
+    "assertion.verified",
+    "metadata.updated"
+  ],
+  "auth_scheme": "x509_cert",
+  "env_prefix": "ANVILGIT_BUNDLE_SAML_",
+  "entrypoint": "provider:SamlProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "identity.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

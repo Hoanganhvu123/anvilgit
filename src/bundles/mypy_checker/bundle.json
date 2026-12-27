@@ -1,0 +1,26 @@
+{
+  "id": "mypy_checker",
+  "name": "mypy Checker",
+  "category": "quality",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "local",
+    "json"
+  ],
+  "supported_events": [
+    "types.clean",
+    "types.failed"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_MYPY_CHECKER_",
+  "entrypoint": "provider:MypyCheckerProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "quality.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "package": "logging",
+  "description": "High-level correlation-aware logging setup",
+  "subpackages": [
+    "setup",
+    "context",
+    "json_fmt",
+    "console",
+    "rotation",
+    "sampling",
+    "metrics",
+    "guards"
+  ],
+  "version": "1.0.0"
+}

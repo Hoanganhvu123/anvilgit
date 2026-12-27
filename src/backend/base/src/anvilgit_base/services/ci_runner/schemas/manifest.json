@@ -1,0 +1,23 @@
+{
+  "service": "ci_runner",
+  "subpackage": "schemas",
+  "layer": "ci",
+  "capabilities": [
+    "stack_fast",
+    "queue_full",
+    "lease_renew"
+  ],
+  "states": [
+    "queued",
+    "leased",
+    "running",
+    "passed",
+    "failed"
+  ],
+  "metrics": [
+    "jobs_leased",
+    "queue_wait_ms",
+    "runner_idle"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,23 @@
+{
+  "service": "bisect",
+  "subpackage": "schemas",
+  "layer": "merge",
+  "capabilities": [
+    "binary_split",
+    "midpoint_pick",
+    "culprit_eject"
+  ],
+  "states": [
+    "queued",
+    "splitting",
+    "testing_half",
+    "isolated",
+    "inconclusive"
+  ],
+  "metrics": [
+    "bisect_runs",
+    "culprits_found",
+    "steps_avg"
+  ],
+  "version": "1.0.0"
+}

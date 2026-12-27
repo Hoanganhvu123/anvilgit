@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.pull_fetch",
+  "category": "mirrors",
+  "display_name": "PullFetch",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

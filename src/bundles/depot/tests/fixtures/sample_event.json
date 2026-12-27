@@ -1,0 +1,9 @@
+{
+  "bundle": "depot",
+  "event_type": "build.cached",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

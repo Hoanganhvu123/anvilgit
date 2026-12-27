@@ -1,0 +1,9 @@
+{
+  "bundle": "cursor_origin",
+  "event_type": "patch.ready",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

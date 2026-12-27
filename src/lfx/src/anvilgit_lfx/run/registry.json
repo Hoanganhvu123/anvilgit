@@ -1,0 +1,15 @@
+{
+  "package": "run",
+  "description": "One-shot runner entrypoints for headless execution",
+  "subpackages": [
+    "local",
+    "batch",
+    "dry_run",
+    "resume",
+    "artifacts",
+    "exit_map",
+    "profiles",
+    "summary"
+  ],
+  "version": "1.0.0"
+}

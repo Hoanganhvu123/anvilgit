@@ -1,0 +1,21 @@
+{
+  "service": "analytics",
+  "subpackage": "schemas",
+  "layer": "review",
+  "capabilities": [
+    "slop_cohort",
+    "mttr_series",
+    "radius_dist"
+  ],
+  "states": [
+    "raw",
+    "aggregating",
+    "materialized"
+  ],
+  "metrics": [
+    "rollups_built",
+    "cohort_rows",
+    "stale_slices"
+  ],
+  "version": "1.0.0"
+}

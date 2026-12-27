@@ -1,0 +1,12 @@
+{
+  "node_id": "branch_policy.size_cap",
+  "category": "branch_policy",
+  "display_name": "SizeCap",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

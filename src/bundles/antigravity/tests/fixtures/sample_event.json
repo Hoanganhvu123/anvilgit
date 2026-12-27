@@ -1,0 +1,9 @@
+{
+  "bundle": "antigravity",
+  "event_type": "swarm.handoff",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

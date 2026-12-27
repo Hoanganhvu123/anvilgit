@@ -1,0 +1,27 @@
+{
+  "id": "opentelemetry",
+  "name": "OpenTelemetry",
+  "category": "obs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:4317",
+  "protocols": [
+    "otlp",
+    "grpc",
+    "https"
+  ],
+  "supported_events": [
+    "span.exported",
+    "trace.linked"
+  ],
+  "auth_scheme": "none_local",
+  "env_prefix": "ANVILGIT_BUNDLE_OPENTELEMETRY_",
+  "entrypoint": "provider:OpentelemetryProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "obs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "cloudflare_tunnel",
+  "delivery_id": "dlv-cloudflare_tunnel-001",
+  "event": "tunnel.healthy",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

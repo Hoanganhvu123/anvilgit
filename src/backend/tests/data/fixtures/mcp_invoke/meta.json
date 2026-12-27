@@ -1,0 +1,5 @@
+{
+  "fixture": "mcp_invoke",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

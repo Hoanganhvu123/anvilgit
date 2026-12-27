@@ -1,0 +1,5 @@
+{
+  "component": "evaluators.bisect_confidence",
+  "version": "1.0.0",
+  "enabled": true
+}

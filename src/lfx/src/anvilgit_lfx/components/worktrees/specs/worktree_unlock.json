@@ -1,0 +1,12 @@
+{
+  "node_id": "worktrees.worktree_unlock",
+  "category": "worktrees",
+  "display_name": "WorktreeUnlock",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

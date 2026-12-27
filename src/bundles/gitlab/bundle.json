@@ -1,0 +1,28 @@
+{
+  "id": "gitlab",
+  "name": "GitLab",
+  "category": "scm",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://gitlab.com/api/v4",
+  "protocols": [
+    "https",
+    "git",
+    "webhook"
+  ],
+  "supported_events": [
+    "push",
+    "merge_request",
+    "pipeline"
+  ],
+  "auth_scheme": "pat_bearer",
+  "env_prefix": "ANVILGIT_BUNDLE_GITLAB_",
+  "entrypoint": "provider:GitlabProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "scm.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

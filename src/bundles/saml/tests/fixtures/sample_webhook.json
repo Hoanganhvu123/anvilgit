@@ -1,0 +1,6 @@
+{
+  "bundle": "saml",
+  "delivery_id": "dlv-saml-001",
+  "event": "assertion.verified",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

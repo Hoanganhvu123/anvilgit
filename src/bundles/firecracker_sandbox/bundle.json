@@ -1,0 +1,26 @@
+{
+  "id": "firecracker_sandbox",
+  "name": "Firecracker MicroVM",
+  "category": "sandbox",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8935",
+  "protocols": [
+    "unix",
+    "vsock"
+  ],
+  "supported_events": [
+    "vm.booted",
+    "vm.destroyed"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_FIRECRACKER_SANDBOX_",
+  "entrypoint": "provider:FirecrackerSandboxProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "sandbox.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.log_stream",
+  "category": "runners",
+  "display_name": "LogStream",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

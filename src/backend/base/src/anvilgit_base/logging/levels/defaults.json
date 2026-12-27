@@ -1,0 +1,8 @@
+{
+  "domain": "logging",
+  "submodule": "levels",
+  "version": "1.0.0",
+  "enabled": true,
+  "max_retries": 3,
+  "timeout_ms": 5000
+}

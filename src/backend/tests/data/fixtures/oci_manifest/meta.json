@@ -1,0 +1,5 @@
+{
+  "fixture": "oci_manifest",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

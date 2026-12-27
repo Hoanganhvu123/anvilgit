@@ -1,0 +1,15 @@
+{
+  "package": "services",
+  "description": "Minimal service locator abstractions inside lfx",
+  "subpackages": [
+    "locator",
+    "cache",
+    "storage",
+    "telemetry",
+    "tracing",
+    "settings",
+    "secrets",
+    "events"
+  ],
+  "version": "1.0.0"
+}

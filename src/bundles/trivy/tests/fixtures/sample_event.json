@@ -1,0 +1,9 @@
+{
+  "bundle": "trivy",
+  "event_type": "image.scanned",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

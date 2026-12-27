@@ -1,0 +1,22 @@
+{
+  "service": "memory_graph",
+  "subpackage": "schemas",
+  "layer": "agent",
+  "capabilities": [
+    "sha_binding",
+    "prompt_hash",
+    "rebase_carry"
+  ],
+  "states": [
+    "unlinked",
+    "indexed",
+    "verified",
+    "archived"
+  ],
+  "metrics": [
+    "nodes_total",
+    "edges_total",
+    "lineage_hops"
+  ],
+  "version": "1.0.0"
+}

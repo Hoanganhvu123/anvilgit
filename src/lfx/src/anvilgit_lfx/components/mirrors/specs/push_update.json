@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.push_update",
+  "category": "mirrors",
+  "display_name": "PushUpdate",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

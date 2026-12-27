@@ -1,0 +1,26 @@
+{
+  "id": "depot",
+  "name": "Depot",
+  "category": "ci",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.depot.dev",
+  "protocols": [
+    "https",
+    "grpc"
+  ],
+  "supported_events": [
+    "build.cached",
+    "image.pushed"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_DEPOT_",
+  "entrypoint": "provider:DepotProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "ci.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

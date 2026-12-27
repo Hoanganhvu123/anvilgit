@@ -1,0 +1,26 @@
+{
+  "id": "pagerduty",
+  "name": "PagerDuty",
+  "category": "notify",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://events.pagerduty.com/v2",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "incident.triggered",
+    "incident.resolved"
+  ],
+  "auth_scheme": "routing_key",
+  "env_prefix": "ANVILGIT_BUNDLE_PAGERDUTY_",
+  "entrypoint": "provider:PagerdutyProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "notify.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

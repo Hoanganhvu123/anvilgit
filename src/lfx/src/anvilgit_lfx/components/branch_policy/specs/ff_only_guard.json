@@ -1,0 +1,12 @@
+{
+  "node_id": "branch_policy.ff_only_guard",
+  "category": "branch_policy",
+  "display_name": "FfOnlyGuard",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

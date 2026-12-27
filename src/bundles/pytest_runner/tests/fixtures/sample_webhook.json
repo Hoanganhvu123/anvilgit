@@ -1,0 +1,6 @@
+{
+  "bundle": "pytest_runner",
+  "delivery_id": "dlv-pytest_runner-001",
+  "event": "suite.passed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

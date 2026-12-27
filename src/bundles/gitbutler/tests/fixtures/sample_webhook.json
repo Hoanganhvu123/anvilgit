@@ -1,0 +1,6 @@
+{
+  "bundle": "gitbutler",
+  "delivery_id": "dlv-gitbutler-001",
+  "event": "lane.updated",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

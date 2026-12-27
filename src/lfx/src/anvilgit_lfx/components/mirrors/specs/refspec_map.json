@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.refspec_map",
+  "category": "mirrors",
+  "display_name": "RefspecMap",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

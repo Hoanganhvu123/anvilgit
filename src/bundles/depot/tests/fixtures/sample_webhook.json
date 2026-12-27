@@ -1,0 +1,6 @@
+{
+  "bundle": "depot",
+  "delivery_id": "dlv-depot-001",
+  "event": "build.cached",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

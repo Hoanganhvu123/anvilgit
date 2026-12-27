@@ -1,0 +1,26 @@
+{
+  "id": "gitleaks",
+  "name": "Gitleaks",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "local",
+    "sarif"
+  ],
+  "supported_events": [
+    "secret.detected",
+    "push.blocked"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_GITLEAKS_",
+  "entrypoint": "provider:GitleaksProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "service": "trails",
+  "subpackage": "schemas",
+  "layer": "review",
+  "capabilities": [
+    "ast_slop",
+    "tamper_diff",
+    "radius_budget"
+  ],
+  "states": [
+    "draft",
+    "evaluating",
+    "approved",
+    "blocked",
+    "merged"
+  ],
+  "metrics": [
+    "trails_open",
+    "tamper_blocks",
+    "rubric_avg"
+  ],
+  "version": "1.0.0"
+}

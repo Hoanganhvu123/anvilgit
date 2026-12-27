@@ -1,0 +1,15 @@
+{
+  "package": "cli",
+  "description": "Standalone lfx executor CLI commands for local DAG runs",
+  "subpackages": [
+    "commands",
+    "formatters",
+    "prompts",
+    "options",
+    "profiles",
+    "output",
+    "exit_codes",
+    "completion"
+  ],
+  "version": "1.0.0"
+}

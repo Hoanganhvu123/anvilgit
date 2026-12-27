@@ -1,0 +1,9 @@
+{
+  "bundle": "firecracker_sandbox",
+  "event_type": "vm.booted",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

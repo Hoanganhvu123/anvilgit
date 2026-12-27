@@ -1,0 +1,26 @@
+{
+  "id": "pytest_runner",
+  "name": "Pytest Runner",
+  "category": "test",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "local",
+    "junit"
+  ],
+  "supported_events": [
+    "suite.passed",
+    "assert.tampered"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_PYTEST_RUNNER_",
+  "entrypoint": "provider:PytestRunnerProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "test.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

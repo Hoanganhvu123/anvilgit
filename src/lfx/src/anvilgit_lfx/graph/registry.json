@@ -1,0 +1,15 @@
+{
+  "package": "graph",
+  "description": "DAG representation, cycle guards, and topological plans",
+  "subpackages": [
+    "model",
+    "topology",
+    "cycles",
+    "layers",
+    "critical",
+    "slices",
+    "viz",
+    "diff"
+  ],
+  "version": "1.0.0"
+}

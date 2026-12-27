@@ -1,0 +1,9 @@
+{
+  "bundle": "redis",
+  "event_type": "cache.evicted",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

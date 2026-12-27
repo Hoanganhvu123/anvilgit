@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SQLite WAL Bundle Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "default": "sqlite:///anvilgit.db"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 15
+    },
+    "auth_scheme": {
+      "type": "string",
+      "const": "local_file"
+    },
+    "credential_env": {
+      "type": "string",
+      "default": "ANVILGIT_BUNDLE_SQLITE_CREDENTIAL"
+    }
+  },
+  "required": [
+    "endpoint",
+    "auth_scheme"
+  ]
+}

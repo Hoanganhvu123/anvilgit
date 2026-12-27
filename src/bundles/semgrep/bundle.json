@@ -1,0 +1,26 @@
+{
+  "id": "semgrep",
+  "name": "Semgrep",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://semgrep.dev/api/v1",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "rule.matched",
+    "diff.audited"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_SEMGREP_",
+  "entrypoint": "provider:SemgrepProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

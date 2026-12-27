@@ -1,0 +1,15 @@
+{
+  "category": "registry_pypi",
+  "description": "PyPI simple index artifact nodes",
+  "nodes": [
+    "wheel_verify",
+    "sdist_verify",
+    "metadata_read",
+    "index_render",
+    "version_pin",
+    "yank_release",
+    "sha256_check",
+    "publish_pkg"
+  ],
+  "version": "1.0.0"
+}

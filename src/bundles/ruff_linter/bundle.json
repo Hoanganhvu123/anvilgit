@@ -1,0 +1,26 @@
+{
+  "id": "ruff_linter",
+  "name": "Ruff Linter",
+  "category": "quality",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "local",
+    "sarif"
+  ],
+  "supported_events": [
+    "lint.clean",
+    "lint.failed"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_RUFF_LINTER_",
+  "entrypoint": "provider:RuffLinterProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "quality.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

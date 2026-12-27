@@ -1,0 +1,15 @@
+{
+  "package": "config",
+  "description": "Runtime configuration layering for executor nodes",
+  "subpackages": [
+    "defaults",
+    "loaders",
+    "merge",
+    "profiles",
+    "schemas",
+    "sources",
+    "validators",
+    "env"
+  ],
+  "version": "1.0.0"
+}

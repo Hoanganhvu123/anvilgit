@@ -1,0 +1,6 @@
+{
+  "bundle": "cloudflare",
+  "delivery_id": "dlv-cloudflare-001",
+  "event": "worker.deployed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

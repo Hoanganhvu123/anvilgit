@@ -1,0 +1,22 @@
+{
+  "service": "billing_quota",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "runner_mins",
+    "storage_cap",
+    "seat_limit"
+  ],
+  "states": [
+    "within_limit",
+    "warning",
+    "throttled",
+    "blocked"
+  ],
+  "metrics": [
+    "quota_checks",
+    "soft_alerts",
+    "hard_blocks"
+  ],
+  "version": "1.0.0"
+}

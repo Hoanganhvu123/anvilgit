@@ -1,0 +1,26 @@
+{
+  "id": "k8s_runner",
+  "name": "Kubernetes Runner",
+  "category": "sandbox",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://kubernetes.default.svc",
+  "protocols": [
+    "https",
+    "k8s"
+  ],
+  "supported_events": [
+    "pod.scheduled",
+    "pod.completed"
+  ],
+  "auth_scheme": "service_account",
+  "env_prefix": "ANVILGIT_BUNDLE_K8S_RUNNER_",
+  "entrypoint": "provider:K8sRunnerProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "sandbox.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

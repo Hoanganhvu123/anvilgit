@@ -1,0 +1,15 @@
+{
+  "category": "mirrors",
+  "description": "Bidirectional remote mirror sync nodes",
+  "nodes": [
+    "remote_probe",
+    "refspec_map",
+    "pull_fetch",
+    "push_update",
+    "drift_detect",
+    "conflict_flag",
+    "rate_throttle",
+    "sync_report"
+  ],
+  "version": "1.0.0"
+}

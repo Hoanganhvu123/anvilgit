@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_oci.digest_verify",
+  "category": "registry_oci",
+  "display_name": "DigestVerify",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,5 @@
+{
+  "fixture": "smart_http",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "git_ops.tag_create",
+  "category": "git_ops",
+  "display_name": "TagCreate",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

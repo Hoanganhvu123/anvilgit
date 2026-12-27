@@ -1,0 +1,9 @@
+{
+  "bundle": "jujutsu",
+  "event_type": "change_id.created",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

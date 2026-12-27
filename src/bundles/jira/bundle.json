@@ -1,0 +1,26 @@
+{
+  "id": "jira",
+  "name": "Jira",
+  "category": "planning",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://jira.local/rest/api/3",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "issue.transitioned",
+    "sprint.closed"
+  ],
+  "auth_scheme": "basic_token",
+  "env_prefix": "ANVILGIT_BUNDLE_JIRA_",
+  "entrypoint": "provider:JiraProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "planning.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

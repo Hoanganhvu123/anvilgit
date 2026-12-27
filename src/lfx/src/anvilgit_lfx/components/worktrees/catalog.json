@@ -1,0 +1,15 @@
+{
+  "category": "worktrees",
+  "description": "Parallel agent worktree lifecycle nodes",
+  "nodes": [
+    "worktree_create",
+    "worktree_lock",
+    "worktree_unlock",
+    "worktree_status",
+    "worktree_prune",
+    "lease_renew",
+    "conflict_probe",
+    "stale_reap"
+  ],
+  "version": "1.0.0"
+}

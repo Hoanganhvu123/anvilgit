@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.heartbeat_send",
+  "category": "runners",
+  "display_name": "HeartbeatSend",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

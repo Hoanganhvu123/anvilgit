@@ -1,0 +1,26 @@
+{
+  "id": "bors_queue",
+  "name": "bors-ng Queue",
+  "category": "vcs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "batch.started",
+    "batch.bisected"
+  ],
+  "auth_scheme": "hmac_signed",
+  "env_prefix": "ANVILGIT_BUNDLE_BORS_QUEUE_",
+  "entrypoint": "provider:BorsQueueProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "vcs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

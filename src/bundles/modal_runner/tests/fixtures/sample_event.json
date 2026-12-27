@@ -1,0 +1,9 @@
+{
+  "bundle": "modal_runner",
+  "event_type": "container.spawned",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "bundle": "gitleaks",
+  "event_type": "secret.detected",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

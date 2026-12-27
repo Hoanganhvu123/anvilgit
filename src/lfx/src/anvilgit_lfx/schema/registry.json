@@ -1,0 +1,15 @@
+{
+  "package": "schema",
+  "description": "Canonical lightweight schemas for runtime exchange",
+  "subpackages": [
+    "message",
+    "artifact",
+    "trail",
+    "stack",
+    "batch",
+    "bisect",
+    "pipeline",
+    "event"
+  ],
+  "version": "1.0.0"
+}

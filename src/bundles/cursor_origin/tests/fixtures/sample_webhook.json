@@ -1,0 +1,6 @@
+{
+  "bundle": "cursor_origin",
+  "delivery_id": "dlv-cursor_origin-001",
+  "event": "patch.ready",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

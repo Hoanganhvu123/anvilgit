@@ -1,0 +1,6 @@
+{
+  "bundle": "rustfs",
+  "delivery_id": "dlv-rustfs-001",
+  "event": "blob.written",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

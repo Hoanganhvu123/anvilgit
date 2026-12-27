@@ -1,0 +1,6 @@
+{
+  "category": "test_migrations",
+  "suite": "schema_head",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

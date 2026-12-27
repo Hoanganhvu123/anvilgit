@@ -1,0 +1,26 @@
+{
+  "id": "gitbutler",
+  "name": "GitButler",
+  "category": "vcs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/git",
+  "protocols": [
+    "git",
+    "local"
+  ],
+  "supported_events": [
+    "lane.updated",
+    "oplog.snapshot"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_GITBUTLER_",
+  "entrypoint": "provider:GitbutlerProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "vcs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

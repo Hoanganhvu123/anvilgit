@@ -1,0 +1,12 @@
+{
+  "node_id": "worktrees.stale_reap",
+  "category": "worktrees",
+  "display_name": "StaleReap",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

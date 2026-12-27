@@ -1,0 +1,6 @@
+{
+  "bundle": "pagerduty",
+  "delivery_id": "dlv-pagerduty-001",
+  "event": "incident.triggered",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "turborepo",
+  "name": "Turborepo",
+  "category": "build",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://turbo.local/v8",
+  "protocols": [
+    "https",
+    "tar"
+  ],
+  "supported_events": [
+    "artifact.hit",
+    "task.finished"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_TURBOREPO_",
+  "entrypoint": "provider:TurborepoProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "build.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

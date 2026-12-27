@@ -1,0 +1,6 @@
+{
+  "bundle": "prometheus",
+  "delivery_id": "dlv-prometheus-001",
+  "event": "scrape.ok",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

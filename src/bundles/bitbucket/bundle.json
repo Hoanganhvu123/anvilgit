@@ -1,0 +1,27 @@
+{
+  "id": "bitbucket",
+  "name": "Bitbucket",
+  "category": "scm",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.bitbucket.org/2.0",
+  "protocols": [
+    "https",
+    "git",
+    "webhook"
+  ],
+  "supported_events": [
+    "repo:push",
+    "pullrequest:created"
+  ],
+  "auth_scheme": "oauth2_bearer",
+  "env_prefix": "ANVILGIT_BUNDLE_BITBUCKET_",
+  "entrypoint": "provider:BitbucketProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "scm.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

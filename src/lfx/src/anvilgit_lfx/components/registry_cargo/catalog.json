@@ -1,0 +1,15 @@
+{
+  "category": "registry_cargo",
+  "description": "Cargo crate registry helper nodes",
+  "nodes": [
+    "crate_unpack",
+    "toml_validate",
+    "checksum_calc",
+    "sparse_index",
+    "yank_crate",
+    "feature_audit",
+    "license_check",
+    "publish_crate"
+  ],
+  "version": "1.0.0"
+}

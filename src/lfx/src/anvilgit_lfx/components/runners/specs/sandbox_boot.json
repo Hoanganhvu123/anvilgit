@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.sandbox_boot",
+  "category": "runners",
+  "display_name": "SandboxBoot",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

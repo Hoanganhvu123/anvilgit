@@ -1,0 +1,6 @@
+{
+  "bundle": "modal_runner",
+  "delivery_id": "dlv-modal_runner-001",
+  "event": "container.spawned",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

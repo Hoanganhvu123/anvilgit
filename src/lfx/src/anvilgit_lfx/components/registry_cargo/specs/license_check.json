@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_cargo.license_check",
+  "category": "registry_cargo",
+  "display_name": "LicenseCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

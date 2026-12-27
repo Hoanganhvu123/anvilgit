@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_npm.semver_guard",
+  "category": "registry_npm",
+  "display_name": "SemverGuard",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

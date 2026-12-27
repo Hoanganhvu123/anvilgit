@@ -1,0 +1,6 @@
+{
+  "bundle": "snyk",
+  "delivery_id": "dlv-snyk-001",
+  "event": "vuln.detected",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

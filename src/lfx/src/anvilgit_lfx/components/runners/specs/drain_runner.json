@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.drain_runner",
+  "category": "runners",
+  "display_name": "DrainRunner",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

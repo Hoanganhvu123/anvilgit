@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.sync_report",
+  "category": "mirrors",
+  "display_name": "SyncReport",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

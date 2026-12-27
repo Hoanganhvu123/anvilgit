@@ -1,0 +1,12 @@
+{
+  "node_id": "bisect.bisect_summary",
+  "category": "bisect",
+  "display_name": "BisectSummary",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

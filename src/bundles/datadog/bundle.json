@@ -1,0 +1,26 @@
+{
+  "id": "datadog",
+  "name": "Datadog",
+  "category": "obs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.datadoghq.com/api/v2",
+  "protocols": [
+    "https",
+    "otlp"
+  ],
+  "supported_events": [
+    "metric.anomaly",
+    "monitor.alert"
+  ],
+  "auth_scheme": "api_key_header",
+  "env_prefix": "ANVILGIT_BUNDLE_DATADOG_",
+  "entrypoint": "provider:DatadogProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "obs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

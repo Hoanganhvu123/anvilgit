@@ -1,0 +1,15 @@
+{
+  "category": "runners",
+  "description": "Ephemeral CI runner leasing and health nodes",
+  "nodes": [
+    "lease_acquire",
+    "lease_release",
+    "heartbeat_send",
+    "drain_runner",
+    "quota_check",
+    "sandbox_boot",
+    "log_stream",
+    "runner_probe"
+  ],
+  "version": "1.0.0"
+}

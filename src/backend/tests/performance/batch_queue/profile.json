@@ -1,0 +1,6 @@
+{
+  "category": "performance",
+  "suite": "batch_queue",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

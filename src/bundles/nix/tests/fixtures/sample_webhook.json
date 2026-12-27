@@ -1,0 +1,6 @@
+{
+  "bundle": "nix",
+  "delivery_id": "dlv-nix-001",
+  "event": "derivation.built",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

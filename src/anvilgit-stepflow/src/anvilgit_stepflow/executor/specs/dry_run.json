@@ -1,0 +1,5 @@
+{
+  "component": "executor.dry_run",
+  "version": "1.0.0",
+  "enabled": true
+}

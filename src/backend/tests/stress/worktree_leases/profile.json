@@ -1,0 +1,6 @@
+{
+  "category": "stress",
+  "suite": "worktree_leases",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

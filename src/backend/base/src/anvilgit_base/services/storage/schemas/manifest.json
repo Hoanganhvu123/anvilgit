@@ -1,0 +1,22 @@
+{
+  "service": "storage",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "local_fs",
+    "s3_compatible",
+    "sha256_etag"
+  ],
+  "states": [
+    "uploading",
+    "stored",
+    "verified",
+    "expired"
+  ],
+  "metrics": [
+    "bytes_written",
+    "bytes_read",
+    "checksum_err"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "webhooks.delivery_log",
+  "category": "webhooks",
+  "display_name": "DeliveryLog",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,22 @@
+"""Workflow action node wrapping `BitbucketProvider`."""
+
+from __future__ import annotations
+
+from ..provider import BitbucketProvider
+
+
+class BitbucketActionNode:
+    """Executes structured actions against Bitbucket."""
+
+    node_id = "bundle.bitbucket.action"
+
+    def __init__(self, provider: BitbucketProvider | None = None) -> None:
+        self.provider = provider or BitbucketProvider()
+
+    def execute(self, action: str, path: str = "") -> dict[str, object]:
+        return {
+            "node_id": self.node_id,
+            "action": action,
+            "target": self.provider.build_url(path),
+            "ready": self.provider.probe_ready()["ready"],
+        }

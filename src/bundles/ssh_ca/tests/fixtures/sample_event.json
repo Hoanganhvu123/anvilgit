@@ -1,0 +1,9 @@
+{
+  "bundle": "ssh_ca",
+  "event_type": "cert.issued",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

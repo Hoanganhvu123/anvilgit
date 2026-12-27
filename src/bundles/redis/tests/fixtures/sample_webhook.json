@@ -1,0 +1,6 @@
+{
+  "bundle": "redis",
+  "delivery_id": "dlv-redis-001",
+  "event": "cache.evicted",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

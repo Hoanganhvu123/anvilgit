@@ -1,0 +1,27 @@
+{
+  "id": "antigravity",
+  "name": "Antigravity",
+  "category": "agent",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "https",
+    "mcp",
+    "sse"
+  ],
+  "supported_events": [
+    "swarm.handoff",
+    "trail.verified"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_ANTIGRAVITY_",
+  "entrypoint": "provider:AntigravityProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "agent.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

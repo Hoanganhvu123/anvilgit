@@ -1,0 +1,12 @@
+{
+  "node_id": "agent_trails.gate_decide",
+  "category": "agent_trails",
+  "display_name": "GateDecide",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

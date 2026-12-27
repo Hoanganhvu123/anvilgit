@@ -1,0 +1,12 @@
+{
+  "node_id": "stacked_diffs.stack_split",
+  "category": "stacked_diffs",
+  "display_name": "StackSplit",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

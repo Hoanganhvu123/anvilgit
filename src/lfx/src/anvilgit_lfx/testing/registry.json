@@ -1,0 +1,15 @@
+{
+  "package": "testing",
+  "description": "Deterministic test harness and fake node builders",
+  "subpackages": [
+    "harness",
+    "fakes",
+    "fixtures",
+    "assertions",
+    "snapshots",
+    "clocks",
+    "transports",
+    "runners"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "smart_http.slug_guard",
+  "category": "smart_http",
+  "display_name": "SlugGuard",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

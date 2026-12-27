@@ -1,0 +1,23 @@
+{
+  "service": "jobs",
+  "subpackage": "schemas",
+  "layer": "async",
+  "capabilities": [
+    "idempotent_key",
+    "retry_backoff",
+    "dead_letter"
+  ],
+  "states": [
+    "pending",
+    "running",
+    "succeeded",
+    "failed",
+    "cancelled"
+  ],
+  "metrics": [
+    "jobs_enqueued",
+    "jobs_done",
+    "dlq_size"
+  ],
+  "version": "1.0.0"
+}

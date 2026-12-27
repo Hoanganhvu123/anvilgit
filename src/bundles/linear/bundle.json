@@ -1,0 +1,27 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "category": "planning",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.linear.app/graphql",
+  "protocols": [
+    "https",
+    "graphql",
+    "webhook"
+  ],
+  "supported_events": [
+    "issue.updated",
+    "cycle.changed"
+  ],
+  "auth_scheme": "api_key_header",
+  "env_prefix": "ANVILGIT_BUNDLE_LINEAR_",
+  "entrypoint": "provider:LinearProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "planning.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

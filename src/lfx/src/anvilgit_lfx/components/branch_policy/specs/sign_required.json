@@ -1,0 +1,12 @@
+{
+  "node_id": "branch_policy.sign_required",
+  "category": "branch_policy",
+  "display_name": "SignRequired",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

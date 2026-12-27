@@ -1,0 +1,21 @@
+{
+  "service": "telemetry",
+  "subpackage": "schemas",
+  "layer": "obs",
+  "capabilities": [
+    "counter_vec",
+    "histogram",
+    "label_guard"
+  ],
+  "states": [
+    "collecting",
+    "flushing",
+    "paused"
+  ],
+  "metrics": [
+    "samples_emitted",
+    "scrapes",
+    "dropped"
+  ],
+  "version": "1.0.0"
+}

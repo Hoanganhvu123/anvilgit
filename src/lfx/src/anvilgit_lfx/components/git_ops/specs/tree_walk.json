@@ -1,0 +1,12 @@
+{
+  "node_id": "git_ops.tree_walk",
+  "category": "git_ops",
+  "display_name": "TreeWalk",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

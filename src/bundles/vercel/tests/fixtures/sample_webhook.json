@@ -1,0 +1,6 @@
+{
+  "bundle": "vercel",
+  "delivery_id": "dlv-vercel-001",
+  "event": "deployment.created",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

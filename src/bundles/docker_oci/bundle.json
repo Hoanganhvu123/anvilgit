@@ -1,0 +1,26 @@
+{
+  "id": "docker_oci",
+  "name": "Docker OCI",
+  "category": "registry",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://registry.local/v2",
+  "protocols": [
+    "https",
+    "oci"
+  ],
+  "supported_events": [
+    "manifest.pushed",
+    "manifest.deleted"
+  ],
+  "auth_scheme": "basic_token",
+  "env_prefix": "ANVILGIT_BUNDLE_DOCKER_OCI_",
+  "entrypoint": "provider:DockerOciProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "registry.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

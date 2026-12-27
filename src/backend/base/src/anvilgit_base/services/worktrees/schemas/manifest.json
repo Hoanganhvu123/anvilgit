@@ -1,0 +1,23 @@
+{
+  "service": "worktrees",
+  "subpackage": "schemas",
+  "layer": "vcs",
+  "capabilities": [
+    "agent_lease",
+    "conflict_probe",
+    "auto_prune"
+  ],
+  "states": [
+    "creating",
+    "active",
+    "locked",
+    "stale",
+    "pruned"
+  ],
+  "metrics": [
+    "active_trees",
+    "locks_held",
+    "pruned_count"
+  ],
+  "version": "1.0.0"
+}

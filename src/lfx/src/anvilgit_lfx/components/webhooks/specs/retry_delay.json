@@ -1,0 +1,12 @@
+{
+  "node_id": "webhooks.retry_delay",
+  "category": "webhooks",
+  "display_name": "RetryDelay",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

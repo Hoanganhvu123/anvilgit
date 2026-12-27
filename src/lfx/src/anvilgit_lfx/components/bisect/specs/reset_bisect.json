@@ -1,0 +1,12 @@
+{
+  "node_id": "bisect.reset_bisect",
+  "category": "bisect",
+  "display_name": "ResetBisect",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

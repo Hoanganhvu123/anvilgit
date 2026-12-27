@@ -1,0 +1,6 @@
+{
+  "bundle": "sqlite",
+  "delivery_id": "dlv-sqlite-001",
+  "event": "checkpoint.wal",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "opentelemetry",
+  "delivery_id": "dlv-opentelemetry-001",
+  "event": "span.exported",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

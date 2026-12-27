@@ -1,0 +1,22 @@
+{
+  "service": "plugins",
+  "subpackage": "schemas",
+  "layer": "ext",
+  "capabilities": [
+    "manifest_v1",
+    "cap_sandbox",
+    "version_pin"
+  ],
+  "states": [
+    "discovered",
+    "validated",
+    "active",
+    "disabled"
+  ],
+  "metrics": [
+    "loaded",
+    "rejected",
+    "hook_calls"
+  ],
+  "version": "1.0.0"
+}

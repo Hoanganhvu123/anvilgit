@@ -1,0 +1,12 @@
+{
+  "node_id": "notifications.bisect_alert",
+  "category": "notifications",
+  "display_name": "BisectAlert",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

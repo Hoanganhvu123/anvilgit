@@ -1,0 +1,6 @@
+{
+  "bundle": "tailscale",
+  "delivery_id": "dlv-tailscale-001",
+  "event": "device.authorized",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

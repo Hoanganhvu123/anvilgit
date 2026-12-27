@@ -1,0 +1,6 @@
+{
+  "bundle": "biome_formatter",
+  "delivery_id": "dlv-biome_formatter-001",
+  "event": "format.clean",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

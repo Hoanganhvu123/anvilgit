@@ -1,0 +1,12 @@
+{
+  "node_id": "notifications.send_stub",
+  "category": "notifications",
+  "display_name": "SendStub",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

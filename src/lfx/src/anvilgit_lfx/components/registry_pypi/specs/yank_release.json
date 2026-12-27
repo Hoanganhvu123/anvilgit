@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_pypi.yank_release",
+  "category": "registry_pypi",
+  "display_name": "YankRelease",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

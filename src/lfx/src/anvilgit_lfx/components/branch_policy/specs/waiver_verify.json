@@ -1,0 +1,12 @@
+{
+  "node_id": "branch_policy.waiver_verify",
+  "category": "branch_policy",
+  "display_name": "WaiverVerify",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

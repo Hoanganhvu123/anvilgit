@@ -1,0 +1,22 @@
+{
+  "service": "tracing",
+  "subpackage": "schemas",
+  "layer": "obs",
+  "capabilities": [
+    "w3c_traceparent",
+    "span_links",
+    "batch_export"
+  ],
+  "states": [
+    "recording",
+    "sampled",
+    "exported",
+    "dropped"
+  ],
+  "metrics": [
+    "spans_started",
+    "spans_exported",
+    "trace_errors"
+  ],
+  "version": "1.0.0"
+}

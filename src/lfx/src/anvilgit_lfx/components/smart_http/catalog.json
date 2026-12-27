@@ -1,0 +1,15 @@
+{
+  "category": "smart_http",
+  "description": "Smart HTTP wire protocol helper nodes",
+  "nodes": [
+    "info_refs",
+    "upload_pack",
+    "receive_pack",
+    "pkt_encode",
+    "pkt_decode",
+    "capability_pick",
+    "sideband_split",
+    "slug_guard"
+  ],
+  "version": "1.0.0"
+}

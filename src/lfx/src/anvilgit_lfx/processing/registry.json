@@ -1,0 +1,15 @@
+{
+  "package": "processing",
+  "description": "Diff parsing, hunk slicing, and AST token helpers",
+  "subpackages": [
+    "diffs",
+    "hunks",
+    "tokens",
+    "ast_scan",
+    "entropy",
+    "chunking",
+    "dedupe",
+    "stats"
+  ],
+  "version": "1.0.0"
+}

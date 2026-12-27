@@ -1,0 +1,26 @@
+{
+  "id": "cursor_origin",
+  "name": "Cursor Origin",
+  "category": "agent",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.cursor.local/v1",
+  "protocols": [
+    "https",
+    "mcp"
+  ],
+  "supported_events": [
+    "patch.ready",
+    "context.bound"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_CURSOR_ORIGIN_",
+  "entrypoint": "provider:CursorOriginProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "agent.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

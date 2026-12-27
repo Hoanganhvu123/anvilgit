@@ -1,0 +1,26 @@
+{
+  "id": "prometheus",
+  "name": "Prometheus",
+  "category": "obs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:9090/api/v1",
+  "protocols": [
+    "https",
+    "promql"
+  ],
+  "supported_events": [
+    "scrape.ok",
+    "alert.firing"
+  ],
+  "auth_scheme": "none_local",
+  "env_prefix": "ANVILGIT_BUNDLE_PROMETHEUS_",
+  "entrypoint": "provider:PrometheusProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "obs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

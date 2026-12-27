@@ -1,0 +1,15 @@
+{
+  "package": "serialization",
+  "description": "Deterministic JSON and content-hash serializers",
+  "subpackages": [
+    "canonical",
+    "encoders",
+    "decoders",
+    "hashes",
+    "dates",
+    "decimals",
+    "enums",
+    "compat"
+  ],
+  "version": "1.0.0"
+}

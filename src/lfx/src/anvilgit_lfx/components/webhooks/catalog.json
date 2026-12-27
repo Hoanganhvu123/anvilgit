@@ -1,0 +1,15 @@
+{
+  "category": "webhooks",
+  "description": "SSRF-hardened HMAC webhook nodes",
+  "nodes": [
+    "ssrf_screen",
+    "hmac_sign",
+    "hmac_verify",
+    "header_build",
+    "retry_delay",
+    "dlq_route",
+    "event_filter",
+    "delivery_log"
+  ],
+  "version": "1.0.0"
+}

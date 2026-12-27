@@ -1,0 +1,6 @@
+{
+  "bundle": "e2b_sandbox",
+  "delivery_id": "dlv-e2b_sandbox-001",
+  "event": "sandbox.started",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

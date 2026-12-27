@@ -1,0 +1,9 @@
+{
+  "bundle": "fly_machines",
+  "event_type": "machine.started",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

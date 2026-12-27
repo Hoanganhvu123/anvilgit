@@ -1,0 +1,9 @@
+{
+  "bundle": "snyk",
+  "event_type": "vuln.detected",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

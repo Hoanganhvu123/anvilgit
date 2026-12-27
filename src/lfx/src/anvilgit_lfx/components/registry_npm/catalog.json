@@ -1,0 +1,15 @@
+{
+  "category": "registry_npm",
+  "description": "npm scoped tarball registry nodes",
+  "nodes": [
+    "tarball_pack",
+    "integrity_sri",
+    "package_json_ok",
+    "dist_tag_set",
+    "semver_guard",
+    "unpublish_check",
+    "audit_deps",
+    "publish_npm"
+  ],
+  "version": "1.0.0"
+}

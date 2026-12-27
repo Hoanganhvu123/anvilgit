@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_npm.tarball_pack",
+  "category": "registry_npm",
+  "display_name": "TarballPack",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,22 @@
+{
+  "service": "auth",
+  "subpackage": "schemas",
+  "layer": "identity",
+  "capabilities": [
+    "jwt_hs256",
+    "api_key_sha256",
+    "jti_blacklist"
+  ],
+  "states": [
+    "anonymous",
+    "authenticated",
+    "revoked",
+    "expired"
+  ],
+  "metrics": [
+    "login_ok",
+    "token_revoked",
+    "api_key_auth"
+  ],
+  "version": "1.0.0"
+}

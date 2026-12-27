@@ -1,0 +1,12 @@
+{
+  "node_id": "git_ops.repo_init",
+  "category": "git_ops",
+  "display_name": "RepoInit",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

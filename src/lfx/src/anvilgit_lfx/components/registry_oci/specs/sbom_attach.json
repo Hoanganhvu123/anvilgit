@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_oci.sbom_attach",
+  "category": "registry_oci",
+  "display_name": "SbomAttach",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

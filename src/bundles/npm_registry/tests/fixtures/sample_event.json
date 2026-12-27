@@ -1,0 +1,9 @@
+{
+  "bundle": "npm_registry",
+  "event_type": "package.published",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

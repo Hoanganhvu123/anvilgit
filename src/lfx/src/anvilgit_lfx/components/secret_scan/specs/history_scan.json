@@ -1,0 +1,12 @@
+{
+  "node_id": "secret_scan.history_scan",
+  "category": "secret_scan",
+  "display_name": "HistoryScan",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.snapshot_rewritten",
+  "category": "tamper_guard",
+  "display_name": "SnapshotRewritten",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,9 @@
+{
+  "bundle": "codex",
+  "event_type": "task.completed",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.tamper_report",
+  "category": "tamper_guard",
+  "display_name": "TamperReport",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

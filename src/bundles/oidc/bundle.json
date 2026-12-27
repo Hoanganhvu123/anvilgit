@@ -1,0 +1,26 @@
+{
+  "id": "oidc",
+  "name": "OIDC Provider",
+  "category": "identity",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://idp.local/.well-known",
+  "protocols": [
+    "https",
+    "oidc"
+  ],
+  "supported_events": [
+    "user.authenticated",
+    "jwks.rotated"
+  ],
+  "auth_scheme": "oauth2_pkce",
+  "env_prefix": "ANVILGIT_BUNDLE_OIDC_",
+  "entrypoint": "provider:OidcProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "identity.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

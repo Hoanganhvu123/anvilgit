@@ -1,0 +1,15 @@
+{
+  "category": "git_ops",
+  "description": "Bare repository and ref manipulation nodes",
+  "nodes": [
+    "repo_init",
+    "ref_lookup",
+    "commit_read",
+    "tree_walk",
+    "blob_fetch",
+    "tag_create",
+    "branch_diff",
+    "gc_trigger"
+  ],
+  "version": "1.0.0"
+}

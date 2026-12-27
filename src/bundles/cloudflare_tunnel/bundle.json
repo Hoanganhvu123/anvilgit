@@ -1,0 +1,26 @@
+{
+  "id": "cloudflare_tunnel",
+  "name": "Cloudflare Tunnel",
+  "category": "network",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.cloudflare.com/client/v4",
+  "protocols": [
+    "https",
+    "quic"
+  ],
+  "supported_events": [
+    "tunnel.healthy",
+    "route.updated"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_CLOUDFLARE_TUNNEL_",
+  "entrypoint": "provider:CloudflareTunnelProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "network.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

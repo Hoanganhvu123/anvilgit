@@ -1,0 +1,6 @@
+{
+  "bundle": "ruff_linter",
+  "delivery_id": "dlv-ruff_linter-001",
+  "event": "lint.clean",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

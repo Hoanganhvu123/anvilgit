@@ -1,0 +1,5 @@
+{
+  "fixture": "webhook_hmac",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

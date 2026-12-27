@@ -1,0 +1,22 @@
+{
+  "service": "search",
+  "subpackage": "schemas",
+  "layer": "discovery",
+  "capabilities": [
+    "trigram_idx",
+    "symbol_lookup",
+    "change_id_find"
+  ],
+  "states": [
+    "dirty",
+    "indexing",
+    "ready",
+    "compacting"
+  ],
+  "metrics": [
+    "index_docs",
+    "query_count",
+    "p95_ms"
+  ],
+  "version": "1.0.0"
+}

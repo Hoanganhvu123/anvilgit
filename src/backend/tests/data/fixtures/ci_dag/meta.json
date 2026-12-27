@@ -1,0 +1,5 @@
+{
+  "fixture": "ci_dag",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

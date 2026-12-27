@@ -1,0 +1,12 @@
+{
+  "node_id": "smart_http.info_refs",
+  "category": "smart_http",
+  "display_name": "InfoRefs",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

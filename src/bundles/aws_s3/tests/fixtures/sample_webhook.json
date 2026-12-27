@@ -1,0 +1,6 @@
+{
+  "bundle": "aws_s3",
+  "delivery_id": "dlv-aws_s3-001",
+  "event": "object.put",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

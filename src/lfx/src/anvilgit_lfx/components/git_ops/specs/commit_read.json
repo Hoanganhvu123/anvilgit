@@ -1,0 +1,12 @@
+{
+  "node_id": "git_ops.commit_read",
+  "category": "git_ops",
+  "display_name": "CommitRead",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

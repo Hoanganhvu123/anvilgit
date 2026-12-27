@@ -1,0 +1,26 @@
+{
+  "id": "ssh_ca",
+  "name": "SSH CA",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://ca.local/ssh",
+  "protocols": [
+    "ssh",
+    "https"
+  ],
+  "supported_events": [
+    "cert.issued",
+    "cert.revoked"
+  ],
+  "auth_scheme": "mtls_cert",
+  "env_prefix": "ANVILGIT_BUNDLE_SSH_CA_",
+  "entrypoint": "provider:SshCaProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

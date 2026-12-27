@@ -1,0 +1,26 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "category": "obs",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://sentry.io/api/0",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "error.regressed",
+    "release.created"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_SENTRY_",
+  "entrypoint": "provider:SentryProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "obs.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

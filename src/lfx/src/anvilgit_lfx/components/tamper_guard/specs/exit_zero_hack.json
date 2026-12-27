@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.exit_zero_hack",
+  "category": "tamper_guard",
+  "display_name": "ExitZeroHack",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,9 @@
+{
+  "bundle": "gitbutler",
+  "event_type": "lane.updated",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

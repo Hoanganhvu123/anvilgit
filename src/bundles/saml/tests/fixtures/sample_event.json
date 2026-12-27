@@ -1,0 +1,9 @@
+{
+  "bundle": "saml",
+  "event_type": "assertion.verified",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

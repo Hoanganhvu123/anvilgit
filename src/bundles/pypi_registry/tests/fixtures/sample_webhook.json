@@ -1,0 +1,6 @@
+{
+  "bundle": "pypi_registry",
+  "delivery_id": "dlv-pypi_registry-001",
+  "event": "wheel.uploaded",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

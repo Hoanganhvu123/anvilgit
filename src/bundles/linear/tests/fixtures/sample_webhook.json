@@ -1,0 +1,6 @@
+{
+  "bundle": "linear",
+  "delivery_id": "dlv-linear-001",
+  "event": "issue.updated",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

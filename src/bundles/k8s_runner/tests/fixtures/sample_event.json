@@ -1,0 +1,9 @@
+{
+  "bundle": "k8s_runner",
+  "event_type": "pod.scheduled",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

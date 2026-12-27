@@ -1,0 +1,12 @@
+{
+  "node_id": "secret_scan.entropy_calc",
+  "category": "secret_scan",
+  "display_name": "EntropyCalc",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

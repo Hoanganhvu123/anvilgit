@@ -1,0 +1,6 @@
+{
+  "bundle": "turborepo",
+  "delivery_id": "dlv-turborepo-001",
+  "event": "artifact.hit",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

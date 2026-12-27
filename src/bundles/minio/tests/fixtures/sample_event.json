@@ -1,0 +1,9 @@
+{
+  "bundle": "minio",
+  "event_type": "object.put",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

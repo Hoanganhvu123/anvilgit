@@ -1,0 +1,12 @@
+{
+  "node_id": "ci_dag.build_edges",
+  "category": "ci_dag",
+  "display_name": "BuildEdges",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

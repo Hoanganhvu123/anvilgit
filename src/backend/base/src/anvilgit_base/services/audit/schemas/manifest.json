@@ -1,0 +1,22 @@
+{
+  "service": "audit",
+  "subpackage": "schemas",
+  "layer": "security",
+  "capabilities": [
+    "sha256_chain",
+    "append_only",
+    "chain_verify"
+  ],
+  "states": [
+    "pending",
+    "chained",
+    "verified",
+    "corrupted"
+  ],
+  "metrics": [
+    "events_appended",
+    "chain_checks",
+    "tamper_alerts"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "audit_chain.retention_plan",
+  "category": "audit_chain",
+  "display_name": "RetentionPlan",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

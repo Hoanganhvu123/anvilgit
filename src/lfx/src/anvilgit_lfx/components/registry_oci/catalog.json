@@ -1,0 +1,15 @@
+{
+  "category": "registry_oci",
+  "description": "OCI container image manifest nodes",
+  "nodes": [
+    "manifest_parse",
+    "digest_verify",
+    "layer_index",
+    "tag_mutate",
+    "sbom_attach",
+    "cosign_check",
+    "gc_untagged",
+    "push_manifest"
+  ],
+  "version": "1.0.0"
+}

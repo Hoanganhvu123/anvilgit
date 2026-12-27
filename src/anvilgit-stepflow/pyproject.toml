@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anvilgit-stepflow"
+version = "1.0.0"
+description = "Deterministic DAG CI, Trail Gate, and speculative bisect pipeline runtime for AnvilGit"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anvilgit_stepflow"]

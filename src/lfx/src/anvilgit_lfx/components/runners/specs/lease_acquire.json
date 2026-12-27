@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.lease_acquire",
+  "category": "runners",
+  "display_name": "LeaseAcquire",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

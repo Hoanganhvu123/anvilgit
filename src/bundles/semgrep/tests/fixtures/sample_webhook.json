@@ -1,0 +1,6 @@
+{
+  "bundle": "semgrep",
+  "delivery_id": "dlv-semgrep-001",
+  "event": "rule.matched",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

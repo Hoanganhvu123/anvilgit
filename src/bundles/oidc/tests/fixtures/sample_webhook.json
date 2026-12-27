@@ -1,0 +1,6 @@
+{
+  "bundle": "oidc",
+  "delivery_id": "dlv-oidc-001",
+  "event": "user.authenticated",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

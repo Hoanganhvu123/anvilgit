@@ -1,0 +1,15 @@
+{
+  "package": "utils",
+  "description": "Pure-Python path, slug, hash, and collection helpers",
+  "subpackages": [
+    "paths",
+    "slugs",
+    "hashes",
+    "collections",
+    "retries",
+    "text_safe",
+    "time_utc",
+    "env"
+  ],
+  "version": "1.0.0"
+}

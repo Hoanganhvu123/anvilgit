@@ -1,0 +1,22 @@
+{
+  "service": "events",
+  "subpackage": "schemas",
+  "layer": "async",
+  "capabilities": [
+    "topic_glob",
+    "ordered_key",
+    "replay_log"
+  ],
+  "states": [
+    "emitted",
+    "dispatched",
+    "acked",
+    "failed"
+  ],
+  "metrics": [
+    "published",
+    "consumed",
+    "lag_events"
+  ],
+  "version": "1.0.0"
+}

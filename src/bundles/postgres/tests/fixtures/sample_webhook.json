@@ -1,0 +1,6 @@
+{
+  "bundle": "postgres",
+  "delivery_id": "dlv-postgres-001",
+  "event": "migration.applied",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

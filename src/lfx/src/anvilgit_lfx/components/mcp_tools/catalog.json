@@ -1,0 +1,15 @@
+{
+  "category": "mcp_tools",
+  "description": "Native MCP tool exposure and guard nodes",
+  "nodes": [
+    "tool_register",
+    "schema_export",
+    "arg_validate",
+    "scope_verify",
+    "invoke_audit",
+    "result_cap",
+    "error_wrap",
+    "catalog_dump"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "mcp_tools.catalog_dump",
+  "category": "mcp_tools",
+  "display_name": "CatalogDump",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

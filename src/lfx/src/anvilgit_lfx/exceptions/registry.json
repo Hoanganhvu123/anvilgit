@@ -1,0 +1,15 @@
+{
+  "package": "exceptions",
+  "description": "Typed executor and component error hierarchy",
+  "subpackages": [
+    "graph",
+    "runtime",
+    "schema",
+    "io",
+    "security",
+    "network",
+    "timeout",
+    "policy"
+  ],
+  "version": "1.0.0"
+}

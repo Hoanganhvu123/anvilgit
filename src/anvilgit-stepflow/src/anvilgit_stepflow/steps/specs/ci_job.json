@@ -1,0 +1,5 @@
+{
+  "component": "steps.ci_job",
+  "version": "1.0.0",
+  "enabled": true
+}

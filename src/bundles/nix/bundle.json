@@ -1,0 +1,26 @@
+{
+  "id": "nix",
+  "name": "Nix Flakes",
+  "category": "build",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://cache.nixos.org",
+  "protocols": [
+    "https",
+    "nar"
+  ],
+  "supported_events": [
+    "derivation.built",
+    "cache.hit"
+  ],
+  "auth_scheme": "ed25519_key",
+  "env_prefix": "ANVILGIT_BUNDLE_NIX_",
+  "entrypoint": "provider:NixProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "build.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

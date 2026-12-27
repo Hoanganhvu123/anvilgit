@@ -1,0 +1,26 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "category": "notify",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://slack.com/api",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "trail.blocked",
+    "batch.failed"
+  ],
+  "auth_scheme": "bot_oauth",
+  "env_prefix": "ANVILGIT_BUNDLE_SLACK_",
+  "entrypoint": "provider:SlackProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "notify.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "component": "executor.checkpoints",
+  "version": "1.0.0",
+  "enabled": true
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "mirrors.remote_probe",
+  "category": "mirrors",
+  "display_name": "RemoteProbe",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

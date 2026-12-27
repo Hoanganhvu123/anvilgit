@@ -1,0 +1,6 @@
+{
+  "bundle": "jujutsu",
+  "delivery_id": "dlv-jujutsu-001",
+  "event": "change_id.created",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

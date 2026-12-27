@@ -1,0 +1,9 @@
+{
+  "bundle": "openhands",
+  "event_type": "trajectory.step",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

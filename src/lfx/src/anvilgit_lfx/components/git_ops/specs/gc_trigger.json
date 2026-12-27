@@ -1,0 +1,12 @@
+{
+  "node_id": "git_ops.gc_trigger",
+  "category": "git_ops",
+  "display_name": "GcTrigger",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

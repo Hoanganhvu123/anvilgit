@@ -1,0 +1,6 @@
+{
+  "bundle": "cosign",
+  "delivery_id": "dlv-cosign-001",
+  "event": "signature.verified",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

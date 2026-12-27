@@ -1,0 +1,15 @@
+{
+  "category": "bisect",
+  "description": "Deterministic binary bisection nodes",
+  "nodes": [
+    "split_batch",
+    "pick_midpoint",
+    "test_left",
+    "test_right",
+    "isolate_culprit",
+    "emit_trace",
+    "reset_bisect",
+    "bisect_summary"
+  ],
+  "version": "1.0.0"
+}

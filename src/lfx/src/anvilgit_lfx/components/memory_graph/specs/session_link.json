@@ -1,0 +1,12 @@
+{
+  "node_id": "memory_graph.session_link",
+  "category": "memory_graph",
+  "display_name": "SessionLink",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

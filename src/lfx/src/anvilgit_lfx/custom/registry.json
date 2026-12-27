@@ -1,0 +1,15 @@
+{
+  "package": "custom",
+  "description": "Authoring framework for custom AnvilGit nodes",
+  "subpackages": [
+    "builders",
+    "decorators",
+    "introspect",
+    "code_loader",
+    "errors",
+    "sandbox",
+    "typing",
+    "wrappers"
+  ],
+  "version": "1.0.0"
+}

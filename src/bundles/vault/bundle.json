@@ -1,0 +1,26 @@
+{
+  "id": "vault",
+  "name": "HashiCorp Vault",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://vault.local/v1",
+  "protocols": [
+    "https",
+    "kv2"
+  ],
+  "supported_events": [
+    "secret.rotated",
+    "lease.expired"
+  ],
+  "auth_scheme": "vault_token",
+  "env_prefix": "ANVILGIT_BUNDLE_VAULT_",
+  "entrypoint": "provider:VaultProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

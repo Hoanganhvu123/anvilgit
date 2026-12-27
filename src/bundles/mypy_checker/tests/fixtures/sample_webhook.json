@@ -1,0 +1,6 @@
+{
+  "bundle": "mypy_checker",
+  "delivery_id": "dlv-mypy_checker-001",
+  "event": "types.clean",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

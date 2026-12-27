@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_pypi.index_render",
+  "category": "registry_pypi",
+  "display_name": "IndexRender",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

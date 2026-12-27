@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_cargo.crate_unpack",
+  "category": "registry_cargo",
+  "display_name": "CrateUnpack",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_npm.audit_deps",
+  "category": "registry_npm",
+  "display_name": "AuditDeps",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

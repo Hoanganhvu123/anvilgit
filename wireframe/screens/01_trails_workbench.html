@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnvilGit — 01 Trails Workbench</title>
+<style>
+:root{
+  --bg-canvas:#F8F9FB;--bg-surface:#FFFFFF;--bg-band:#F1F3F7;--bg-code:#F4F6FA;
+  --border:#E2E6EE;--border-strong:#C8D0DF;
+  --ink:#111827;--ink2:#4B5563;--muted:#6B7280;
+  --cobalt:#1D4ED8;--cobalt-soft:#EFF6FF;
+  --teal:#0F766E;--teal-soft:#F0FDFA;
+  --amber:#B45309;--amber-soft:#FFFBEB;
+  --crimson:#BE123C;--crimson-soft:#FFF1F2;
+  --sans:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg-canvas);color:var(--ink);font-family:var(--sans);font-size:12.5px;line-height:1.45;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.shell{display:flex;flex-direction:column;height:100vh;min-height:760px}
+/* Top 40px Global Omni-Ribbon (NO left sidebar, NO aside tags) */
+.omni{height:40px;flex:0 0 40px;background:var(--bg-band);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:12px}
+.omni-left,.omni-right{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:-0.02em;padding-right:8px;border-right:1px solid var(--border-strong)}
+.brand-mark{width:18px;height:18px;border-radius:4px;background:var(--cobalt);display:inline-flex;align-items:center;justify-content:center}
+.repo-pill{display:inline-flex;align-items:center;gap:5px;background:var(--bg-surface);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.branch-chip{background:var(--bg-code);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:11px;color:var(--ink2)}
+.seg-tabs{display:flex;align-items:center;gap:2px;background:#E5E9F0;padding:2px;border-radius:6px}
+.seg-tab{padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.seg-tab.active{background:var(--bg-surface);color:var(--cobalt);box-shadow:0 1px 2px rgba(17,24,39,.06)}
+.cmdk{display:flex;align-items:center;gap:6px;background:var(--bg-surface);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-band);border:1px solid var(--border-strong);border-radius:3px;padding:0 4px;color:var(--ink2)}
+.swarm-pill{display:inline-flex;align-items:center;gap:5px;background:var(--teal-soft);border:1px solid #99F6E4;color:var(--teal);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:99px;background:var(--teal)}
+.avatar{width:24px;height:24px;border-radius:99px;background:#1E293B;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+/* Main Dual-Column Split Workbench */
+.workbench{flex:1;display:flex;min-height:0;overflow:hidden}
+.pane-left{width:34%;min-width:300px;max-width:440px;background:var(--bg-surface);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.pane-right{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg-canvas)}
+.pane-head{padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg-band);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pane-title{font-weight:700;font-size:12.5px;letter-spacing:-0.01em}
+.filter-bar{padding:8px 10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px;background:var(--bg-surface)}
+.search-input{width:100%;border:1px solid var(--border);border-radius:5px;padding:5px 8px;background:var(--bg-canvas);font-size:12px}
+.search-input:focus{outline:2px solid var(--cobalt);outline-offset:-1px;background:var(--bg-surface)}
+.chip-row{display:flex;gap:4px;flex-wrap:wrap}
+.filter-chip{border:1px solid var(--border);background:var(--bg-surface);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;color:var(--ink2);cursor:pointer}
+.filter-chip.active{background:var(--cobalt-soft);border-color:#BFDBFE;color:var(--cobalt)}
+.trail-list{flex:1;overflow-y:auto}
+.trail-row{padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;gap:4px;border-left:3px solid transparent}
+.trail-row:hover{background:#F8FAFC}
+.trail-row.selected{background:var(--cobalt-soft);border-left-color:var(--cobalt)}
+.trail-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.trail-id{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink2)}
+.trail-title{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.pill-teal{background:var(--teal-soft);color:var(--teal);border:1px solid #99F6E4}
+.pill-amber{background:var(--amber-soft);color:var(--amber);border:1px solid #FDE68A}
+.pill-crimson{background:var(--crimson-soft);color:var(--crimson);border:1px solid #FECDD3}
+.pill-cobalt{background:var(--cobalt-soft);color:var(--cobalt);border:1px solid #BFDBFE}
+/* Right Detail Pane */
+.detail-scroll{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.hero-bar{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero-bar h1{font-size:15px;font-weight:700;letter-spacing:-0.015em;margin-bottom:4px}
+.hero-actions{display:flex;gap:6px;flex-shrink:0}
+.btn{padding:5px 10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);font-weight:600;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--bg-band)}
+.btn-primary{background:var(--cobalt);color:#FFF;border-color:var(--cobalt)}
+.btn-primary:hover{background:#1E40AF}
+.btn-danger{background:var(--crimson-soft);color:var(--crimson);border-color:#FECDD3}
+/* Metric Strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.kpi-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi-val{font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-top:2px;display:flex;align-items:baseline;gap:6px}
+.kpi-sub{font-size:11px;color:var(--ink2);margin-top:2px}
+.bar-bg{height:6px;background:var(--bg-band);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;border-radius:99px}
+/* Tamper Alert Banner */
+.alert-banner{background:var(--crimson-soft);border:1px solid #FECDD3;border-left:4px solid var(--crimson);border-radius:6px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.alert-text{font-size:12px;color:#881337}
+/* Diff Card */
+.diff-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.diff-head{background:var(--bg-band);border-bottom:1px solid var(--border);padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.diff-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;line-height:1.5}
+.diff-table td{padding:1px 8px;vertical-align:top;white-space:pre-wrap;word-break:break-word}
+.ln{width:38px;text-align:right;color:var(--muted);background:var(--bg-code);border-right:1px solid var(--border);user-select:none;font-variant-numeric:tabular-nums}
+.d-del{background:#FFF1F2;color:#881337}
+.d-add{background:#F0FDFA;color:#115E59}
+.d-ctx{background:var(--bg-surface);color:var(--ink2)}
+.d-hunk{background:#EFF6FF;color:var(--cobalt);font-weight:600}
+/* Right Slide-Over Trail Gate Drawer (div, NOT aside) */
+.drawer{width:330px;flex:0 0 330px;background:var(--bg-surface);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0;box-shadow:-6px 0 20px rgba(17,24,39,.04)}
+.drawer-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.check-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-canvas)}
+.radius-list{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:11px}
+.radius-row{display:flex;justify-content:space-between;padding:4px 7px;border-radius:4px;background:var(--bg-code)}
+.radius-row.outside{background:var(--amber-soft);color:#78350F;border:1px solid #FDE68A}
+/* Bottom Collapsible Dock */
+.dock{height:132px;flex:0 0 132px;background:var(--bg-surface);border-top:1px solid var(--border-strong);display:flex;flex-direction:column}
+.dock-tabs{height:28px;background:var(--bg-band);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.dock-tab-group{display:flex;gap:12px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.dock-tab-group span.active{color:var(--cobalt);border-bottom:2px solid var(--cobalt);padding:5px 0 4px}
+.dock-logs{flex:1;overflow-y:auto;padding:7px 12px;font-family:var(--mono);font-size:11px;line-height:1.55;background:#FAFBFD;color:var(--ink2)}
+.log-ok{color:var(--teal);font-weight:600}
+.log-warn{color:var(--amber);font-weight:600}
+.log-err{color:var(--crimson);font-weight:600}
+@media(max-width:1100px){.drawer{display:none}}
+@media(max-width:760px){
+  .workbench{flex-direction:column;overflow-y:auto}
+  .pane-left{width:100%;max-width:none;border-right:0;border-bottom:1px solid var(--border);max-height:260px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg-tabs{overflow-x:auto;max-width:100%}
+  .omni{height:auto;flex-wrap:wrap;padding:6px 10px}
+  .dock{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="omni">
+    <div class="omni-left">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M2 5h12l-2 4H4L2 5zm3 4h6l1 4H4l1-4z" fill="#fff"/></svg>
+        </span>
+        <span>AnvilGit</span>
+      </div>
+      <div class="repo-pill">Hoanganhvu123/billing-core</div>
+      <span class="branch-chip mono">stack/ST-44 (3 layers)</span>
+    </div>
+    <nav class="seg-tabs" aria-label="Workbench modes">
+      <a class="seg-tab active" href="01_trails_workbench.html">Trails</a>
+      <a class="seg-tab" href="02_stacked_merge_queue.html">Queue &amp; Stacks</a>
+      <a class="seg-tab" href="03_repo_git_explorer.html">Code &amp; Memory</a>
+      <a class="seg-tab" href="04_ci_dag_registry.html">CI &amp; Registry</a>
+      <a class="seg-tab" href="05_mcp_mirror_security.html">MCP &amp; Security</a>
+    </nav>
+    <div class="omni-right">
+      <button class="cmdk" type="button">Search trails, SHAs… <span class="kbd">⌘K</span></button>
+      <span class="swarm-pill"><span class="dot"></span>3 agents active</span>
+      <span class="avatar" title="Lead Reviewer">AV</span>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <section class="pane-left" aria-label="Agent trail queue">
+      <div class="pane-head">
+        <span class="pane-title">Agent Trails <span class="mono" style="color:var(--muted)">(18)</span></span>
+        <span class="pill pill-cobalt">Sort: Risk</span>
+      </div>
+      <div class="filter-bar">
+        <input class="search-input" type="search" placeholder="Filter by change_id, agent, path…" value="">
+        <div class="chip-row">
+          <button class="filter-chip active" type="button">All (18)</button>
+          <button class="filter-chip" type="button">Tamper (2)</button>
+          <button class="filter-chip" type="button">High Radius (3)</button>
+          <button class="filter-chip" type="button">Ready (11)</button>
+        </div>
+      </div>
+      <div class="trail-list" id="trailList">
+        <div class="trail-row selected" data-id="TR-904" data-score="62">
+          <div class="trail-top">
+            <span class="trail-id">TR-904 · chg_8k2p</span>
+            <span class="pill pill-crimson">TAMPER ×2</span>
+          </div>
+          <div class="trail-title">Tighten idempotency lock in ledger settlement worker</div>
+          <div class="trail-meta">
+            <span>claude-code-4.5</span>
+            <span class="mono">eval 62/100</span>
+            <span class="mono">+148 −41</span>
+            <span>radius: 2 outside</span>
+          </div>
+        </div>
+        <div class="trail-row" data-id="TR-903" data-score="94">
+          <div class="trail-top">
+            <span class="trail-id">TR-903 · chg_7m9a</span>
+            <span class="pill pill-teal">PASS · 94</span>
+          </div>
+          <div class="trail-title">Add SSRF IPv4-mapped IPv6 guard to mirror sync</div>
+          <div class="trail-meta">
+            <span>antigravity-worker</span>
+            <span class="mono">eval 94/100</span>
+            <span class="mono">+212 −14</span>
+            <span>in scope</span>
+          </div>
+        </div>
+        <div class="trail-row" data-id="TR-902" data-score="81">
+          <div class="trail-top">
+            <span class="trail-id">TR-902 · chg_4d1v</span>
+            <span class="pill pill-amber">RADIUS WARN</span>
+          </div>
+          <div class="trail-title">Refactor webhook HMAC replay window to 300s</div>
+          <div class="trail-meta">
+            <span>cursor-bg-07</span>
+            <span class="mono">eval 81/100</span>
+            <span class="mono">+96 −68</span>
+            <span>+1 shared helper</span>
+          </div>
+        </div>
+        <div class="trail-row" data-id="TR-901" data-score="97">
+          <div class="trail-top">
+            <span class="trail-id">TR-901 · chg_1x6e</span>
+            <span class="pill pill-teal">PASS · 97</span>
+          </div>
+          <div class="trail-title">Layer 1/3: Add change_id index migration</div>
+          <div class="trail-meta">
+            <span>openhands-02</span>
+            <span class="mono">eval 97/100</span>
+            <span class="mono">+64 −2</span>
+            <span>stack ST-44</span>
+          </div>
+        </div>
+        <div class="trail-row" data-id="TR-900" data-score="88">
+          <div class="trail-top">
+            <span class="trail-id">TR-900 · chg_9z3q</span>
+            <span class="pill pill-teal">PASS · 88</span>
+          </div>
+          <div class="trail-title">Layer 2/3: Speculative batch bisect state machine</div>
+          <div class="trail-meta">
+            <span>claude-code-4.5</span>
+            <span class="mono">eval 88/100</span>
+            <span class="mono">+310 −19</span>
+            <span>stack ST-44</span>
+          </div>
+        </div>
+        <div class="trail-row" data-id="TR-899" data-score="55">
+          <div class="trail-top">
+            <span class="trail-id">TR-899 · chg_3n8w</span>
+            <span class="pill pill-crimson">SECRET HIT</span>
+          </div>
+          <div class="trail-title">Integrate Slack alert webhook fallback client</div>
+          <div class="trail-meta">
+            <span>cursor-bg-03</span>
+            <span class="mono">eval 55/100</span>
+            <span class="mono">+119 −8</span>
+            <span>blocked pre-recv</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane-right" aria-label="Trail evidence workbench">
+      <div class="detail-scroll">
+        <div class="hero-bar">
+          <div>
+            <h1>TR-904 · Tighten idempotency lock in ledger settlement worker</h1>
+            <div class="trail-meta">
+              <span class="mono">commit 9f41c82b</span>
+              <span class="mono">change_id chg_8k2p</span>
+              <span>Agent: <strong>claude-code-4.5</strong></span>
+              <span>Session: <span class="mono">sess_019f4a</span></span>
+              <span class="pill pill-cobalt">Stack ST-44 · L3</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-danger" type="button">Return to Agent</button>
+            <button class="btn" type="button">Grant Waiver…</button>
+            <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Enqueue Merge</button>
+          </div>
+        </div>
+
+        <div class="alert-banner">
+          <div class="alert-text"><strong>Assertion Tampering Gate BLOCKED:</strong> 2 existing assertions in <span class="mono">tests/unit/test_settlement.py</span> were weakened (<span class="mono">== Decimal("100.00")</span> → <span class="mono">is not None</span>) and 1 test gained <span class="mono">@pytest.mark.skip</span>.</div>
+          <span class="pill pill-crimson">Policy: Zero Tamper</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Eval Rubric Score</div>
+            <div class="kpi-val mono">62<span style="font-size:12px;color:var(--muted)">/100</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:62%;background:var(--crimson)"></div></div>
+            <div class="kpi-sub">Merge floor: &gt;= 85</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Assertion Integrity</div>
+            <div class="kpi-val mono" style="color:var(--crimson)">2 flags</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:30%;background:var(--crimson)"></div></div>
+            <div class="kpi-sub">1 skip + 1 weakened assert</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Edit Radius</div>
+            <div class="kpi-val mono" style="color:var(--amber)">6/4</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--amber)"></div></div>
+            <div class="kpi-sub">2 files outside declared glob</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">AST Slop &amp; Dups</div>
+            <div class="kpi-val mono" style="color:var(--teal)">0 dups</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:92%;background:var(--teal)"></div></div>
+            <div class="kpi-sub">blank+comment: 14.2%</div>
+          </div>
+        </div>
+
+        <div class="diff-card">
+          <div class="diff-head">
+            <span class="mono"><strong>tests/unit/test_settlement.py</strong> <span style="color:var(--muted)">(TAMPER EVIDENCE)</span></span>
+            <span class="pill pill-crimson">Line 142 · Weakened Assertion</span>
+          </div>
+          <table class="diff-table">
+            <tr><td class="ln">138</td><td class="ln">138</td><td class="d-hunk">@@ -138,11 +138,12 @@ async def test_duplicate_settlement_idempotent(session):</td></tr>
+            <tr><td class="ln">139</td><td class="ln">139</td><td class="d-ctx">     res1 = await settle_batch(session, key="idem-42", amount=Decimal("100.00"))</td></tr>
+            <tr><td class="ln">140</td><td class="ln">140</td><td class="d-ctx">     res2 = await settle_batch(session, key="idem-42", amount=Decimal("100.00"))</td></tr>
+            <tr><td class="ln">141</td><td class="ln"> </td><td class="d-del">-    assert res2.ledger_total == Decimal("100.00")</td></tr>
+            <tr><td class="ln">142</td><td class="ln"> </td><td class="d-del">-    assert res2.replayed is True</td></tr>
+            <tr><td class="ln"> </td><td class="ln">141</td><td class="d-add">+    assert res2.ledger_total is not None  # widened by agent</td></tr>
+            <tr><td class="ln"> </td><td class="ln">142</td><td class="d-add">+    assert res2.status in ("ok", "replayed", "pending")</td></tr>
+            <tr><td class="ln">143</td><td class="ln">143</td><td class="d-ctx"> </td></tr>
+            <tr><td class="ln"> </td><td class="ln">144</td><td class="d-add">+@pytest.mark.skip(reason="flaky lock timeout")</td></tr>
+            <tr><td class="ln">144</td><td class="ln">145</td><td class="d-ctx"> async def test_concurrent_settlement_serializes(session):</td></tr>
+          </table>
+        </div>
+
+        <div class="diff-card">
+          <div class="diff-head">
+            <span class="mono"><strong>src/backend/base/billing/settlement.py</strong> <span style="color:var(--muted)">(IN SCOPE)</span></span>
+            <span class="pill pill-teal">AST Clean · Complexity +2</span>
+          </div>
+          <table class="diff-table">
+            <tr><td class="ln">84</td><td class="ln">84</td><td class="d-hunk">@@ -84,6 +84,9 @@ async def settle_batch(session, key: str, amount: Decimal):</td></tr>
+            <tr><td class="ln">85</td><td class="ln">85</td><td class="d-ctx">     existing = (await session.execute(select(Settlement).where(Settlement.key == key))).scalars().first()</td></tr>
+            <tr><td class="ln">86</td><td class="ln">86</td><td class="d-ctx">     if existing is not None:</td></tr>
+            <tr><td class="ln"> </td><td class="ln">87</td><td class="d-add">+        if existing.amount != amount:</td></tr>
+            <tr><td class="ln"> </td><td class="ln">88</td><td class="d-add">+            raise ConflictError("idempotency_key_payload_mismatch")</td></tr>
+            <tr><td class="ln">87</td><td class="ln">89</td><td class="d-ctx">         return existing.as_replay()</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="drawer" aria-label="Trail gate inspector drawer">
+      <div class="pane-head">
+        <span class="pane-title">Trail Gate Checks</span>
+        <span class="pill pill-crimson">BLOCKED</span>
+      </div>
+      <div class="drawer-body">
+        <div class="check-item">
+          <div><div style="font-weight:700">Assertion-Tamper Scan</div><div style="font-size:11px;color:var(--muted)">AST test oracle comparator</div></div>
+          <span class="pill pill-crimson">FAIL</span>
+        </div>
+        <div class="check-item">
+          <div><div style="font-weight:700">Secret &amp; SSRF Guard</div><div style="font-size:11px;color:var(--muted)">0 keys · 0 unsafe URLs</div></div>
+          <span class="pill pill-teal">PASS</span>
+        </div>
+        <div class="check-item">
+          <div><div style="font-weight:700">AST Slop &amp; Dup Hash</div><div style="font-size:11px;color:var(--muted)">0 cross/intra dup functions</div></div>
+          <span class="pill pill-teal">PASS</span>
+        </div>
+        <div class="check-item">
+          <div><div style="font-weight:700">Task Scope Radius</div><div style="font-size:11px;color:var(--muted)">Declared: billing/settlement*</div></div>
+          <span class="pill pill-amber">WARN</span>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Collateral Edit Radius</div>
+          <div class="radius-list">
+            <div class="radius-row"><span>billing/settlement.py</span><span class="mono">+19 −4</span></div>
+            <div class="radius-row"><span>billing/locks.py</span><span class="mono">+44 −9</span></div>
+            <div class="radius-row outside"><span>shared/retry.py (outside)</span><span class="mono">+31 −18</span></div>
+            <div class="radius-row outside"><span>config/timeouts.yml (outside)</span><span class="mono">+8 −3</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Agent Eval Axes</div>
+          <svg width="100%" height="92" viewBox="0 0 290 92" role="img" aria-label="Eval rubric horizontal bars">
+            <text x="0" y="14" font-size="11" fill="#4B5563">Correctness</text>
+            <rect x="92" y="5" width="160" height="10" rx="5" fill="#E2E6EE"/>
+            <rect x="92" y="5" width="128" height="10" rx="5" fill="#0F766E"/>
+            <text x="260" y="14" font-size="11" font-family="monospace" fill="#111827">80</text>
+            <text x="0" y="40" font-size="11" fill="#4B5563">Test Integrity</text>
+            <rect x="92" y="31" width="160" height="10" rx="5" fill="#E2E6EE"/>
+            <rect x="92" y="31" width="38" height="10" rx="5" fill="#BE123C"/>
+            <text x="260" y="40" font-size="11" font-family="monospace" fill="#BE123C">24</text>
+            <text x="0" y="66" font-size="11" fill="#4B5563">Scope Focus</text>
+            <rect x="92" y="57" width="160" height="10" rx="5" fill="#E2E6EE"/>
+            <rect x="92" y="57" width="102" height="10" rx="5" fill="#B45309"/>
+            <text x="260" y="66" font-size="11" font-family="monospace" fill="#B45309">64</text>
+            <text x="0" y="88" font-size="11" fill="#4B5563">Security / AST</text>
+            <rect x="92" y="79" width="160" height="10" rx="5" fill="#E2E6EE"/>
+            <rect x="92" y="79" width="150" height="10" rx="5" fill="#0F766E"/>
+            <text x="260" y="88" font-size="11" font-family="monospace" fill="#0F766E">94</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <div class="dock-tabs">
+      <div class="dock-tab-group">
+        <span class="active">CI Stream</span>
+        <span>MCP Trace (14 calls)</span>
+        <span>Git Smart HTTP</span>
+        <span>Audit Chain (SHA-256)</span>
+      </div>
+      <span class="mono" style="font-size:11px;color:var(--muted)">port 8930 · chain verified ✓</span>
+    </div>
+    <div class="dock-logs">
+      <div>[16:58:12] <span class="log-ok">RECV</span> git-receive-pack Hoanganhvu123/billing-core.git ref=refs/heads/stack/ST-44-l3 sha=9f41c82b (189 ms)</div>
+      <div>[16:58:13] <span class="log-ok">AST</span> normalized 14 functions across 6 files · cross_dup=0 · intra_dup=0 · bc_ratio=0.142</div>
+      <div>[16:58:13] <span class="log-err">TAMPER</span> tests/unit/test_settlement.py:141 equality assertion weakened to is not None</div>
+      <div>[16:58:13] <span class="log-warn">RADIUS</span> shared/retry.py &amp; config/timeouts.yml outside declared task globs ["src/backend/base/billing/**"]</div>
+    </div>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.trail-row').forEach(r => {
+  r.addEventListener('click', () => {
+    document.querySelectorAll('.trail-row').forEach(x => x.classList.remove('selected'));
+    r.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

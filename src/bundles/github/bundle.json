@@ -1,0 +1,28 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "category": "scm",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.github.com",
+  "protocols": [
+    "https",
+    "git",
+    "webhook"
+  ],
+  "supported_events": [
+    "push",
+    "pull_request",
+    "check_run"
+  ],
+  "auth_scheme": "oauth2_app",
+  "env_prefix": "ANVILGIT_BUNDLE_GITHUB_",
+  "entrypoint": "provider:GithubProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "scm.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

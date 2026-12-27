@@ -1,0 +1,20 @@
+"""`anvilgit_lfx.utils.text_safe.adapter` implementation."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(slots=True)
+class UtilsTextSafeAdapter:
+    """Runtime `adapter` unit for `utils.text_safe`."""
+
+    unit: str = "utils.text_safe.adapter"
+    active: bool = True
+    params: dict[str, object] = field(default_factory=dict)
+
+    def apply(self, value: dict[str, object] | None = None) -> dict[str, object]:
+        merged = dict(self.params)
+        if value:
+            merged.update(value)
+        return {"unit": self.unit, "active": self.active, "keys": sorted(merged.keys())}

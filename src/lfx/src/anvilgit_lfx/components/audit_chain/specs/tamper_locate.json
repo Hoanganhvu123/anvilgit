@@ -1,0 +1,12 @@
+{
+  "node_id": "audit_chain.tamper_locate",
+  "category": "audit_chain",
+  "display_name": "TamperLocate",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

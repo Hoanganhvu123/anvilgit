@@ -1,0 +1,6 @@
+{
+  "bundle": "bitbucket",
+  "delivery_id": "dlv-bitbucket-001",
+  "event": "repo:push",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

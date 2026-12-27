@@ -1,0 +1,6 @@
+{
+  "bundle": "slack",
+  "delivery_id": "dlv-slack-001",
+  "event": "trail.blocked",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

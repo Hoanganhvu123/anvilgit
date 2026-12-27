@@ -1,0 +1,15 @@
+{
+  "package": "template",
+  "description": "Parameter template rendering and validation helpers",
+  "subpackages": [
+    "renderer",
+    "tokens",
+    "filters",
+    "validators",
+    "escaping",
+    "defaults",
+    "ast_parse",
+    "errors"
+  ],
+  "version": "1.0.0"
+}

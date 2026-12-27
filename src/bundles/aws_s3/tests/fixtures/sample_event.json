@@ -1,0 +1,9 @@
+{
+  "bundle": "aws_s3",
+  "event_type": "object.put",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

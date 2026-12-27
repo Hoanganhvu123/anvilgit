@@ -1,0 +1,15 @@
+{
+  "package": "base",
+  "description": "Core component and graph execution primitives",
+  "subpackages": [
+    "nodes",
+    "edges",
+    "ports",
+    "contracts",
+    "mixins",
+    "context",
+    "metadata",
+    "registry"
+  ],
+  "version": "1.0.0"
+}

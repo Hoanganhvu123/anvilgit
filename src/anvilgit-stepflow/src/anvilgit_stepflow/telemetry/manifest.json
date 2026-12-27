@@ -1,0 +1,11 @@
+{
+  "package": "telemetry",
+  "description": "Structured step metrics, timing histograms, and trace hooks",
+  "modules": [
+    "metrics",
+    "spans",
+    "reporters",
+    "redact"
+  ],
+  "version": "1.0.0"
+}

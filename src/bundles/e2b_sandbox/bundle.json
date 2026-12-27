@@ -1,0 +1,26 @@
+{
+  "id": "e2b_sandbox",
+  "name": "E2B Sandbox",
+  "category": "sandbox",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.e2b.dev",
+  "protocols": [
+    "https",
+    "ws"
+  ],
+  "supported_events": [
+    "sandbox.started",
+    "sandbox.killed"
+  ],
+  "auth_scheme": "api_key_header",
+  "env_prefix": "ANVILGIT_BUNDLE_E2B_SANDBOX_",
+  "entrypoint": "provider:E2bSandboxProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "sandbox.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "component": "evaluators.radius_budget",
+  "version": "1.0.0",
+  "enabled": true
+}

@@ -1,0 +1,11 @@
+{
+  "package": "state",
+  "description": "Execution state store, step transitions, and fencing tokens",
+  "modules": [
+    "store",
+    "transitions",
+    "snapshots",
+    "locks"
+  ],
+  "version": "1.0.0"
+}

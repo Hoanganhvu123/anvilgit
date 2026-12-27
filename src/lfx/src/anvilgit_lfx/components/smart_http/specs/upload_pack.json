@@ -1,0 +1,12 @@
+{
+  "node_id": "smart_http.upload_pack",
+  "category": "smart_http",
+  "display_name": "UploadPack",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

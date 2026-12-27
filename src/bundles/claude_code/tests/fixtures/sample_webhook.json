@@ -1,0 +1,6 @@
+{
+  "bundle": "claude_code",
+  "delivery_id": "dlv-claude_code-001",
+  "event": "session.started",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

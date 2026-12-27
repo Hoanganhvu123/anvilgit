@@ -1,0 +1,22 @@
+{
+  "service": "git_storage",
+  "subpackage": "schemas",
+  "layer": "vcs",
+  "capabilities": [
+    "bare_layout",
+    "pack_gc",
+    "quota_guard"
+  ],
+  "states": [
+    "provisioning",
+    "ready",
+    "packing",
+    "read_only"
+  ],
+  "metrics": [
+    "repo_bytes",
+    "pack_count",
+    "gc_runs"
+  ],
+  "version": "1.0.0"
+}

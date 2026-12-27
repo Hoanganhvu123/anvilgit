@@ -1,0 +1,6 @@
+{
+  "bundle": "bazel",
+  "delivery_id": "dlv-bazel-001",
+  "event": "action.cached",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

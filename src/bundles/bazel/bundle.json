@@ -1,0 +1,26 @@
+{
+  "id": "bazel",
+  "name": "Bazel Remote",
+  "category": "build",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://bazel.local:8980",
+  "protocols": [
+    "grpc",
+    "https"
+  ],
+  "supported_events": [
+    "action.cached",
+    "target.built"
+  ],
+  "auth_scheme": "mtls_cert",
+  "env_prefix": "ANVILGIT_BUNDLE_BAZEL_",
+  "entrypoint": "provider:BazelProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "build.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

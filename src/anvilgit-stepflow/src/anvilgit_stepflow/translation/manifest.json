@@ -1,0 +1,11 @@
+{
+  "package": "translation",
+  "description": "Pipeline spec translators for Woodpecker, Buildkite, and native YAML",
+  "modules": [
+    "woodpecker",
+    "buildkite",
+    "native_yaml",
+    "compat"
+  ],
+  "version": "1.0.0"
+}

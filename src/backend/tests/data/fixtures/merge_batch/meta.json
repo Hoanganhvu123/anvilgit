@@ -1,0 +1,5 @@
+{
+  "fixture": "merge_batch",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

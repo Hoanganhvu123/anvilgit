@@ -1,0 +1,6 @@
+{
+  "bundle": "codex",
+  "delivery_id": "dlv-codex-001",
+  "event": "task.completed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

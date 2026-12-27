@@ -1,0 +1,23 @@
+{
+  "service": "merge_queue",
+  "subpackage": "schemas",
+  "layer": "merge",
+  "capabilities": [
+    "speculative_batch",
+    "priority_lane",
+    "fast_forward"
+  ],
+  "states": [
+    "waiting",
+    "batching",
+    "testing",
+    "merged",
+    "ejected"
+  ],
+  "metrics": [
+    "queue_depth",
+    "batch_pass_rate",
+    "ff_merges"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,22 @@
+{
+  "service": "state",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "cas_version",
+    "ttl_lease",
+    "fencing_token"
+  ],
+  "states": [
+    "free",
+    "held",
+    "expiring",
+    "released"
+  ],
+  "metrics": [
+    "cas_ok",
+    "cas_conflict",
+    "leases_live"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "openhands",
+  "delivery_id": "dlv-openhands-001",
+  "event": "trajectory.step",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

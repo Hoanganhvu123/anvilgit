@@ -1,0 +1,5 @@
+{
+  "component": "worker.heartbeat",
+  "version": "1.0.0",
+  "enabled": true
+}

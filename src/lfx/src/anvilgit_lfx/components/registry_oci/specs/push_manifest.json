@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_oci.push_manifest",
+  "category": "registry_oci",
+  "display_name": "PushManifest",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

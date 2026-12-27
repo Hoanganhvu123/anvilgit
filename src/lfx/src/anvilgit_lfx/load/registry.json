@@ -1,0 +1,15 @@
+{
+  "package": "load",
+  "description": "Flow/DAG loader for JSON and declarative spec files",
+  "subpackages": [
+    "json_loader",
+    "spec_loader",
+    "resolver",
+    "includes",
+    "migrations",
+    "checks",
+    "errors",
+    "cache"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "category": "edit_radius",
+  "description": "Collateral edit radius calculation nodes",
+  "nodes": [
+    "path_glob",
+    "module_fanout",
+    "owner_boundary",
+    "line_churn",
+    "file_count_cap",
+    "hotpath_flag",
+    "budget_check",
+    "radius_score"
+  ],
+  "version": "1.0.0"
+}

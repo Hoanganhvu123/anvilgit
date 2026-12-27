@@ -1,0 +1,5 @@
+{
+  "fixture": "bisect_tree",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

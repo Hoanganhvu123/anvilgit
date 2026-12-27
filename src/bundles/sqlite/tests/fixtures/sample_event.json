@@ -1,0 +1,9 @@
+{
+  "bundle": "sqlite",
+  "event_type": "checkpoint.wal",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

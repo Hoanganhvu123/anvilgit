@@ -1,0 +1,13 @@
+{
+  "package": "evaluators",
+  "description": "Deterministic scoring and gate decision evaluators",
+  "modules": [
+    "trail_rubric",
+    "tamper_severity",
+    "radius_budget",
+    "flaky_score",
+    "bisect_confidence",
+    "policy_gate"
+  ],
+  "version": "1.0.0"
+}

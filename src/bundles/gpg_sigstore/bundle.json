@@ -1,0 +1,26 @@
+{
+  "id": "gpg_sigstore",
+  "name": "GPG Sigstore",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://rekor.sigstore.dev/api/v1",
+  "protocols": [
+    "https",
+    "tlog"
+  ],
+  "supported_events": [
+    "commit.verified",
+    "entry.logged"
+  ],
+  "auth_scheme": "keyless_oidc",
+  "env_prefix": "ANVILGIT_BUNDLE_GPG_SIGSTORE_",
+  "entrypoint": "provider:GpgSigstoreProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

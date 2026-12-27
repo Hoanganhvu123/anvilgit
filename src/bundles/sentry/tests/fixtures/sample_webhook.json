@@ -1,0 +1,6 @@
+{
+  "bundle": "sentry",
+  "delivery_id": "dlv-sentry-001",
+  "event": "error.regressed",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "agent_trails.rubric_eval",
+  "category": "agent_trails",
+  "display_name": "RubricEval",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

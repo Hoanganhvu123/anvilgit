@@ -1,0 +1,23 @@
+{
+  "service": "webhooks",
+  "subpackage": "schemas",
+  "layer": "integration",
+  "capabilities": [
+    "hmac_sha256",
+    "ssrf_guard",
+    "backoff_jitter"
+  ],
+  "states": [
+    "pending",
+    "delivering",
+    "delivered",
+    "retrying",
+    "dead_letter"
+  ],
+  "metrics": [
+    "deliveries_ok",
+    "ssrf_blocks",
+    "retries"
+  ],
+  "version": "1.0.0"
+}

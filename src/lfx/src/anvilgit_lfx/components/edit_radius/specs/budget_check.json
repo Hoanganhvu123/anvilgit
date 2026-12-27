@@ -1,0 +1,12 @@
+{
+  "node_id": "edit_radius.budget_check",
+  "category": "edit_radius",
+  "display_name": "BudgetCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

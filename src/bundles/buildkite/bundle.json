@@ -1,0 +1,26 @@
+{
+  "id": "buildkite",
+  "name": "Buildkite",
+  "category": "ci",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.buildkite.com/v2",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "build.running",
+    "build.finished"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_BUILDKITE_",
+  "entrypoint": "provider:BuildkiteProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "ci.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

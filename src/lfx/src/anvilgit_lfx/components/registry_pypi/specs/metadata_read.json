@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_pypi.metadata_read",
+  "category": "registry_pypi",
+  "display_name": "MetadataRead",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

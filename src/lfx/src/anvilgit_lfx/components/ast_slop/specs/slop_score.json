@@ -1,0 +1,12 @@
+{
+  "node_id": "ast_slop.slop_score",
+  "category": "ast_slop",
+  "display_name": "SlopScore",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

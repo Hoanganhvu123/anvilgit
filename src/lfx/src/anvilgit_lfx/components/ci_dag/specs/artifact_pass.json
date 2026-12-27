@@ -1,0 +1,12 @@
+{
+  "node_id": "ci_dag.artifact_pass",
+  "category": "ci_dag",
+  "display_name": "ArtifactPass",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

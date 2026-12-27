@@ -1,0 +1,9 @@
+{
+  "bundle": "bazel",
+  "event_type": "action.cached",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

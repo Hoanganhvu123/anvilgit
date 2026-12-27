@@ -1,0 +1,15 @@
+{
+  "category": "ast_slop",
+  "description": "AST quality and dead-code slop detectors",
+  "nodes": [
+    "empty_except",
+    "unused_symbol",
+    "stub_body",
+    "broad_catch",
+    "todo_density",
+    "dup_block",
+    "cyclomatic_cap",
+    "slop_score"
+  ],
+  "version": "1.0.0"
+}

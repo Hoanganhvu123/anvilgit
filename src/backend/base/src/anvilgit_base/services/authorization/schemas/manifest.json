@@ -1,0 +1,22 @@
+{
+  "service": "authorization",
+  "subpackage": "schemas",
+  "layer": "identity",
+  "capabilities": [
+    "org_rbac",
+    "repo_acl",
+    "branch_scope"
+  ],
+  "states": [
+    "pending",
+    "allowed",
+    "denied",
+    "delegated"
+  ],
+  "metrics": [
+    "authz_allow",
+    "authz_deny",
+    "role_sync"
+  ],
+  "version": "1.0.0"
+}

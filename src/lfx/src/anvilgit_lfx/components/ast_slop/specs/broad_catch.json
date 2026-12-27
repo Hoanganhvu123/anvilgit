@@ -1,0 +1,12 @@
+{
+  "node_id": "ast_slop.broad_catch",
+  "category": "ast_slop",
+  "display_name": "BroadCatch",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

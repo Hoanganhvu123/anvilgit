@@ -1,0 +1,9 @@
+{
+  "bundle": "playwright_e2e",
+  "event_type": "e2e.passed",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

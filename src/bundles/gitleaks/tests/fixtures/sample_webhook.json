@@ -1,0 +1,6 @@
+{
+  "bundle": "gitleaks",
+  "delivery_id": "dlv-gitleaks-001",
+  "event": "secret.detected",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

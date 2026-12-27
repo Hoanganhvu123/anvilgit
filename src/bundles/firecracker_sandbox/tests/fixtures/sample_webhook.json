@@ -1,0 +1,6 @@
+{
+  "bundle": "firecracker_sandbox",
+  "delivery_id": "dlv-firecracker_sandbox-001",
+  "event": "vm.booted",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "secret_scan.scan_report",
+  "category": "secret_scan",
+  "display_name": "ScanReport",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

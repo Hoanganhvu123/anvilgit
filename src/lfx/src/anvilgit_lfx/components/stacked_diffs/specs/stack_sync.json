@@ -1,0 +1,12 @@
+{
+  "node_id": "stacked_diffs.stack_sync",
+  "category": "stacked_diffs",
+  "display_name": "StackSync",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

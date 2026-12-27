@@ -1,0 +1,6 @@
+{
+  "category": "test_migrations",
+  "suite": "fk_integrity",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

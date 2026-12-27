@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.skip_added",
+  "category": "tamper_guard",
+  "display_name": "SkipAdded",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

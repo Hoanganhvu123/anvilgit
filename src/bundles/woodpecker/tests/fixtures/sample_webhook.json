@@ -1,0 +1,6 @@
+{
+  "bundle": "woodpecker",
+  "delivery_id": "dlv-woodpecker-001",
+  "event": "pipeline.started",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

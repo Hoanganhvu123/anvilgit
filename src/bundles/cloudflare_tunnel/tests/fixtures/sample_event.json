@@ -1,0 +1,9 @@
+{
+  "bundle": "cloudflare_tunnel",
+  "event_type": "tunnel.healthy",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

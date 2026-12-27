@@ -1,0 +1,27 @@
+"""`events.hooks.spec` module for AnvilGit forge workflows."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(slots=True)
+class EventsHooksSpec:
+    """Handles `spec` responsibilities within `events.hooks`."""
+
+    identifier: str = "events.hooks.spec"
+    enabled: bool = True
+    version: str = "1.0.0"
+    options: dict[str, object] = field(default_factory=dict)
+
+    def execute(self, item: dict[str, object]) -> dict[str, object]:
+        return {
+            "module": self.identifier,
+            "enabled": self.enabled,
+            "input_keys": sorted(item.keys()),
+        }
+
+
+def run_events_hooks_spec(item: dict[str, object] | None = None) -> dict[str, object]:
+    """Run default `spec` logic for `events.hooks`."""
+    return EventsHooksSpec().execute(item or {})

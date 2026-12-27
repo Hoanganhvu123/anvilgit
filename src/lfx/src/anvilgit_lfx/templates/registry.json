@@ -1,0 +1,15 @@
+{
+  "package": "templates",
+  "description": "Built-in AnvilGit DAG templates for common pipelines",
+  "subpackages": [
+    "trail_gate",
+    "stack_ci",
+    "merge_batch",
+    "bisect_auto",
+    "secret_audit",
+    "mirror_sync",
+    "pkg_publish",
+    "nightly_gc"
+  ],
+  "version": "1.0.0"
+}

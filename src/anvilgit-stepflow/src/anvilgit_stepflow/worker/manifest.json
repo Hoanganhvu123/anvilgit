@@ -1,0 +1,11 @@
+{
+  "package": "worker",
+  "description": "Ephemeral runner lease client and heartbeat loops",
+  "modules": [
+    "lease",
+    "heartbeat",
+    "sandbox",
+    "drain"
+  ],
+  "version": "1.0.0"
+}

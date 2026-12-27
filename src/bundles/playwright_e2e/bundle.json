@@ -1,0 +1,26 @@
+{
+  "id": "playwright_e2e",
+  "name": "Playwright E2E",
+  "category": "test",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "http://127.0.0.1:8930/api/v1",
+  "protocols": [
+    "local",
+    "trace"
+  ],
+  "supported_events": [
+    "e2e.passed",
+    "trace.captured"
+  ],
+  "auth_scheme": "local_socket",
+  "env_prefix": "ANVILGIT_BUNDLE_PLAYWRIGHT_E2E_",
+  "entrypoint": "provider:PlaywrightE2eProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "test.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

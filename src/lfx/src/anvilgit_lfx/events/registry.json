@@ -1,0 +1,15 @@
+{
+  "package": "events",
+  "description": "Structured executor event stream and subscribers",
+  "subpackages": [
+    "types",
+    "emitters",
+    "filters",
+    "sinks",
+    "buffers",
+    "topics",
+    "replay",
+    "codecs"
+  ],
+  "version": "1.0.0"
+}

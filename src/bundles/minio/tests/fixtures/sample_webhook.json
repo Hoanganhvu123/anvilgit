@@ -1,0 +1,6 @@
+{
+  "bundle": "minio",
+  "delivery_id": "dlv-minio-001",
+  "event": "object.put",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

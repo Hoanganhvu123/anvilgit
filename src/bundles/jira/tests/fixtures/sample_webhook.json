@@ -1,0 +1,6 @@
+{
+  "bundle": "jira",
+  "delivery_id": "dlv-jira-001",
+  "event": "issue.transitioned",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

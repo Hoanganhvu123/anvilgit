@@ -1,0 +1,22 @@
+{
+  "service": "registry",
+  "subpackage": "schemas",
+  "layer": "artifacts",
+  "capabilities": [
+    "pypi_simple",
+    "npm_tarball",
+    "oci_manifest"
+  ],
+  "states": [
+    "staging",
+    "verified",
+    "published",
+    "yanked"
+  ],
+  "metrics": [
+    "uploads",
+    "downloads",
+    "verify_fail"
+  ],
+  "version": "1.0.0"
+}

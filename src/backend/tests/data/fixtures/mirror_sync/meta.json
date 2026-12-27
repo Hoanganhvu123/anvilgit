@@ -1,0 +1,5 @@
+{
+  "fixture": "mirror_sync",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

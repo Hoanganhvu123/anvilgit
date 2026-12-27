@@ -1,0 +1,12 @@
+{
+  "node_id": "audit_chain.export_bundle",
+  "category": "audit_chain",
+  "display_name": "ExportBundle",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "category": "secret_scan",
+  "description": "Secret regex and Shannon entropy scan nodes",
+  "nodes": [
+    "entropy_calc",
+    "token_pattern",
+    "private_key_hit",
+    "allowlist_check",
+    "diff_scan",
+    "history_scan",
+    "mask_value",
+    "scan_report"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "package": "log",
+  "description": "Low-level structured executor log record builders",
+  "subpackages": [
+    "records",
+    "fields",
+    "redact",
+    "levels",
+    "bridges",
+    "formatters",
+    "filters",
+    "sinks"
+  ],
+  "version": "1.0.0"
+}

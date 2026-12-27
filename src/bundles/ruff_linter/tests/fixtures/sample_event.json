@@ -1,0 +1,9 @@
+{
+  "bundle": "ruff_linter",
+  "event_type": "lint.clean",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

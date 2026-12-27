@@ -1,0 +1,15 @@
+{
+  "package": "upgrade",
+  "description": "Spec schema upgrade transforms and compat checks",
+  "subpackages": [
+    "migrations",
+    "rules",
+    "detectors",
+    "dry_run",
+    "reports",
+    "fallbacks",
+    "versions",
+    "checks"
+  ],
+  "version": "1.0.0"
+}

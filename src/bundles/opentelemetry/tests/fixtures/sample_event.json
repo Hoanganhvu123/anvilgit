@@ -1,0 +1,9 @@
+{
+  "bundle": "opentelemetry",
+  "event_type": "span.exported",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

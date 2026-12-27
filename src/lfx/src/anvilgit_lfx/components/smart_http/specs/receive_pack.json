@@ -1,0 +1,12 @@
+{
+  "node_id": "smart_http.receive_pack",
+  "category": "smart_http",
+  "display_name": "ReceivePack",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

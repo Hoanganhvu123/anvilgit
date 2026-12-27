@@ -1,0 +1,22 @@
+{
+  "service": "mcp_hub",
+  "subpackage": "schemas",
+  "layer": "agent",
+  "capabilities": [
+    "tool_schema",
+    "scope_check",
+    "rate_cap"
+  ],
+  "states": [
+    "registered",
+    "invoking",
+    "completed",
+    "rejected"
+  ],
+  "metrics": [
+    "mcp_calls",
+    "mcp_denied",
+    "tool_latency_ms"
+  ],
+  "version": "1.0.0"
+}

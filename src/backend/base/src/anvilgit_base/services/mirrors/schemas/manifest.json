@@ -1,0 +1,23 @@
+{
+  "service": "mirrors",
+  "subpackage": "schemas",
+  "layer": "sync",
+  "capabilities": [
+    "pull_mirror",
+    "push_mirror",
+    "ref_filter"
+  ],
+  "states": [
+    "idle",
+    "fetching",
+    "pushing",
+    "synced",
+    "diverged"
+  ],
+  "metrics": [
+    "mirror_syncs",
+    "drift_refs",
+    "sync_errors"
+  ],
+  "version": "1.0.0"
+}

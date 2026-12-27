@@ -1,0 +1,9 @@
+{
+  "bundle": "bors_queue",
+  "event_type": "batch.started",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

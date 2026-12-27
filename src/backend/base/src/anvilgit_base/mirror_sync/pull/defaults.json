@@ -1,0 +1,8 @@
+{
+  "domain": "mirror_sync",
+  "submodule": "pull",
+  "version": "1.0.0",
+  "enabled": true,
+  "max_retries": 3,
+  "timeout_ms": 5000
+}

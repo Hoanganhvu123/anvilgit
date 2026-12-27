@@ -1,0 +1,13 @@
+{
+  "package": "dag",
+  "description": "DAG model, topological sorting, cycle detection, and selective filtering",
+  "modules": [
+    "graph",
+    "topology",
+    "cycles",
+    "layers",
+    "filters",
+    "serializer"
+  ],
+  "version": "1.0.0"
+}

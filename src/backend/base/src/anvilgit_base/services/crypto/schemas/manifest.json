@@ -1,0 +1,22 @@
+{
+  "service": "crypto",
+  "subpackage": "schemas",
+  "layer": "security",
+  "capabilities": [
+    "hmac_sha256",
+    "sha256_digest",
+    "key_rotation"
+  ],
+  "states": [
+    "unverified",
+    "signed",
+    "valid",
+    "invalid"
+  ],
+  "metrics": [
+    "signs_done",
+    "verify_ok",
+    "verify_fail"
+  ],
+  "version": "1.0.0"
+}

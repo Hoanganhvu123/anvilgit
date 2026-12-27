@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_cargo.yank_crate",
+  "category": "registry_cargo",
+  "display_name": "YankCrate",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

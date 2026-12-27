@@ -1,0 +1,26 @@
+{
+  "id": "trivy",
+  "name": "Trivy",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://trivy.local/api",
+  "protocols": [
+    "https",
+    "oci"
+  ],
+  "supported_events": [
+    "image.scanned",
+    "cve.found"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_TRIVY_",
+  "entrypoint": "provider:TrivyProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

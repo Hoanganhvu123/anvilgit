@@ -1,0 +1,6 @@
+{
+  "bundle": "vault",
+  "delivery_id": "dlv-vault-001",
+  "event": "secret.rotated",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

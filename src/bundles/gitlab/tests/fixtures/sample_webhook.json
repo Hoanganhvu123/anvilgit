@@ -1,0 +1,6 @@
+{
+  "bundle": "gitlab",
+  "delivery_id": "dlv-gitlab-001",
+  "event": "push",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

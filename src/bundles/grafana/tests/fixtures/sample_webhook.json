@@ -1,0 +1,6 @@
+{
+  "bundle": "grafana",
+  "delivery_id": "dlv-grafana-001",
+  "event": "dashboard.synced",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

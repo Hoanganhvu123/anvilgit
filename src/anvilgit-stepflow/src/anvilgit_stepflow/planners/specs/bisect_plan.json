@@ -1,0 +1,5 @@
+{
+  "component": "planners.bisect_plan",
+  "version": "1.0.0",
+  "enabled": true
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "runners.quota_check",
+  "category": "runners",
+  "display_name": "QuotaCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

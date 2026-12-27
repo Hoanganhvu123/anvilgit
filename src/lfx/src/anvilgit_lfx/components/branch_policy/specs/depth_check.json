@@ -1,0 +1,12 @@
+{
+  "node_id": "branch_policy.depth_check",
+  "category": "branch_policy",
+  "display_name": "DepthCheck",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "package": "field_typing",
+  "description": "Rich Git Forge field type descriptors and guards",
+  "subpackages": [
+    "oids",
+    "refs",
+    "paths",
+    "globs",
+    "urls",
+    "secrets",
+    "scores",
+    "timestamps"
+  ],
+  "version": "1.0.0"
+}

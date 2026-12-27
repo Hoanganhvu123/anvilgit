@@ -1,0 +1,22 @@
+{
+  "service": "notifications",
+  "subpackage": "schemas",
+  "layer": "integration",
+  "capabilities": [
+    "digest_batch",
+    "mention_route",
+    "escalation"
+  ],
+  "states": [
+    "queued",
+    "routing",
+    "delivered",
+    "muted"
+  ],
+  "metrics": [
+    "sent_ok",
+    "suppressed",
+    "bounced"
+  ],
+  "version": "1.0.0"
+}

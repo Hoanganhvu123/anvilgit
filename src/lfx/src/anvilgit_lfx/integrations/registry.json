@@ -1,0 +1,15 @@
+{
+  "package": "integrations",
+  "description": "Shared connector abstractions for external platforms",
+  "subpackages": [
+    "scm",
+    "ci",
+    "agents",
+    "registries",
+    "security",
+    "cloud",
+    "alerts",
+    "observability"
+  ],
+  "version": "1.0.0"
+}

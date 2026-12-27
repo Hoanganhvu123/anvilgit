@@ -1,0 +1,15 @@
+{
+  "package": "type_extraction",
+  "description": "Runtime signature and annotation introspection",
+  "subpackages": [
+    "signatures",
+    "generics",
+    "unions",
+    "docstrings",
+    "defaults",
+    "protocols",
+    "schemas",
+    "errors"
+  ],
+  "version": "1.0.0"
+}

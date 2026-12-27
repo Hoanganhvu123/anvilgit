@@ -1,0 +1,9 @@
+{
+  "bundle": "cargo_registry",
+  "event_type": "crate.published",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "node_id": "notifications.trail_card",
+  "category": "notifications",
+  "display_name": "TrailCard",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

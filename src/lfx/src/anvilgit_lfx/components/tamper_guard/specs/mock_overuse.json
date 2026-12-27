@@ -1,0 +1,12 @@
+{
+  "node_id": "tamper_guard.mock_overuse",
+  "category": "tamper_guard",
+  "display_name": "MockOveruse",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

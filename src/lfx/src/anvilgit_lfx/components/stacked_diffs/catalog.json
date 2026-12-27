@@ -1,0 +1,15 @@
+{
+  "category": "stacked_diffs",
+  "description": "Stacked diff and change_id lineage nodes",
+  "nodes": [
+    "stack_create",
+    "layer_push",
+    "layer_reorder",
+    "change_id_bind",
+    "rebase_plan",
+    "depth_guard",
+    "stack_split",
+    "stack_sync"
+  ],
+  "version": "1.0.0"
+}

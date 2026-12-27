@@ -1,0 +1,6 @@
+{
+  "bundle": "bors_queue",
+  "delivery_id": "dlv-bors_queue-001",
+  "event": "batch.started",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

@@ -1,0 +1,15 @@
+{
+  "package": "inputs",
+  "description": "Declarative input widgets and coercion specs",
+  "subpackages": [
+    "text",
+    "numeric",
+    "choices",
+    "booleans",
+    "files",
+    "refs",
+    "tables",
+    "secrets"
+  ],
+  "version": "1.0.0"
+}

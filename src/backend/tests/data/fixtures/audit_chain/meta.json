@@ -1,0 +1,5 @@
+{
+  "fixture": "audit_chain",
+  "owner": "anvilgit-qa",
+  "deterministic": true
+}

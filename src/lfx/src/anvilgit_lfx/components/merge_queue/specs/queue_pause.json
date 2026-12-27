@@ -1,0 +1,12 @@
+{
+  "node_id": "merge_queue.queue_pause",
+  "category": "merge_queue",
+  "display_name": "QueuePause",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

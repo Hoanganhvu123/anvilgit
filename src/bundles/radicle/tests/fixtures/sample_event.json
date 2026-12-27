@@ -1,0 +1,9 @@
+{
+  "bundle": "radicle",
+  "event_type": "cob.updated",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

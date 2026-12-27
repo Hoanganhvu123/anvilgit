@@ -1,0 +1,22 @@
+{
+  "service": "policy",
+  "subpackage": "schemas",
+  "layer": "security",
+  "capabilities": [
+    "max_depth_5",
+    "waiver_ttl",
+    "protected_ref"
+  ],
+  "states": [
+    "draft",
+    "enforced",
+    "waived",
+    "expired"
+  ],
+  "metrics": [
+    "evals_run",
+    "blocks",
+    "waivers_used"
+  ],
+  "version": "1.0.0"
+}

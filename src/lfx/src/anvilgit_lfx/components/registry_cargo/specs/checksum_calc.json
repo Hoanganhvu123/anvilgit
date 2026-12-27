@@ -1,0 +1,12 @@
+{
+  "node_id": "registry_cargo.checksum_calc",
+  "category": "registry_cargo",
+  "display_name": "ChecksumCalc",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

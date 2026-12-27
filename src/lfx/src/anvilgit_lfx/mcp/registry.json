@@ -1,0 +1,15 @@
+{
+  "package": "mcp",
+  "description": "MCP tool schema adapter and parameter validator",
+  "subpackages": [
+    "schemas",
+    "adapters",
+    "dispatch",
+    "guards",
+    "sessions",
+    "resources",
+    "prompts",
+    "errors"
+  ],
+  "version": "1.0.0"
+}

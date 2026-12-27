@@ -1,0 +1,6 @@
+{
+  "bundle": "ssh_ca",
+  "delivery_id": "dlv-ssh_ca-001",
+  "event": "cert.issued",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

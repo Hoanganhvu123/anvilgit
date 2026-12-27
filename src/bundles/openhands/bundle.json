@@ -1,0 +1,27 @@
+{
+  "id": "openhands",
+  "name": "OpenHands",
+  "category": "agent",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://app.openhands.local/api",
+  "protocols": [
+    "https",
+    "mcp",
+    "sse"
+  ],
+  "supported_events": [
+    "trajectory.step",
+    "worktree.ready"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_OPENHANDS_",
+  "entrypoint": "provider:OpenhandsProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "agent.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

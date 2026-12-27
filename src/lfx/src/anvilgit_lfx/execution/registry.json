@@ -1,0 +1,15 @@
+{
+  "package": "execution",
+  "description": "Asyncio task pool, retry policies, and cancellations",
+  "subpackages": [
+    "pool",
+    "scheduler",
+    "retry",
+    "timeouts",
+    "cancel",
+    "limits",
+    "hooks",
+    "telemetry"
+  ],
+  "version": "1.0.0"
+}

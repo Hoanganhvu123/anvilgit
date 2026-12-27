@@ -1,0 +1,6 @@
+{
+  "bundle": "github",
+  "delivery_id": "dlv-github-001",
+  "event": "push",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

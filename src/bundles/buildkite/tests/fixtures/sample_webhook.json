@@ -1,0 +1,6 @@
+{
+  "bundle": "buildkite",
+  "delivery_id": "dlv-buildkite-001",
+  "event": "build.running",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

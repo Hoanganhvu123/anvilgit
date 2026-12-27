@@ -1,0 +1,26 @@
+{
+  "id": "redis",
+  "name": "Redis",
+  "category": "data",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "redis://127.0.0.1:6379/0",
+  "protocols": [
+    "resp",
+    "tcp"
+  ],
+  "supported_events": [
+    "cache.evicted",
+    "stream.trimmed"
+  ],
+  "auth_scheme": "auth_pass",
+  "env_prefix": "ANVILGIT_BUNDLE_REDIS_",
+  "entrypoint": "provider:RedisProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "data.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

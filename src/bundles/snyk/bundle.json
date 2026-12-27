@@ -1,0 +1,26 @@
+{
+  "id": "snyk",
+  "name": "Snyk",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.snyk.io/rest",
+  "protocols": [
+    "https",
+    "webhook"
+  ],
+  "supported_events": [
+    "vuln.detected",
+    "scan.finished"
+  ],
+  "auth_scheme": "token_header",
+  "env_prefix": "ANVILGIT_BUNDLE_SNYK_",
+  "entrypoint": "provider:SnykProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

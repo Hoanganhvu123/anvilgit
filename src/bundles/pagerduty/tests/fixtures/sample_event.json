@@ -1,0 +1,9 @@
+{
+  "bundle": "pagerduty",
+  "event_type": "incident.triggered",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

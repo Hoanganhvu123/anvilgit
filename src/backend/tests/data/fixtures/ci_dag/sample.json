@@ -1,0 +1,6 @@
+{
+  "fixture": "ci_dag",
+  "org": "anvil-labs",
+  "repo": "core-forge",
+  "schema_version": "1.0.0"
+}

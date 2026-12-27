@@ -1,0 +1,1683 @@
+{
+  "version": "1.0.0",
+  "bundle_count": 64,
+  "bundles": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "scm",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.github.com",
+      "protocols": [
+        "https",
+        "git",
+        "webhook"
+      ],
+      "supported_events": [
+        "push",
+        "pull_request",
+        "check_run"
+      ],
+      "auth_scheme": "oauth2_app",
+      "env_prefix": "ANVILGIT_BUNDLE_GITHUB_",
+      "entrypoint": "provider:GithubProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "scm.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "category": "scm",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://gitlab.com/api/v4",
+      "protocols": [
+        "https",
+        "git",
+        "webhook"
+      ],
+      "supported_events": [
+        "push",
+        "merge_request",
+        "pipeline"
+      ],
+      "auth_scheme": "pat_bearer",
+      "env_prefix": "ANVILGIT_BUNDLE_GITLAB_",
+      "entrypoint": "provider:GitlabProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "scm.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "category": "scm",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://gitea.local/api/v1",
+      "protocols": [
+        "https",
+        "git",
+        "webhook"
+      ],
+      "supported_events": [
+        "push",
+        "pull_request",
+        "release"
+      ],
+      "auth_scheme": "token_header",
+      "env_prefix": "ANVILGIT_BUNDLE_GITEA_",
+      "entrypoint": "provider:GiteaProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "scm.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "forgejo",
+      "name": "Forgejo",
+      "category": "scm",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://codeberg.org/api/v1",
+      "protocols": [
+        "https",
+        "git",
+        "webhook"
+      ],
+      "supported_events": [
+        "push",
+        "pull_request",
+        "actions"
+      ],
+      "auth_scheme": "token_header",
+      "env_prefix": "ANVILGIT_BUNDLE_FORGEJO_",
+      "entrypoint": "provider:ForgejoProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "scm.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket",
+      "category": "scm",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.bitbucket.org/2.0",
+      "protocols": [
+        "https",
+        "git",
+        "webhook"
+      ],
+      "supported_events": [
+        "repo:push",
+        "pullrequest:created"
+      ],
+      "auth_scheme": "oauth2_bearer",
+      "env_prefix": "ANVILGIT_BUNDLE_BITBUCKET_",
+      "entrypoint": "provider:BitbucketProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "scm.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "claude_code",
+      "name": "Claude Code",
+      "category": "agent",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.anthropic.com/v1",
+      "protocols": [
+        "https",
+        "mcp"
+      ],
+      "supported_events": [
+        "session.started",
+        "trail.submitted"
+      ],
+      "auth_scheme": "api_key_header",
+      "env_prefix": "ANVILGIT_BUNDLE_CLAUDE_CODE_",
+      "entrypoint": "provider:ClaudeCodeProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "agent.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "cursor_origin",
+      "name": "Cursor Origin",
+      "category": "agent",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.cursor.local/v1",
+      "protocols": [
+        "https",
+        "mcp"
+      ],
+      "supported_events": [
+        "patch.ready",
+        "context.bound"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_CURSOR_ORIGIN_",
+      "entrypoint": "provider:CursorOriginProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "agent.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "category": "agent",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://app.openhands.local/api",
+      "protocols": [
+        "https",
+        "mcp",
+        "sse"
+      ],
+      "supported_events": [
+        "trajectory.step",
+        "worktree.ready"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_OPENHANDS_",
+      "entrypoint": "provider:OpenhandsProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "agent.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "category": "agent",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "https",
+        "mcp",
+        "sse"
+      ],
+      "supported_events": [
+        "swarm.handoff",
+        "trail.verified"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_ANTIGRAVITY_",
+      "entrypoint": "provider:AntigravityProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "agent.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "category": "agent",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.codex.local/v1",
+      "protocols": [
+        "https",
+        "mcp"
+      ],
+      "supported_events": [
+        "task.completed",
+        "diff.emitted"
+      ],
+      "auth_scheme": "api_key_header",
+      "env_prefix": "ANVILGIT_BUNDLE_CODEX_",
+      "entrypoint": "provider:CodexProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "agent.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "woodpecker",
+      "name": "Woodpecker CI",
+      "category": "ci",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://woodpecker.local/api",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "pipeline.started",
+        "pipeline.finished"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_WOODPECKER_",
+      "entrypoint": "provider:WoodpeckerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "ci.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "buildkite",
+      "name": "Buildkite",
+      "category": "ci",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.buildkite.com/v2",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "build.running",
+        "build.finished"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_BUILDKITE_",
+      "entrypoint": "provider:BuildkiteProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "ci.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "depot",
+      "name": "Depot",
+      "category": "ci",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.depot.dev",
+      "protocols": [
+        "https",
+        "grpc"
+      ],
+      "supported_events": [
+        "build.cached",
+        "image.pushed"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_DEPOT_",
+      "entrypoint": "provider:DepotProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "ci.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "cloud",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.vercel.com",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "deployment.created",
+        "deployment.ready"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_VERCEL_",
+      "entrypoint": "provider:VercelProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "cloud.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "category": "cloud",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.cloudflare.com/client/v4",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "worker.deployed",
+        "zone.purged"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_CLOUDFLARE_",
+      "entrypoint": "provider:CloudflareProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "cloud.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "docker_oci",
+      "name": "Docker OCI",
+      "category": "registry",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://registry.local/v2",
+      "protocols": [
+        "https",
+        "oci"
+      ],
+      "supported_events": [
+        "manifest.pushed",
+        "manifest.deleted"
+      ],
+      "auth_scheme": "basic_token",
+      "env_prefix": "ANVILGIT_BUNDLE_DOCKER_OCI_",
+      "entrypoint": "provider:DockerOciProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "registry.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "pypi_registry",
+      "name": "PyPI Registry",
+      "category": "registry",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://upload.pypi.org/legacy",
+      "protocols": [
+        "https",
+        "simple"
+      ],
+      "supported_events": [
+        "wheel.uploaded",
+        "release.yanked"
+      ],
+      "auth_scheme": "api_token",
+      "env_prefix": "ANVILGIT_BUNDLE_PYPI_REGISTRY_",
+      "entrypoint": "provider:PypiRegistryProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "registry.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "npm_registry",
+      "name": "npm Registry",
+      "category": "registry",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://registry.npmjs.org",
+      "protocols": [
+        "https",
+        "tarball"
+      ],
+      "supported_events": [
+        "package.published",
+        "dist_tag.updated"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_NPM_REGISTRY_",
+      "entrypoint": "provider:NpmRegistryProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "registry.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "cargo_registry",
+      "name": "Cargo Registry",
+      "category": "registry",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://crates.io/api/v1",
+      "protocols": [
+        "https",
+        "sparse"
+      ],
+      "supported_events": [
+        "crate.published",
+        "crate.yanked"
+      ],
+      "auth_scheme": "api_token",
+      "env_prefix": "ANVILGIT_BUNDLE_CARGO_REGISTRY_",
+      "entrypoint": "provider:CargoRegistryProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "registry.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "jujutsu",
+      "name": "Jujutsu (jj)",
+      "category": "vcs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/git",
+      "protocols": [
+        "git",
+        "local"
+      ],
+      "supported_events": [
+        "change_id.created",
+        "stack.rebased"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_JUJUTSU_",
+      "entrypoint": "provider:JujutsuProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "vcs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "gitbutler",
+      "name": "GitButler",
+      "category": "vcs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/git",
+      "protocols": [
+        "git",
+        "local"
+      ],
+      "supported_events": [
+        "lane.updated",
+        "oplog.snapshot"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_GITBUTLER_",
+      "entrypoint": "provider:GitbutlerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "vcs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "radicle",
+      "name": "Radicle",
+      "category": "vcs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://seed.radicle.local",
+      "protocols": [
+        "git",
+        "p2p"
+      ],
+      "supported_events": [
+        "cob.updated",
+        "ref.replicated"
+      ],
+      "auth_scheme": "ed25519_key",
+      "env_prefix": "ANVILGIT_BUNDLE_RADICLE_",
+      "entrypoint": "provider:RadicleProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "vcs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "bors_queue",
+      "name": "bors-ng Queue",
+      "category": "vcs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "batch.started",
+        "batch.bisected"
+      ],
+      "auth_scheme": "hmac_signed",
+      "env_prefix": "ANVILGIT_BUNDLE_BORS_QUEUE_",
+      "entrypoint": "provider:BorsQueueProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "vcs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.snyk.io/rest",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "vuln.detected",
+        "scan.finished"
+      ],
+      "auth_scheme": "token_header",
+      "env_prefix": "ANVILGIT_BUNDLE_SNYK_",
+      "entrypoint": "provider:SnykProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://trivy.local/api",
+      "protocols": [
+        "https",
+        "oci"
+      ],
+      "supported_events": [
+        "image.scanned",
+        "cve.found"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_TRIVY_",
+      "entrypoint": "provider:TrivyProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://semgrep.dev/api/v1",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "rule.matched",
+        "diff.audited"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_SEMGREP_",
+      "entrypoint": "provider:SemgrepProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "sarif"
+      ],
+      "supported_events": [
+        "secret.detected",
+        "push.blocked"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_GITLEAKS_",
+      "entrypoint": "provider:GitleaksProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "notify",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://slack.com/api",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "trail.blocked",
+        "batch.failed"
+      ],
+      "auth_scheme": "bot_oauth",
+      "env_prefix": "ANVILGIT_BUNDLE_SLACK_",
+      "entrypoint": "provider:SlackProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "notify.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "category": "planning",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.linear.app/graphql",
+      "protocols": [
+        "https",
+        "graphql",
+        "webhook"
+      ],
+      "supported_events": [
+        "issue.updated",
+        "cycle.changed"
+      ],
+      "auth_scheme": "api_key_header",
+      "env_prefix": "ANVILGIT_BUNDLE_LINEAR_",
+      "entrypoint": "provider:LinearProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "planning.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "category": "planning",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://jira.local/rest/api/3",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "issue.transitioned",
+        "sprint.closed"
+      ],
+      "auth_scheme": "basic_token",
+      "env_prefix": "ANVILGIT_BUNDLE_JIRA_",
+      "entrypoint": "provider:JiraProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "planning.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty",
+      "category": "notify",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://events.pagerduty.com/v2",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "incident.triggered",
+        "incident.resolved"
+      ],
+      "auth_scheme": "routing_key",
+      "env_prefix": "ANVILGIT_BUNDLE_PAGERDUTY_",
+      "entrypoint": "provider:PagerdutyProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "notify.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "obs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://sentry.io/api/0",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "error.regressed",
+        "release.created"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_SENTRY_",
+      "entrypoint": "provider:SentryProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "obs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "category": "obs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.datadoghq.com/api/v2",
+      "protocols": [
+        "https",
+        "otlp"
+      ],
+      "supported_events": [
+        "metric.anomaly",
+        "monitor.alert"
+      ],
+      "auth_scheme": "api_key_header",
+      "env_prefix": "ANVILGIT_BUNDLE_DATADOG_",
+      "entrypoint": "provider:DatadogProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "obs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "category": "obs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:4317",
+      "protocols": [
+        "otlp",
+        "grpc",
+        "https"
+      ],
+      "supported_events": [
+        "span.exported",
+        "trace.linked"
+      ],
+      "auth_scheme": "none_local",
+      "env_prefix": "ANVILGIT_BUNDLE_OPENTELEMETRY_",
+      "entrypoint": "provider:OpentelemetryProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "obs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "aws_s3",
+      "name": "AWS S3",
+      "category": "storage",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://s3.amazonaws.com",
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "supported_events": [
+        "object.put",
+        "lifecycle.expired"
+      ],
+      "auth_scheme": "sigv4",
+      "env_prefix": "ANVILGIT_BUNDLE_AWS_S3_",
+      "entrypoint": "provider:AwsS3Provider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "storage.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "category": "storage",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:9000",
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "supported_events": [
+        "object.put",
+        "bucket.health"
+      ],
+      "auth_scheme": "sigv4",
+      "env_prefix": "ANVILGIT_BUNDLE_MINIO_",
+      "entrypoint": "provider:MinioProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "storage.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "rustfs",
+      "name": "RustFS",
+      "category": "storage",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:9000",
+      "protocols": [
+        "https",
+        "s3"
+      ],
+      "supported_events": [
+        "blob.written",
+        "blob.verified"
+      ],
+      "auth_scheme": "sigv4",
+      "env_prefix": "ANVILGIT_BUNDLE_RUSTFS_",
+      "entrypoint": "provider:RustfsProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "storage.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "category": "data",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "postgresql://127.0.0.1:5432/anvilgit",
+      "protocols": [
+        "sql",
+        "tcp"
+      ],
+      "supported_events": [
+        "migration.applied",
+        "pool.saturated"
+      ],
+      "auth_scheme": "db_uri",
+      "env_prefix": "ANVILGIT_BUNDLE_POSTGRES_",
+      "entrypoint": "provider:PostgresProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "data.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite WAL",
+      "category": "data",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "sqlite:///anvilgit.db",
+      "protocols": [
+        "sql",
+        "local"
+      ],
+      "supported_events": [
+        "checkpoint.wal",
+        "vacuum.done"
+      ],
+      "auth_scheme": "local_file",
+      "env_prefix": "ANVILGIT_BUNDLE_SQLITE_",
+      "entrypoint": "provider:SqliteProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "data.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "data",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "redis://127.0.0.1:6379/0",
+      "protocols": [
+        "resp",
+        "tcp"
+      ],
+      "supported_events": [
+        "cache.evicted",
+        "stream.trimmed"
+      ],
+      "auth_scheme": "auth_pass",
+      "env_prefix": "ANVILGIT_BUNDLE_REDIS_",
+      "entrypoint": "provider:RedisProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "data.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "vault",
+      "name": "HashiCorp Vault",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://vault.local/v1",
+      "protocols": [
+        "https",
+        "kv2"
+      ],
+      "supported_events": [
+        "secret.rotated",
+        "lease.expired"
+      ],
+      "auth_scheme": "vault_token",
+      "env_prefix": "ANVILGIT_BUNDLE_VAULT_",
+      "entrypoint": "provider:VaultProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "oidc",
+      "name": "OIDC Provider",
+      "category": "identity",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://idp.local/.well-known",
+      "protocols": [
+        "https",
+        "oidc"
+      ],
+      "supported_events": [
+        "user.authenticated",
+        "jwks.rotated"
+      ],
+      "auth_scheme": "oauth2_pkce",
+      "env_prefix": "ANVILGIT_BUNDLE_OIDC_",
+      "entrypoint": "provider:OidcProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "identity.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "saml",
+      "name": "SAML 2.0",
+      "category": "identity",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://sso.local/saml2",
+      "protocols": [
+        "https",
+        "xml"
+      ],
+      "supported_events": [
+        "assertion.verified",
+        "metadata.updated"
+      ],
+      "auth_scheme": "x509_cert",
+      "env_prefix": "ANVILGIT_BUNDLE_SAML_",
+      "entrypoint": "provider:SamlProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "identity.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "ssh_ca",
+      "name": "SSH CA",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://ca.local/ssh",
+      "protocols": [
+        "ssh",
+        "https"
+      ],
+      "supported_events": [
+        "cert.issued",
+        "cert.revoked"
+      ],
+      "auth_scheme": "mtls_cert",
+      "env_prefix": "ANVILGIT_BUNDLE_SSH_CA_",
+      "entrypoint": "provider:SshCaProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "gpg_sigstore",
+      "name": "GPG Sigstore",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://rekor.sigstore.dev/api/v1",
+      "protocols": [
+        "https",
+        "tlog"
+      ],
+      "supported_events": [
+        "commit.verified",
+        "entry.logged"
+      ],
+      "auth_scheme": "keyless_oidc",
+      "env_prefix": "ANVILGIT_BUNDLE_GPG_SIGSTORE_",
+      "entrypoint": "provider:GpgSigstoreProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "cosign",
+      "name": "Cosign",
+      "category": "security",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://rekor.sigstore.dev",
+      "protocols": [
+        "https",
+        "oci"
+      ],
+      "supported_events": [
+        "signature.verified",
+        "attestation.created"
+      ],
+      "auth_scheme": "keyless_oidc",
+      "env_prefix": "ANVILGIT_BUNDLE_COSIGN_",
+      "entrypoint": "provider:CosignProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "security.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "nix",
+      "name": "Nix Flakes",
+      "category": "build",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://cache.nixos.org",
+      "protocols": [
+        "https",
+        "nar"
+      ],
+      "supported_events": [
+        "derivation.built",
+        "cache.hit"
+      ],
+      "auth_scheme": "ed25519_key",
+      "env_prefix": "ANVILGIT_BUNDLE_NIX_",
+      "entrypoint": "provider:NixProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "build.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel Remote",
+      "category": "build",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://bazel.local:8980",
+      "protocols": [
+        "grpc",
+        "https"
+      ],
+      "supported_events": [
+        "action.cached",
+        "target.built"
+      ],
+      "auth_scheme": "mtls_cert",
+      "env_prefix": "ANVILGIT_BUNDLE_BAZEL_",
+      "entrypoint": "provider:BazelProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "build.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "turborepo",
+      "name": "Turborepo",
+      "category": "build",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://turbo.local/v8",
+      "protocols": [
+        "https",
+        "tar"
+      ],
+      "supported_events": [
+        "artifact.hit",
+        "task.finished"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_TURBOREPO_",
+      "entrypoint": "provider:TurborepoProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "build.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "pytest_runner",
+      "name": "Pytest Runner",
+      "category": "test",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "junit"
+      ],
+      "supported_events": [
+        "suite.passed",
+        "assert.tampered"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_PYTEST_RUNNER_",
+      "entrypoint": "provider:PytestRunnerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "test.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "vitest_runner",
+      "name": "Vitest Runner",
+      "category": "test",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "json"
+      ],
+      "supported_events": [
+        "suite.passed",
+        "snapshot.changed"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_VITEST_RUNNER_",
+      "entrypoint": "provider:VitestRunnerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "test.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "ruff_linter",
+      "name": "Ruff Linter",
+      "category": "quality",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "sarif"
+      ],
+      "supported_events": [
+        "lint.clean",
+        "lint.failed"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_RUFF_LINTER_",
+      "entrypoint": "provider:RuffLinterProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "quality.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "mypy_checker",
+      "name": "mypy Checker",
+      "category": "quality",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "json"
+      ],
+      "supported_events": [
+        "types.clean",
+        "types.failed"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_MYPY_CHECKER_",
+      "entrypoint": "provider:MypyCheckerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "quality.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "biome_formatter",
+      "name": "Biome Formatter",
+      "category": "quality",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "json"
+      ],
+      "supported_events": [
+        "format.clean",
+        "format.drift"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_BIOME_FORMATTER_",
+      "entrypoint": "provider:BiomeFormatterProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "quality.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "playwright_e2e",
+      "name": "Playwright E2E",
+      "category": "test",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8930/api/v1",
+      "protocols": [
+        "local",
+        "trace"
+      ],
+      "supported_events": [
+        "e2e.passed",
+        "trace.captured"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_PLAYWRIGHT_E2E_",
+      "entrypoint": "provider:PlaywrightE2eProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "test.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "k8s_runner",
+      "name": "Kubernetes Runner",
+      "category": "sandbox",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://kubernetes.default.svc",
+      "protocols": [
+        "https",
+        "k8s"
+      ],
+      "supported_events": [
+        "pod.scheduled",
+        "pod.completed"
+      ],
+      "auth_scheme": "service_account",
+      "env_prefix": "ANVILGIT_BUNDLE_K8S_RUNNER_",
+      "entrypoint": "provider:K8sRunnerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "sandbox.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "firecracker_sandbox",
+      "name": "Firecracker MicroVM",
+      "category": "sandbox",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:8935",
+      "protocols": [
+        "unix",
+        "vsock"
+      ],
+      "supported_events": [
+        "vm.booted",
+        "vm.destroyed"
+      ],
+      "auth_scheme": "local_socket",
+      "env_prefix": "ANVILGIT_BUNDLE_FIRECRACKER_SANDBOX_",
+      "entrypoint": "provider:FirecrackerSandboxProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "sandbox.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "e2b_sandbox",
+      "name": "E2B Sandbox",
+      "category": "sandbox",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.e2b.dev",
+      "protocols": [
+        "https",
+        "ws"
+      ],
+      "supported_events": [
+        "sandbox.started",
+        "sandbox.killed"
+      ],
+      "auth_scheme": "api_key_header",
+      "env_prefix": "ANVILGIT_BUNDLE_E2B_SANDBOX_",
+      "entrypoint": "provider:E2bSandboxProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "sandbox.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "modal_runner",
+      "name": "Modal Runner",
+      "category": "sandbox",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.modal.com",
+      "protocols": [
+        "grpc",
+        "https"
+      ],
+      "supported_events": [
+        "container.spawned",
+        "job.finished"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_MODAL_RUNNER_",
+      "entrypoint": "provider:ModalRunnerProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "sandbox.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "fly_machines",
+      "name": "Fly Machines",
+      "category": "sandbox",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.machines.dev/v1",
+      "protocols": [
+        "https",
+        "wg"
+      ],
+      "supported_events": [
+        "machine.started",
+        "machine.stopped"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_FLY_MACHINES_",
+      "entrypoint": "provider:FlyMachinesProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "sandbox.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "category": "network",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.tailscale.com/api/v2",
+      "protocols": [
+        "https",
+        "wg"
+      ],
+      "supported_events": [
+        "device.authorized",
+        "acl.synced"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_TAILSCALE_",
+      "entrypoint": "provider:TailscaleProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "network.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "cloudflare_tunnel",
+      "name": "Cloudflare Tunnel",
+      "category": "network",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "https://api.cloudflare.com/client/v4",
+      "protocols": [
+        "https",
+        "quic"
+      ],
+      "supported_events": [
+        "tunnel.healthy",
+        "route.updated"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_CLOUDFLARE_TUNNEL_",
+      "entrypoint": "provider:CloudflareTunnelProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "network.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "obs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:9090/api/v1",
+      "protocols": [
+        "https",
+        "promql"
+      ],
+      "supported_events": [
+        "scrape.ok",
+        "alert.firing"
+      ],
+      "auth_scheme": "none_local",
+      "env_prefix": "ANVILGIT_BUNDLE_PROMETHEUS_",
+      "entrypoint": "provider:PrometheusProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "obs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "obs",
+      "version": "1.0.0",
+      "anvilgit_min_version": "1.0.0",
+      "license": "Apache-2.0",
+      "default_endpoint": "http://127.0.0.1:3000/api",
+      "protocols": [
+        "https",
+        "webhook"
+      ],
+      "supported_events": [
+        "dashboard.synced",
+        "alert.resolved"
+      ],
+      "auth_scheme": "bearer_jwt",
+      "env_prefix": "ANVILGIT_BUNDLE_GRAFANA_",
+      "entrypoint": "provider:GrafanaProvider",
+      "config_schema_ref": "schemas/bundle_schema.json",
+      "capabilities": [
+        "obs.sync",
+        "health.probe",
+        "event.map"
+      ]
+    }
+  ]
+}

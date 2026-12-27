@@ -1,0 +1,26 @@
+{
+  "id": "cosign",
+  "name": "Cosign",
+  "category": "security",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://rekor.sigstore.dev",
+  "protocols": [
+    "https",
+    "oci"
+  ],
+  "supported_events": [
+    "signature.verified",
+    "attestation.created"
+  ],
+  "auth_scheme": "keyless_oidc",
+  "env_prefix": "ANVILGIT_BUNDLE_COSIGN_",
+  "entrypoint": "provider:CosignProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "security.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

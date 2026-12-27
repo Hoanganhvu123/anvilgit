@@ -1,0 +1,12 @@
+{
+  "node_id": "webhooks.hmac_sign",
+  "category": "webhooks",
+  "display_name": "HmacSign",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

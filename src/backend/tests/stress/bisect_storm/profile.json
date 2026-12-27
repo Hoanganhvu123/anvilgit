@@ -1,0 +1,6 @@
+{
+  "category": "stress",
+  "suite": "bisect_storm",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

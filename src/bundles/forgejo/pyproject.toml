@@ -1,0 +1,10 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anvilgit-bundle-forgejo"
+version = "1.0.0"
+description = "Forgejo integration bundle for AnvilGit"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"

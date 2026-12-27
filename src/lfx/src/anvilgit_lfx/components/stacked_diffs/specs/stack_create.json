@@ -1,0 +1,12 @@
+{
+  "node_id": "stacked_diffs.stack_create",
+  "category": "stacked_diffs",
+  "display_name": "StackCreate",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

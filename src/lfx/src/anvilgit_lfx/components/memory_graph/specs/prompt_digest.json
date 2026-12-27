@@ -1,0 +1,12 @@
+{
+  "node_id": "memory_graph.prompt_digest",
+  "category": "memory_graph",
+  "display_name": "PromptDigest",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

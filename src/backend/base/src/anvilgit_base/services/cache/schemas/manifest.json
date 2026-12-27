@@ -1,0 +1,22 @@
+{
+  "service": "cache",
+  "subpackage": "schemas",
+  "layer": "infra",
+  "capabilities": [
+    "lru_memory",
+    "redis_adapter",
+    "ttl_jitter"
+  ],
+  "states": [
+    "cold",
+    "warm",
+    "stale",
+    "evicted"
+  ],
+  "metrics": [
+    "cache_hit",
+    "cache_miss",
+    "evictions"
+  ],
+  "version": "1.0.0"
+}

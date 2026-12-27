@@ -1,0 +1,9 @@
+{
+  "bundle": "sentry",
+  "event_type": "error.regressed",
+  "payload": {
+    "org": "anvil-labs",
+    "repo": "core-forge",
+    "ref": "refs/heads/main"
+  }
+}

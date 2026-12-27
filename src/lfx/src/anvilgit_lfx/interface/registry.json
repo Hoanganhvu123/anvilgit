@@ -1,0 +1,15 @@
+{
+  "package": "interface",
+  "description": "Executor plugin interfaces and lifecycle protocols",
+  "subpackages": [
+    "components",
+    "storage",
+    "cache",
+    "tracing",
+    "auth",
+    "webhooks",
+    "runners",
+    "mirrors"
+  ],
+  "version": "1.0.0"
+}

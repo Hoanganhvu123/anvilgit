@@ -1,0 +1,15 @@
+{
+  "package": "io",
+  "description": "Typed input/output port definitions and stream helpers",
+  "subpackages": [
+    "ports",
+    "streams",
+    "frames",
+    "chunks",
+    "digests",
+    "csv_safe",
+    "json_lines",
+    "bounds"
+  ],
+  "version": "1.0.0"
+}

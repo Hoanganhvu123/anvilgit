@@ -1,0 +1,6 @@
+{
+  "bundle": "fly_machines",
+  "delivery_id": "dlv-fly_machines-001",
+  "event": "machine.started",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

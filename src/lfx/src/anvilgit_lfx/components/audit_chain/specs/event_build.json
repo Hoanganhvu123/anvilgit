@@ -1,0 +1,12 @@
+{
+  "node_id": "audit_chain.event_build",
+  "category": "audit_chain",
+  "display_name": "EventBuild",
+  "inputs": [
+    "payload"
+  ],
+  "outputs": [
+    "result"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "bundle": "radicle",
+  "delivery_id": "dlv-radicle-001",
+  "event": "cob.updated",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

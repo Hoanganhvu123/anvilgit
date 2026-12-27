@@ -1,0 +1,26 @@
+{
+  "id": "sqlite",
+  "name": "SQLite WAL",
+  "category": "data",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "sqlite:///anvilgit.db",
+  "protocols": [
+    "sql",
+    "local"
+  ],
+  "supported_events": [
+    "checkpoint.wal",
+    "vacuum.done"
+  ],
+  "auth_scheme": "local_file",
+  "env_prefix": "ANVILGIT_BUNDLE_SQLITE_",
+  "entrypoint": "provider:SqliteProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "data.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

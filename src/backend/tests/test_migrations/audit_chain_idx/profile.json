@@ -1,0 +1,6 @@
+{
+  "category": "test_migrations",
+  "suite": "audit_chain_idx",
+  "target_p95_ms": 250,
+  "max_errors": 0
+}

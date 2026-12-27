@@ -1,0 +1,26 @@
+{
+  "id": "postgres",
+  "name": "PostgreSQL",
+  "category": "data",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "postgresql://127.0.0.1:5432/anvilgit",
+  "protocols": [
+    "sql",
+    "tcp"
+  ],
+  "supported_events": [
+    "migration.applied",
+    "pool.saturated"
+  ],
+  "auth_scheme": "db_uri",
+  "env_prefix": "ANVILGIT_BUNDLE_POSTGRES_",
+  "entrypoint": "provider:PostgresProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "data.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

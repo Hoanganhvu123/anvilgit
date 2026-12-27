@@ -1,0 +1,26 @@
+{
+  "id": "modal_runner",
+  "name": "Modal Runner",
+  "category": "sandbox",
+  "version": "1.0.0",
+  "anvilgit_min_version": "1.0.0",
+  "license": "Apache-2.0",
+  "default_endpoint": "https://api.modal.com",
+  "protocols": [
+    "grpc",
+    "https"
+  ],
+  "supported_events": [
+    "container.spawned",
+    "job.finished"
+  ],
+  "auth_scheme": "bearer_jwt",
+  "env_prefix": "ANVILGIT_BUNDLE_MODAL_RUNNER_",
+  "entrypoint": "provider:ModalRunnerProvider",
+  "config_schema_ref": "schemas/bundle_schema.json",
+  "capabilities": [
+    "sandbox.sync",
+    "health.probe",
+    "event.map"
+  ]
+}

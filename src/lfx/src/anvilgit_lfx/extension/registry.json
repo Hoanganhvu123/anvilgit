@@ -1,0 +1,15 @@
+{
+  "package": "extension",
+  "description": "Extension manifest discovery and loading hooks",
+  "subpackages": [
+    "discovery",
+    "manifests",
+    "lifecycle",
+    "sandbox",
+    "versions",
+    "registry",
+    "compat",
+    "errors"
+  ],
+  "version": "1.0.0"
+}

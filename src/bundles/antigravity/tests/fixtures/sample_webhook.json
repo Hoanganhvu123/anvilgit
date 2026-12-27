@@ -1,0 +1,6 @@
+{
+  "bundle": "antigravity",
+  "delivery_id": "dlv-antigravity-001",
+  "event": "swarm.handoff",
+  "signature_header": "X-AnvilGit-Signature-256"
+}

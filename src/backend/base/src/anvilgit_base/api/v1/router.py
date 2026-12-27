@@ -1,4 +1,4 @@
-"""Aggregate API v1 router mounting all 49 AnvilGit domain routers under /api/v1."""
+"""Aggregate API v1 router mounting all 61 AnvilGit domain routers under /api/v1."""
 
 from __future__ import annotations
 
@@ -65,7 +65,24 @@ V1_GITLAB_ROUTE_MODULES: tuple[str, ...] = (
     "agent_flows",
 )
 
-V1_ROUTE_MODULES: tuple[str, ...] = V1_A_ROUTE_MODULES + V1_B_ROUTE_MODULES + V1_GITLAB_ROUTE_MODULES
+V1_GITHUB_AI_ROUTE_MODULES: tuple[str, ...] = (
+    "pull_requests",
+    "repo_stars",
+    "repo_forks",
+    "releases",
+    "discussions",
+    "lfs_objects",
+    "lfs_locks",
+    "github_actions",
+    "github_action_runs",
+    "ssh_keys",
+    "agent_cards",
+    "eval_leaderboard",
+)
+
+V1_ROUTE_MODULES: tuple[str, ...] = (
+    V1_A_ROUTE_MODULES + V1_B_ROUTE_MODULES + V1_GITLAB_ROUTE_MODULES + V1_GITHUB_AI_ROUTE_MODULES
+)
 
 
 def _load_child_router(module_name: str) -> APIRouter | None:

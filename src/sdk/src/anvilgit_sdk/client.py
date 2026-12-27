@@ -1,4 +1,4 @@
-"""Synchronous AnvilGit Python SDK client mounting all 20 typed domain resources."""
+"""Synchronous AnvilGit Python SDK client mounting all 25 typed domain resources."""
 
 from __future__ import annotations
 
@@ -17,13 +17,18 @@ from .resources.base import RequestRecorder, RequestTrace, compact_dict, normali
 from .resources.bisect_runs import BisectRunsResource
 from .resources.branches import BranchesResource
 from .resources.commits import CommitsResource
+from .resources.community import CommunityResource
+from .resources.eval_hub import EvalHubResource
+from .resources.github_actions import GitHubActionsResource
 from .resources.gitlab_ci import GitLabCiResource
 from .resources.issues import IssuesResource
+from .resources.lfs import LfsAndSshResource
 from .resources.merge_queue import MergeQueueResource
 from .resources.merge_trains import MergeTrainsResource
 from .resources.mirrors import MirrorsResource
 from .resources.packages import PackagesResource
 from .resources.pipelines import PipelinesResource
+from .resources.pull_requests import PullRequestsResource
 from .resources.repositories import RepositoriesResource
 from .resources.runners import RunnersResource
 from .resources.stacks import StacksResource
@@ -34,7 +39,7 @@ from .resources.wiki_snippets import WikiSnippetsResource
 from .resources.worktrees import WorktreesResource
 from .transport import SyncTransport
 
-SDK_VERSION = "2.0.0"
+SDK_VERSION = "3.0.0"
 
 RESOURCE_ROUTE_MAP: dict[str, str] = {
     "repositories": "/api/v1/repositories",
@@ -57,6 +62,11 @@ RESOURCE_ROUTE_MAP: dict[str, str] = {
     "gitlab_ci": "/api/v1/gitlab-ci",
     "wiki_snippets": "/api/v1/wiki-pages",
     "agent_flows": "/api/v1/agent-flows",
+    "pull_requests": "/api/v1/pull-requests",
+    "lfs": "/api/v1/lfs-objects",
+    "github_actions": "/api/v1/github-actions",
+    "community": "/api/v1/repo-stars",
+    "eval_hub": "/api/v1/agent-cards",
 }
 
 
@@ -217,6 +227,21 @@ class AnvilGitClient:
             self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
         )
         self.agent_flows = AgentFlowsResource(
+            self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
+        )
+        self.pull_requests = PullRequestsResource(
+            self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
+        )
+        self.lfs = LfsAndSshResource(
+            self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
+        )
+        self.github_actions = GitHubActionsResource(
+            self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
+        )
+        self.community = CommunityResource(
+            self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
+        )
+        self.eval_hub = EvalHubResource(
             self._transport, recorder=self._recorder, strict_uuid_paths=strict_uuid_paths
         )
 
@@ -500,7 +525,7 @@ class AnvilGitClient:
         return dict(resp) if isinstance(resp, dict) else {"engines": resp}
 
     def mcp_list_tools(self, *, query: str | None = None) -> Any:
-        """List or search AnvilGit's 80 MCP tools under /api/v2/mcp."""
+        """List or search AnvilGit's 100 MCP tools under /api/v2/mcp."""
         if query and query.strip():
             return self.request_raw("GET", "/api/v2/mcp/tools/search", params={"q": query.strip()})
         return self.request_raw("GET", "/api/v2/mcp/tools")

@@ -2,8 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   Command,
+  Compass,
   GitBranch,
+  GitPullRequest,
   GitPullRequestDraft,
+  HardDrive,
   Layers,
   RefreshCw,
   ShieldCheck,
@@ -38,6 +41,9 @@ import RepoExplorerMemoryView from "./views/RepoExplorerMemoryView";
 import CiRegistryView from "./views/CiRegistryView";
 import McpSecurityView from "./views/McpSecurityView";
 import GitLabParityView from "./views/GitLabParityView";
+import ExploreHubView from "./views/ExploreHubView";
+import PullRequestsActionsView from "./views/PullRequestsActionsView";
+import LfsSshRegistryView from "./views/LfsSshRegistryView";
 
 export interface DockLogEntry {
   id: string;
@@ -67,7 +73,17 @@ type PaletteItem = {
   action: () => void;
 };
 
-const MODE_ORDER: WorkbenchMode[] = ["trails", "queue", "code", "ci", "security", "gitlab"];
+const MODE_ORDER: WorkbenchMode[] = [
+  "explore",
+  "code",
+  "prs",
+  "trails",
+  "queue",
+  "lfs",
+  "ci",
+  "gitlab",
+  "security",
+];
 
 function initialDockLogs(): DockLogEntry[] {
   return [
@@ -224,12 +240,15 @@ export default function App() {
       }
       if (gChordRef.current) {
         const keyMap: Record<string, WorkbenchMode> = {
+          e: "explore",
+          c: "code",
+          r: "prs",
           t: "trails",
           q: "queue",
-          c: "code",
+          f: "lfs",
           p: "ci",
-          m: "security",
           l: "gitlab",
+          m: "security",
         };
         const targetMode = keyMap[evt.key.toLowerCase()];
         if (targetMode) {
@@ -271,12 +290,15 @@ export default function App() {
 
   const paletteItems = useMemo<PaletteItem[]>(() => {
     const items: PaletteItem[] = [
+      { id: "v-explore", group: "Views", label: `${t(locale, "nav.explore")} (g e)`, meta: "Trending AI repos, cards, evals & AST search", action: () => setMode("explore") },
+      { id: "v-code", group: "Views", label: `${t(locale, "nav.code")} (g c)`, meta: "Smart HTTP explorer & memory", action: () => setMode("code") },
+      { id: "v-prs", group: "Views", label: `${t(locale, "nav.prs")} (g r)`, meta: "Pull requests, Actions matrix, releases & Q&A", action: () => setMode("prs") },
       { id: "v-trails", group: "Views", label: `${t(locale, "nav.trails")} (g t)`, meta: "Agent trail gate workbench", action: () => setMode("trails") },
       { id: "v-queue", group: "Views", label: `${t(locale, "nav.queue")} (g q)`, meta: "Stacked diffs & bisect queue", action: () => setMode("queue") },
-      { id: "v-code", group: "Views", label: `${t(locale, "nav.code")} (g c)`, meta: "Smart HTTP explorer & memory", action: () => setMode("code") },
+      { id: "v-lfs", group: "Views", label: `${t(locale, "nav.lfs")} (g f)`, meta: "Git LFS pointers, locks FSM, SSH keys & clone URLs", action: () => setMode("lfs") },
       { id: "v-ci", group: "Views", label: `${t(locale, "nav.ci")} (g p)`, meta: "Selective DAG CI & registry", action: () => setMode("ci") },
-      { id: "v-sec", group: "Views", label: `${t(locale, "nav.security")} (g m)`, meta: "MCP tools, SSRF, mirrors & audit", action: () => setMode("security") },
       { id: "v-gitlab", group: "Views", label: `${t(locale, "nav.gitlab")} (g l)`, meta: "Boards, CI YAML, Merge Trains, Wiki & Duo Flows", action: () => setMode("gitlab") },
+      { id: "v-sec", group: "Views", label: `${t(locale, "nav.security")} (g m)`, meta: "MCP tools, SSRF, mirrors & audit", action: () => setMode("security") },
       { id: "act-lang", group: "Actions", label: locale === "en" ? "Switch UI to Tiếng Việt" : "Switch UI to English", meta: "EN / VI toggle", action: () => setLocale((l) => (l === "en" ? "vi" : "en")) },
       { id: "act-refresh", group: "Actions", label: t(locale, "common.refresh"), meta: "Reload live API snapshot", action: () => void refreshWorkspace() },
       { id: "act-dock", group: "Actions", label: dockExpanded ? t(locale, "dock.collapse") : t(locale, "dock.expand"), meta: "Bottom terminal dock", action: () => setDockExpanded((x) => !x) },
@@ -332,29 +354,38 @@ export default function App() {
 
   const renderModeIcon = (m: WorkbenchMode) => {
     switch (m) {
-      case "trails":
-        return <GitPullRequestDraft size={13} aria-hidden="true" />;
-      case "queue":
-        return <Layers size={13} aria-hidden="true" />;
+      case "explore":
+        return <Compass size={12} aria-hidden="true" />;
       case "code":
-        return <GitBranch size={13} aria-hidden="true" />;
+        return <GitBranch size={12} aria-hidden="true" />;
+      case "prs":
+        return <GitPullRequest size={12} aria-hidden="true" />;
+      case "trails":
+        return <GitPullRequestDraft size={12} aria-hidden="true" />;
+      case "queue":
+        return <Layers size={12} aria-hidden="true" />;
+      case "lfs":
+        return <HardDrive size={12} aria-hidden="true" />;
       case "ci":
-        return <Workflow size={13} aria-hidden="true" />;
-      case "security":
-        return <ShieldCheck size={13} aria-hidden="true" />;
+        return <Workflow size={12} aria-hidden="true" />;
       case "gitlab":
-        return <Sparkles size={13} aria-hidden="true" />;
+        return <Sparkles size={12} aria-hidden="true" />;
+      case "security":
+        return <ShieldCheck size={12} aria-hidden="true" />;
     }
   };
 
   const modeLabel = (m: WorkbenchMode) => {
     const keyMap: Record<WorkbenchMode, Parameters<typeof t>[1]> = {
+      explore: "nav.explore",
+      code: "nav.code",
+      prs: "nav.prs",
       trails: "nav.trails",
       queue: "nav.queue",
-      code: "nav.code",
+      lfs: "nav.lfs",
       ci: "nav.ci",
-      security: "nav.security",
       gitlab: "nav.gitlab",
+      security: "nav.security",
     };
     return t(locale, keyMap[m]);
   };
@@ -471,12 +502,15 @@ export default function App() {
       </header>
 
       <main className="ag-main" data-testid={`view-${mode}`}>
+        {mode === "explore" && <ExploreHubView {...sharedProps} />}
+        {mode === "code" && <RepoExplorerMemoryView {...sharedProps} />}
+        {mode === "prs" && <PullRequestsActionsView {...sharedProps} />}
         {mode === "trails" && <TrailsWorkbenchView {...sharedProps} />}
         {mode === "queue" && <StackedQueueView {...sharedProps} />}
-        {mode === "code" && <RepoExplorerMemoryView {...sharedProps} />}
+        {mode === "lfs" && <LfsSshRegistryView {...sharedProps} />}
         {mode === "ci" && <CiRegistryView {...sharedProps} />}
-        {mode === "security" && <McpSecurityView {...sharedProps} />}
         {mode === "gitlab" && <GitLabParityView {...sharedProps} />}
+        {mode === "security" && <McpSecurityView {...sharedProps} />}
       </main>
 
       <footer

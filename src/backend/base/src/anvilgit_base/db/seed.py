@@ -1,4 +1,4 @@
-"""Idempotent demo dataset seeder for AnvilGit v2.0.0 across all 48 ORM tables."""
+"""Idempotent demo dataset seeder for AnvilGit v3.0.0 across all 60 ORM tables."""
 
 from __future__ import annotations
 
@@ -51,6 +51,7 @@ from anvilgit_base.db.models import (
     Worktree,
     compute_audit_log_hash,
 )
+from anvilgit_base.db.seed_github_ai import seed_github_ai_demo_data
 from anvilgit_base.db.seed_gitlab import seed_gitlab_demo_data
 from anvilgit_base.db.seed_gitlab import upsert_by_id as _upsert
 from anvilgit_base.security import hash_api_key, hash_password
@@ -925,6 +926,7 @@ def seed_demo_data(session: Session) -> dict[str, int]:
     _seed_ci_registry_security(session, ids, repo_ctx, stack_ctx, now)
     session.flush()
     gitlab_counts = seed_gitlab_demo_data(session)
+    github_ai_counts = seed_github_ai_demo_data(session)
     session.commit()
     return {
         "organizations": session.query(Organization).count(),
@@ -936,4 +938,5 @@ def seed_demo_data(session: Session) -> dict[str, int]:
         "pipeline_runs": session.query(PipelineRun).count(),
         "audit_logs": session.query(AuditLog).count(),
         **gitlab_counts,
+        **github_ai_counts,
     }

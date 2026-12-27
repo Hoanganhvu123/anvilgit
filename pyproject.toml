@@ -4,17 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "anvilgit"
-version = "2.0.0"
-description = "AnvilGit v2.0.0 — Agent-Native GitLab-Parity Git Forge with Deterministic Agent Trails, Stacked Diffs, Speculative Merge Trains & Merge Queue, .gitlab-ci.yml DAG Compiler, Issue Boards/Epics/Milestones, Wiki/Snippets, OCI/Helm Registry, Duo Agent Flows, and 80-Tool MCP Hub"
+version = "3.0.0"
+description = "AnvilGit v3.0.0 — Open-Source GitHub for AI Agents: Real Git Smart HTTP + Git LFS Batch API & Locks, SSH Keys, Pull Requests & Review Quorum, .github/workflows Matrix Runner & .gitlab-ci.yml DAG Compiler, Agent Repo Cards & Eval Leaderboard, Semantic AST Code Search, Deterministic Agent Trails, Stacked Diffs, Speculative Merge Trains, Duo Agent Flows, 100-Tool MCP Hub, and 25 Typed SDK Resources"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 authors = [{ name = "AnvilGit Team" }]
 dependencies = [
-    "anvilgit-base>=2.0.0",
-    "anvilgit-lfx>=2.0.0",
-    "anvilgit-sdk>=2.0.0",
-    "anvilgit-stepflow>=2.0.0",
+    "anvilgit-base>=3.0.0",
+    "anvilgit-lfx>=3.0.0",
+    "anvilgit-sdk>=3.0.0",
+    "anvilgit-stepflow>=3.0.0",
 ]
 
 [project.optional-dependencies]

@@ -112,9 +112,9 @@ def test_gitlab_enum_parity_and_router_counts() -> None:
     }
     for key, enum_cls in expected_map.items():
         assert tuple(m.value for m in enum_cls) == GITLAB_STATUS_ENUMS[key]
-    assert len(V1_ROUTE_MODULES) == 49
-    assert len(MCP_TOOL_SPECS) == 80
-    assert len(RESOURCE_ROUTE_MAP) == 20
+    assert len(V1_ROUTE_MODULES) == 61
+    assert len(MCP_TOOL_SPECS) == 100
+    assert len(RESOURCE_ROUTE_MAP) == 25
 
 
 def test_all_10_gitlab_routers_minimal_post_stats_and_no_redirects(client: TestClient) -> None:
@@ -181,17 +181,17 @@ def test_gitlab_ci_ssrf_400_and_mcp_80_tools(client: TestClient) -> None:
 
     mcp_health = client.get("/api/v2/mcp/health")
     assert mcp_health.status_code == 200
-    assert mcp_health.json()["tool_count"] == 80
+    assert mcp_health.json()["tool_count"] == 100
     assert mcp_health.json()["status"] == "ok"
 
     mcp_diag = client.get("/api/v2/mcp/diagnostics")
     assert mcp_diag.status_code == 200
-    assert mcp_diag.json()["exact_80_tools"] is True
+    assert mcp_diag.json()["exact_100_tools"] is True
 
     tools_resp = client.get("/api/v2/mcp/tools")
     assert tools_resp.status_code == 200
     specs = tools_resp.json()["tools"]
-    assert len(specs) == 80
+    assert len(specs) == 100
     for spec in specs:
         args = (
             {"url": "https://gitlab.example.com/ci/base.yml"}
@@ -228,14 +228,14 @@ def test_gitlab_owasp_csv_and_v2_hub(client: TestClient) -> None:
 
     v2_meta = client.get("/api/v2/capabilities")
     assert v2_meta.status_code == 200
-    assert v2_meta.json()["mcp_tool_count"] == 80
+    assert v2_meta.json()["mcp_tool_count"] == 100
 
     topo = client.get("/api/v2/topology")
     assert topo.status_code == 200
     api_surfaces = {s["name"]: s for s in topo.json()["api_surfaces"]}
-    assert api_surfaces["rest-v1"]["router_count"] == 49
-    assert api_surfaces["enterprise-v2"]["router_count"] == 8
-    assert api_surfaces["mcp-hub"]["tool_count"] == 80
+    assert api_surfaces["rest-v1"]["router_count"] == 61
+    assert api_surfaces["enterprise-v2"]["router_count"] == 9
+    assert api_surfaces["mcp-hub"]["tool_count"] == 100
 
 
 def test_sync_and_async_sdk_gitlab_resources_live(live_app: Any) -> None:

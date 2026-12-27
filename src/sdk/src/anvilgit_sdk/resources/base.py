@@ -472,6 +472,33 @@ class BaseSyncResource(Generic[TModel]):
             )
         return response
 
+    def _request(
+        self,
+        method: HTTPMethod,
+        suffix: str = "",
+        *,
+        params: Mapping[str, Any] | None = None,
+        json_body: Any = None,
+    ) -> Any:
+        return self._execute(method, self._sub_path(suffix), params=params, json_body=json_body)
+
+    def list_page(self, *, params: Mapping[str, Any] | None = None) -> Page[TModel]:
+        query = dict(params or {})
+        raw = self._execute("GET", self.base_path, params=query)
+        limit = coerce_int(query.get("limit"), 50)
+        offset = coerce_int(query.get("offset"), 0)
+        page_num = (offset // max(1, limit)) + 1
+        base_page = parse_page_dict(raw, page=page_num, page_size=limit)
+        parser = getattr(self, "parse_item", None)
+        typed_items = [parser(x) if callable(parser) else self._coerce_model(x) for x in base_page.items]
+        return Page(
+            items=typed_items,
+            total=base_page.total,
+            page=base_page.page,
+            page_size=base_page.page_size,
+            has_next=base_page.has_next,
+        )
+
     def _get(self, suffix: str = "", *, params: Mapping[str, Any] | None = None) -> Any:
         return self._execute("GET", self._sub_path(suffix), params=params)
 

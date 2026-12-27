@@ -1,4 +1,4 @@
-"""Typed runtime configuration for AnvilGit v2.0.0."""
+"""Typed runtime configuration for AnvilGit v3.0.0."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "AnvilGit"
-    app_version: str = "2.0.0"
+    app_version: str = "3.0.0"
     env: str = "development"
     host: str = "127.0.0.1"
     port: int = 8930

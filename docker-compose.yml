@@ -1,0 +1,100 @@
+name: anvilgit
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: anvilgit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-anvilgit}
+      POSTGRES_USER: ${POSTGRES_USER:-anvilgit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-anvilgit_dev_password}
+    ports:
+      - "${ANVILGIT_PG_PORT:-5432}:5432"
+    volumes:
+      - anvilgit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-anvilgit} -d ${POSTGRES_DB:-anvilgit}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  minio:
+    image: minio/minio:RELEASE.2025-02-28T09-55-16Z
+    container_name: anvilgit-minio-lfs
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-anvilgit_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-anvilgit_minio_secret_change_me}
+    ports:
+      - "${ANVILGIT_MINIO_PORT:-9000}:9000"
+      - "${ANVILGIT_MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - anvilgit_minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-02-21T16-00-46Z
+    container_name: anvilgit-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-anvilgit_minio} ${MINIO_ROOT_PASSWORD:-anvilgit_minio_secret_change_me};
+      mc mb --ignore-existing local/${ANVILGIT_LFS_S3_BUCKET:-anvilgit-lfs};
+      exit 0;
+      "
+
+  anvilgit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anvilgit:3.0.0
+    container_name: anvilgit-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      ANVILGIT_ENV: ${ANVILGIT_ENV:-production}
+      ANVILGIT_HOST: 0.0.0.0
+      ANVILGIT_PORT: 8930
+      ANVILGIT_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-anvilgit}:${POSTGRES_PASSWORD:-anvilgit_dev_password}@postgres:5432/${POSTGRES_DB:-anvilgit}
+      ANVILGIT_GIT_STORAGE_DIR: /var/lib/anvilgit/git_repos
+      ANVILGIT_WORKTREE_BASE_DIR: /var/lib/anvilgit/worktrees
+      ANVILGIT_GIT_HTTP_BACKEND: /usr/lib/git-core/git-http-backend
+      ANVILGIT_JWT_SECRET: ${ANVILGIT_JWT_SECRET:-change-me-to-a-64-char-random-production-secret-before-deploy}
+      ANVILGIT_CORS_ORIGINS: ${ANVILGIT_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8930,http://127.0.0.1:8930}
+      ANVILGIT_SEED_ON_STARTUP: ${ANVILGIT_SEED_ON_STARTUP:-true}
+      ANVILGIT_LOG_LEVEL: ${ANVILGIT_LOG_LEVEL:-INFO}
+      ANVILGIT_LFS_S3_ENDPOINT: http://minio:9000
+      ANVILGIT_LFS_S3_BUCKET: ${ANVILGIT_LFS_S3_BUCKET:-anvilgit-lfs}
+      ANVILGIT_LFS_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-anvilgit_minio}
+      ANVILGIT_LFS_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-anvilgit_minio_secret_change_me}
+    ports:
+      - "${ANVILGIT_PORT:-8930}:8930"
+    volumes:
+      - anvilgit_git_repos:/var/lib/anvilgit/git_repos
+      - anvilgit_worktrees:/var/lib/anvilgit/worktrees
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8930/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  anvilgit_pgdata:
+  anvilgit_minio_data:
+  anvilgit_git_repos:
+  anvilgit_worktrees:

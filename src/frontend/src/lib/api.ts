@@ -36,6 +36,43 @@ export const GITLAB_STATUS_ENUMS = {
   agent_flow_status: ["queued", "running", "paused", "completed", "failed", "rolled_back", "cancelled"],
 } as const;
 
+export const GITHUB_AI_STATUS_ENUMS = {
+  pr_state: ["draft", "open", "in_review", "approved", "changes_requested", "queued", "merged", "closed"],
+  pr_review_decision: ["pending", "approved", "changes_requested", "dismissed"],
+  pr_merge_method: ["squash", "merge_commit", "rebase", "merge_train"],
+  fork_sync_status: ["in_sync", "behind", "ahead", "diverged", "conflict"],
+  release_status: ["draft", "prerelease", "published", "yanked", "archived"],
+  discussion_category: ["q_and_a", "ideas", "announcements", "rfc", "agent_evals", "general"],
+  discussion_state: ["open", "answered", "locked", "closed"],
+  lfs_object_state: ["pending", "uploading", "verified", "corrupt", "deleted"],
+  lfs_lock_state: ["active", "released", "force_unlocked", "expired"],
+  gha_validation_status: ["valid", "warning", "invalid", "blocked_ssrf"],
+  gha_run_status: ["queued", "in_progress", "completed", "cancelled", "waiting"],
+  gha_run_conclusion: ["pending", "success", "failure", "cancelled", "skipped", "timed_out"],
+  ssh_key_type: ["ssh-ed25519", "ssh-rsa", "ecdsa-sha2-nistp256", "ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521"],
+  ssh_key_state: ["active", "revoked", "expired", "pending_verify"],
+  readiness_grade: ["A+", "A", "B", "C", "D", "F"],
+  leaderboard_verification: ["pending", "verified", "flagged", "disqualified"],
+} as const;
+
+export type GitHubAiEnumKey = keyof typeof GITHUB_AI_STATUS_ENUMS;
+export type PrState = (typeof GITHUB_AI_STATUS_ENUMS.pr_state)[number];
+export type PrReviewDecision = (typeof GITHUB_AI_STATUS_ENUMS.pr_review_decision)[number];
+export type PrMergeMethod = (typeof GITHUB_AI_STATUS_ENUMS.pr_merge_method)[number];
+export type ForkSyncStatus = (typeof GITHUB_AI_STATUS_ENUMS.fork_sync_status)[number];
+export type ReleaseStatus = (typeof GITHUB_AI_STATUS_ENUMS.release_status)[number];
+export type DiscussionCategory = (typeof GITHUB_AI_STATUS_ENUMS.discussion_category)[number];
+export type DiscussionState = (typeof GITHUB_AI_STATUS_ENUMS.discussion_state)[number];
+export type LfsObjectState = (typeof GITHUB_AI_STATUS_ENUMS.lfs_object_state)[number];
+export type LfsLockState = (typeof GITHUB_AI_STATUS_ENUMS.lfs_lock_state)[number];
+export type GhaValidationStatus = (typeof GITHUB_AI_STATUS_ENUMS.gha_validation_status)[number];
+export type GhaRunStatus = (typeof GITHUB_AI_STATUS_ENUMS.gha_run_status)[number];
+export type GhaRunConclusion = (typeof GITHUB_AI_STATUS_ENUMS.gha_run_conclusion)[number];
+export type SshKeyType = (typeof GITHUB_AI_STATUS_ENUMS.ssh_key_type)[number];
+export type SshKeyState = (typeof GITHUB_AI_STATUS_ENUMS.ssh_key_state)[number];
+export type ReadinessGrade = (typeof GITHUB_AI_STATUS_ENUMS.readiness_grade)[number];
+export type LeaderboardVerification = (typeof GITHUB_AI_STATUS_ENUMS.leaderboard_verification)[number];
+
 export type GitLabEnumKey = keyof typeof GITLAB_STATUS_ENUMS;
 export type EpicStatus = (typeof GITLAB_STATUS_ENUMS.epic_status)[number];
 export type MilestoneState = (typeof GITLAB_STATUS_ENUMS.milestone_state)[number];
@@ -338,6 +375,124 @@ export interface AgentFlowRunDto {
   started_at: string | null; completed_at: string | null; created_at: string | null; updated_at: string | null;
 }
 
+export interface PullRequestRecordDto {
+  id: string; org_id: string; repo_id: string; source_repo_id: string | null;
+  linked_trail_id: string | null; linked_merge_train_car_id: string | null;
+  linked_stack_id: string | null; linked_issue_id: string | null;
+  author_id: string | null; merged_by_id: string | null;
+  pr_number: number; pr_code: string; title: string; body: string; state: PrState;
+  merge_method: PrMergeMethod; source_branch: string; target_branch: string;
+  head_sha: string; base_sha: string; merge_commit_sha: string;
+  is_draft: boolean; is_locked: boolean; is_cross_fork: boolean;
+  review_decision: PrReviewDecision; required_approvals: number;
+  approval_count: number; change_requests_count: number; comment_count: number;
+  additions: number; deletions: number; changed_files_count: number; total_churn?: number;
+  head_ref?: string; merge_ref?: string; allowed_next_states?: string[];
+  labels_json: string[]; requested_reviewers_json: string[]; approvers_json: string[];
+  reviews_json: Array<{ reviewer: string; state: string; body: string; submitted_at: string }>;
+  status_checks_json: Array<{ name: string; conclusion: string }>;
+  auto_merge_enabled: boolean; auto_merge_method: string;
+  merged_at: string | null; closed_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface RepoStarDto {
+  id: string; org_id: string; repo_id: string; user_id: string | null;
+  actor_login: string; source_surface: string; list_bucket: string;
+  is_active: boolean; starred_at: string | null; created_at: string | null;
+}
+export interface RepoForkDto {
+  id: string; org_id: string; source_repo_id: string; fork_repo_id: string;
+  forked_by_id: string | null; fork_code: string; default_branch: string;
+  sync_status: ForkSyncStatus; ahead_by: number; behind_by: number; divergence_total?: number;
+  last_synced_sha: string; upstream_head_sha: string; auto_sync_enabled: boolean;
+  last_synced_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface ReleaseRecordDto {
+  id: string; org_id: string; repo_id: string; tag_id: string | null; author_id: string | null;
+  release_code: string; tag_name: string; target_commitish: string; name: string; body_markdown: string;
+  semver?: string; semver_major: number; semver_minor: number; semver_patch: number; semver_prerelease: string;
+  status: ReleaseStatus; is_draft: boolean; is_prerelease: boolean; is_latest: boolean;
+  assets_json: Array<{ name: string; size_bytes: number; sha256: string; content_type: string; download_url: string; downloads: number }>;
+  asset_count?: number; checksum_manifest_sha256: string; sbom_uri: string; download_count: number;
+  published_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface DiscussionThreadDto {
+  id: string; org_id: string; repo_id: string; author_id: string | null; answered_by_id: string | null;
+  linked_pr_id: string | null; linked_issue_id: string | null;
+  discussion_number: number; discussion_code: string; category: DiscussionCategory;
+  title: string; body_markdown: string; state: DiscussionState;
+  is_pinned: boolean; is_locked: boolean; is_answered: boolean; answer_body: string;
+  upvote_count: number; comment_count: number; hotness_score?: number; labels_json: string[];
+  replies_json: Array<{ reply_id: string; author: string; body: string; is_answer: boolean; created_at: string }>;
+  answered_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface LfsObjectDto {
+  id: string; org_id: string; repo_id: string; uploaded_by_id: string | null;
+  oid: string; hash_algo: string; size_bytes: number; size_mb?: number; storage_backend: string;
+  storage_uri: string; content_type: string; chunk_count: number; chunk_size_bytes: number;
+  planned_chunks?: Array<Record<string, unknown>>; verified: boolean; pointer_version: string;
+  pointer_text?: string; state: LfsObjectState; download_count: number;
+  last_verified_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface LfsLockDto {
+  id: string; org_id: string; repo_id: string; owner_id: string | null; unlocked_by_id: string | null;
+  lock_code: string; path: string; refspec: string; owner_name: string; state: LfsLockState; is_expired?: boolean;
+  reason: string; locked_at: string | null; expires_at: string | null; unlocked_at: string | null;
+  created_at: string | null; updated_at: string | null;
+}
+export interface GitHubActionWorkflowDto {
+  id: string; org_id: string; repo_id: string; created_by_id: string | null;
+  workflow_code: string; name: string; file_path: string; ref_name: string;
+  raw_yaml: string; content_sha256: string; triggers_json: string[];
+  permissions_json: Record<string, string>; env_json: Record<string, string>;
+  jobs_json: Array<Record<string, unknown>>; matrix_summary_json: Record<string, unknown>;
+  compiled_dag_json: Record<string, unknown>; validation_status: GhaValidationStatus;
+  validation_errors_json: string[]; validation_warnings_json: string[];
+  error_count?: number; warning_count?: number; job_count: number; is_active: boolean; version_number: number;
+  created_at: string | null; updated_at: string | null;
+}
+export interface GitHubActionRunDto {
+  id: string; org_id: string; repo_id: string; workflow_id: string;
+  triggered_by_id: string | null; linked_pr_id: string | null; linked_pipeline_run_id: string | null;
+  run_number: number; run_code: string; event_name: string; head_branch: string; head_sha: string;
+  status: GhaRunStatus; conclusion: GhaRunConclusion; is_dry_run: boolean;
+  inputs_json: Record<string, unknown>; matrix_plan_json: Array<Record<string, unknown>>;
+  job_results_json: Array<Record<string, unknown>>; job_count?: number; passed_job_count?: number;
+  artifacts_json: Array<Record<string, unknown>>;
+  logs_excerpt: string; duration_seconds: number; attempt_number: number;
+  started_at: string | null; completed_at: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface SshKeyRecordDto {
+  id: string; org_id: string; user_id: string | null; key_code: string; title: string;
+  key_type: SshKeyType; public_key: string; fingerprint_sha256: string; fingerprint_display?: string;
+  comment: string; bit_length: number; scopes_json: string[]; authorized_command: string;
+  is_agent_key: boolean; is_signing_key: boolean; state: SshKeyState; is_usable?: boolean;
+  usage_count: number; last_used_at: string | null; expires_at: string | null;
+  revoked_at: string | null; revoke_reason: string; created_at: string | null; updated_at: string | null;
+}
+export interface AgentRepoCardDto {
+  id: string; org_id: string; repo_id: string; updated_by_id: string | null;
+  card_code: string; source_file: string; raw_markdown: string; content_sha256: string;
+  model_or_agent_name: string; primary_task: string; license_spdx: string;
+  capabilities_json: string[]; tools_json: string[]; frameworks_json: string[];
+  safety_notes_json: string[]; eval_claims_json: Array<{ metric: string; value: number; unit: string; notes: string }>;
+  ai_readiness_score: number; readiness_grade: ReadinessGrade;
+  rubric_breakdown_json: Record<string, number>; missing_sections_json: string[];
+  has_agents_md: boolean; has_skill_md: boolean; has_model_card: boolean; is_verified: boolean;
+  created_at: string | null; updated_at: string | null;
+}
+export interface EvalLeaderboardEntryDto {
+  id: string; org_id: string; repo_id: string; agent_card_id: string | null;
+  trail_eval_run_id: string | null; submitted_by_id: string | null;
+  entry_code: string; benchmark_suite: string; model_name: string; agent_harness: string;
+  version_tag: string; overall_score: number; pass_rate_pct: number; pass_rate_ci_95?: [number, number] | null;
+  tamper_block_rate_pct: number; avg_latency_sec: number; avg_cost_usd: number;
+  cost_efficiency?: number; tokens_per_task: number; tasks_total: number; tasks_passed: number;
+  rank_position: number; previous_rank: number | null; rank_delta: number;
+  verification_status: LeaderboardVerification; anomalies?: string[]; evidence_uri: string;
+  metadata_json: Record<string, unknown>; evaluated_at: string | null;
+  created_at: string | null; updated_at: string | null;
+}
+
 export interface WorkspaceSnapshot {
   mode: "live" | "fallback";
   latencyMs: number;
@@ -389,6 +544,18 @@ export interface WorkspaceSnapshot {
   codeSnippets: CodeSnippetDto[];
   containerHelmArtifacts: ContainerHelmArtifactDto[];
   agentFlowRuns: AgentFlowRunDto[];
+  pullRequests: PullRequestRecordDto[];
+  repoStars: RepoStarDto[];
+  repoForks: RepoForkDto[];
+  releases: ReleaseRecordDto[];
+  discussions: DiscussionThreadDto[];
+  lfsObjects: LfsObjectDto[];
+  lfsLocks: LfsLockDto[];
+  actionWorkflows: GitHubActionWorkflowDto[];
+  actionRuns: GitHubActionRunDto[];
+  sshKeys: SshKeyRecordDto[];
+  agentCards: AgentRepoCardDto[];
+  evalLeaderboard: EvalLeaderboardEntryDto[];
 }
 
 export const UUID_PATTERN =
@@ -686,6 +853,108 @@ export const anvilApi = {
     requestJson<Record<string, unknown>>(`/api/v1/agent-flows/${assertUuid(flowId, "flow_id")}/advance`, { method: "POST", body }),
   rollbackAgentFlow: (flowId: string, reason = "Manual operator rollback") =>
     requestJson<Record<string, unknown>>(`/api/v1/agent-flows/${assertUuid(flowId, "flow_id")}/rollback`, { method: "POST", body: { reason } }),
+  listPullRequests: () => requestJson<unknown>("/api/v1/pull-requests").then(unwrapItems<PullRequestRecordDto>),
+  createPullRequest: (body: { repo_id: string; title: string; source_branch: string; target_branch?: string; body?: string; is_draft?: boolean; merge_method?: PrMergeMethod; linked_trail_id?: string | null }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id", "linked_trail_id"]);
+    return requestJson<PullRequestRecordDto>("/api/v1/pull-requests", { method: "POST", body });
+  },
+  submitPrReview: (prId: string, body: { reviewer_login: string; verdict: string; body?: string; author_login?: string }) =>
+    requestJson<PullRequestRecordDto>(`/api/v1/pull-requests/${assertUuid(prId, "pr_id")}/reviews`, { method: "POST", body }),
+  getPrQuorum: (prId: string) =>
+    requestJson<Record<string, unknown>>(`/api/v1/pull-requests/${assertUuid(prId, "pr_id")}/quorum`),
+  mergePullRequest: (prId: string, body: { merge_method?: PrMergeMethod; merged_by_id?: string | null; author_login?: string } = {}) => {
+    guardBodyUuids(body as Record<string, unknown>, ["merged_by_id"]);
+    return requestJson<Record<string, unknown>>(`/api/v1/pull-requests/${assertUuid(prId, "pr_id")}/merge`, { method: "POST", body });
+  },
+  listRepoStars: () => requestJson<unknown>("/api/v1/repo-stars").then(unwrapItems<RepoStarDto>),
+  toggleRepoStar: (body: { repo_id: string; actor_login?: string; source_surface?: string; list_bucket?: string }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<Record<string, unknown>>("/api/v1/repo-stars/toggle", { method: "POST", body });
+  },
+  listRepoForks: () => requestJson<unknown>("/api/v1/repo-forks").then(unwrapItems<RepoForkDto>),
+  createRepoFork: (body: { source_repo_id: string; fork_repo_id?: string }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["source_repo_id", "fork_repo_id"]);
+    return requestJson<RepoForkDto>("/api/v1/repo-forks", { method: "POST", body });
+  },
+  listReleases: () => requestJson<unknown>("/api/v1/releases").then(unwrapItems<ReleaseRecordDto>),
+  createRelease: (body: { repo_id: string; tag_name: string; name: string; body_markdown?: string; is_draft?: boolean; is_prerelease?: boolean }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<ReleaseRecordDto>("/api/v1/releases", { method: "POST", body });
+  },
+  publishRelease: (releaseId: string) =>
+    requestJson<ReleaseRecordDto>(`/api/v1/releases/${assertUuid(releaseId, "release_id")}/publish`, { method: "POST", body: {} }),
+  yankRelease: (releaseId: string) =>
+    requestJson<ReleaseRecordDto>(`/api/v1/releases/${assertUuid(releaseId, "release_id")}/yank`, { method: "POST", body: {} }),
+  listDiscussions: () => requestJson<unknown>("/api/v1/discussions").then(unwrapItems<DiscussionThreadDto>),
+  createDiscussion: (body: { repo_id: string; category?: DiscussionCategory; title: string; body_markdown?: string }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<DiscussionThreadDto>("/api/v1/discussions", { method: "POST", body });
+  },
+  addDiscussionReply: (discussionId: string, body: { author_label: string; body: string; mark_as_answer?: boolean; answered_by_id?: string | null }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["answered_by_id"]);
+    return requestJson<DiscussionThreadDto>(`/api/v1/discussions/${assertUuid(discussionId, "discussion_id")}/replies`, { method: "POST", body });
+  },
+  upvoteDiscussion: (discussionId: string) =>
+    requestJson<DiscussionThreadDto>(`/api/v1/discussions/${assertUuid(discussionId, "discussion_id")}/upvote`, { method: "POST", body: {} }),
+  listLfsObjects: () => requestJson<unknown>("/api/v1/lfs-objects").then(unwrapItems<LfsObjectDto>),
+  registerLfsObject: (body: { repo_id: string; oid: string; size_bytes: number; storage_backend?: string; content_type?: string }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<LfsObjectDto>("/api/v1/lfs-objects", { method: "POST", body });
+  },
+  verifyLfsObject: (objectId: string) =>
+    requestJson<LfsObjectDto>(`/api/v1/lfs-objects/${assertUuid(objectId, "object_id")}/verify`, { method: "POST", body: {} }),
+  parseLfsPointer: (pointer_text: string) =>
+    requestJson<Record<string, unknown>>("/api/v1/lfs-objects/parse-pointer", { method: "POST", body: { pointer_text } }),
+  buildLfsPointer: (oid: string, size_bytes: number) =>
+    requestJson<Record<string, unknown>>("/api/v1/lfs-objects/build-pointer", { method: "POST", body: { oid, size_bytes } }),
+  listLfsLocks: () => requestJson<unknown>("/api/v1/lfs-locks").then(unwrapItems<LfsLockDto>),
+  acquireLfsLock: (body: { repo_id: string; path: string; refspec?: string; owner_name?: string; reason?: string }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<LfsLockDto>("/api/v1/lfs-locks", { method: "POST", body });
+  },
+  unlockLfsLock: (lockId: string, body: { actor_name?: string; force?: boolean } = {}) =>
+    requestJson<LfsLockDto>(`/api/v1/lfs-locks/${assertUuid(lockId, "lock_id")}/unlock`, { method: "POST", body }),
+  forceUnlockLfsLock: (lockId: string, body: { actor_name?: string } = {}) =>
+    requestJson<LfsLockDto>(`/api/v1/lfs-locks/${assertUuid(lockId, "lock_id")}/force-unlock`, { method: "POST", body }),
+  listActionWorkflows: () => requestJson<unknown>("/api/v1/github-actions").then(unwrapItems<GitHubActionWorkflowDto>),
+  validateActionWorkflow: (body: { raw_yaml: string }) =>
+    requestJson<Record<string, unknown>>("/api/v1/github-actions/lint", { method: "POST", body }),
+  validateActionUrl: (url: string) =>
+    requestJson<Record<string, unknown>>("/api/v1/github-actions/validate-url", { method: "POST", body: { url } }),
+  dryRunActionWorkflow: (body: { raw_yaml: string; event_name?: string; ref_name?: string; actor?: string; repository?: string; inputs?: Record<string, unknown>; fail_job_ids?: string[] }) =>
+    requestJson<Record<string, unknown>>("/api/v1/github-actions/dry-run", { method: "POST", body }),
+  listActionRuns: () => requestJson<unknown>("/api/v1/github-action-runs").then(unwrapItems<GitHubActionRunDto>),
+  dispatchActionWorkflow: (workflowId: string, body: { event_name?: string; head_branch?: string; inputs?: Record<string, unknown> } = {}) =>
+    requestJson<GitHubActionRunDto>(`/api/v1/github-actions/${assertUuid(workflowId, "workflow_id")}/dispatch`, { method: "POST", body }),
+  listSshKeys: () => requestJson<unknown>("/api/v1/ssh-keys").then(unwrapItems<SshKeyRecordDto>),
+  parseSshKey: (public_key: string) =>
+    requestJson<Record<string, unknown>>("/api/v1/ssh-keys/parse", { method: "POST", body: { public_key } }),
+  createSshKey: (body: { title: string; public_key: string; scopes_json?: string[]; is_agent_key?: boolean; is_signing_key?: boolean }) =>
+    requestJson<SshKeyRecordDto>("/api/v1/ssh-keys", { method: "POST", body }),
+  revokeSshKey: (keyId: string, reason = "Revoked by operator") =>
+    requestJson<SshKeyRecordDto>(`/api/v1/ssh-keys/${assertUuid(keyId, "key_id")}/revoke`, { method: "POST", body: { reason } }),
+  listAgentCards: () => requestJson<unknown>("/api/v1/agent-cards").then(unwrapItems<AgentRepoCardDto>),
+  gradeAgentCard: (body: { agents_md?: string; skill_md?: string; model_card_md?: string }) =>
+    requestJson<Record<string, unknown>>("/api/v1/agent-cards/grade", { method: "POST", body }),
+  gradeAgentCardPreview: (body: { agents_md?: string; skill_md?: string; model_card_md?: string }) =>
+    requestJson<Record<string, unknown>>("/api/v2/github-ai/agent-cards/grade-preview", { method: "POST", body }),
+  listEvalLeaderboard: () => requestJson<unknown>("/api/v1/eval-leaderboard").then(unwrapItems<EvalLeaderboardEntryDto>),
+  submitEvalEntry: (body: { repo_id: string; benchmark_suite: string; model_name: string; agent_harness?: string; overall_score: number; pass_rate_pct?: number; tamper_block_rate_pct?: number; avg_cost_usd?: number }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<EvalLeaderboardEntryDto>("/api/v1/eval-leaderboard", { method: "POST", body });
+  },
+  semanticCodeSearch: (body: { query: string; repo_id?: string | null; limit?: number }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<Record<string, unknown>>("/api/v2/github-ai/search/code", { method: "POST", body });
+  },
+  getExploreTrending: (language?: string) =>
+    requestJson<Record<string, unknown>>(`/api/v2/github-ai/explore/trending${language ? `?language=${encodeURIComponent(language)}` : ""}`),
+  getPrTrailTrainRollup: (repoId?: string) =>
+    requestJson<Record<string, unknown>>(`/api/v2/github-ai/pr-trail-train/rollup${repoId ? `?repo_id=${assertUuid(repoId, "repo_id")}` : ""}`),
+  getLfsSshHealth: () =>
+    requestJson<Record<string, unknown>>("/api/v2/github-ai/lfs-ssh/health"),
+  getGithubAiOverview: () =>
+    requestJson<Record<string, unknown>>("/api/v2/github-ai/overview"),
 };
 
 export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promise<WorkspaceSnapshot> {
@@ -712,6 +981,9 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     mirrors, secrets, webhooks, deliveries, auditLogs, mcpTools, mcpInvocations,
     epics, milestones, issueBoards, issues, mergeTrainCars, gitlabCiConfigs,
     wikiPages, codeSnippets, containerHelmArtifacts, agentFlowRuns,
+    pullRequests, repoStars, repoForks, releases, discussions,
+    lfsObjects, lfsLocks, actionWorkflows, actionRuns, sshKeys,
+    agentCards, evalLeaderboard,
   ] = await Promise.all([
     settle("orgs", anvilApi.listOrgs, fallback.organizations),
     settle("repos", anvilApi.listRepos, fallback.repositories),
@@ -759,6 +1031,18 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     settle("codeSnippets", anvilApi.listCodeSnippets, fallback.codeSnippets),
     settle("containerHelmArtifacts", anvilApi.listContainerHelmArtifacts, fallback.containerHelmArtifacts),
     settle("agentFlowRuns", anvilApi.listAgentFlowRuns, fallback.agentFlowRuns),
+    settle("pullRequests", anvilApi.listPullRequests, fallback.pullRequests),
+    settle("repoStars", anvilApi.listRepoStars, fallback.repoStars),
+    settle("repoForks", anvilApi.listRepoForks, fallback.repoForks),
+    settle("releases", anvilApi.listReleases, fallback.releases),
+    settle("discussions", anvilApi.listDiscussions, fallback.discussions),
+    settle("lfsObjects", anvilApi.listLfsObjects, fallback.lfsObjects),
+    settle("lfsLocks", anvilApi.listLfsLocks, fallback.lfsLocks),
+    settle("actionWorkflows", anvilApi.listActionWorkflows, fallback.actionWorkflows),
+    settle("actionRuns", anvilApi.listActionRuns, fallback.actionRuns),
+    settle("sshKeys", anvilApi.listSshKeys, fallback.sshKeys),
+    settle("agentCards", anvilApi.listAgentCards, fallback.agentCards),
+    settle("evalLeaderboard", anvilApi.listEvalLeaderboard, fallback.evalLeaderboard),
   ]);
 
   return {
@@ -773,5 +1057,8 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     mirrors, secrets, webhooks, deliveries, auditLogs, mcpTools, mcpInvocations,
     epics, milestones, issueBoards, issues, mergeTrainCars, gitlabCiConfigs,
     wikiPages, codeSnippets, containerHelmArtifacts, agentFlowRuns,
+    pullRequests, repoStars, repoForks, releases, discussions,
+    lfsObjects, lfsLocks, actionWorkflows, actionRuns, sshKeys,
+    agentCards, evalLeaderboard,
   };
 }

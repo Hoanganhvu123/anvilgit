@@ -71,14 +71,14 @@ def _make_seeded_session(tmp_path: Path, name: str = "gitlab_v2.db"):
 
 
 def test_48_table_schema_and_gitlab_metadata_helpers() -> None:
-    report = validate_schema_completeness(48)
+    report = validate_schema_completeness(60)
     assert report["meets_minimum"] is True
-    assert report["table_count"] == 48
-    assert report["registry_count"] == 48
-    assert len(ALL_MODEL_TABLES) == 48
+    assert report["table_count"] == 60
+    assert report["registry_count"] == 60
+    assert len(ALL_MODEL_TABLES) == 60
     assert report["missing_in_registry"] == []
     assert report["extra_in_registry"] == []
-    assert len(build_foreign_key_graph()) == 48
+    assert len(build_foreign_key_graph()) == 60
 
     alignment = validate_gitlab_schema_alignment()
     assert alignment["gitlab_table_count"] == 10
@@ -114,7 +114,7 @@ def test_48_table_idempotent_seed_with_autoflush_off(tmp_path: Path) -> None:
             counts_second = collect_table_row_counts(s2)
             gl_second = collect_gitlab_row_counts(s2)
 
-        assert len(counts_first) == 48
+        assert len(counts_first) == 60
         assert counts_first == counts_second
         assert gl_first == gl_second
         assert gl_second == {
@@ -174,6 +174,9 @@ def test_alembic_two_step_roundtrip_48_tables(tmp_path: Path) -> None:
             eng.dispose()
 
     _run_alembic("upgrade", "head")
+    assert len(_domain_tables()) == 60
+
+    _run_alembic("downgrade", "0002_gitlab_parity_v2")
     assert len(_domain_tables()) == 48
 
     _run_alembic("downgrade", "-1")
@@ -182,13 +185,13 @@ def test_alembic_two_step_roundtrip_48_tables(tmp_path: Path) -> None:
     assert not (after_down_1 & set(GITLAB_MODEL_REGISTRY.keys()))
 
     _run_alembic("upgrade", "head")
-    assert len(_domain_tables()) == 48
+    assert len(_domain_tables()) == 60
 
     _run_alembic("downgrade", "base")
     assert len(_domain_tables()) == 0
 
     _run_alembic("upgrade", "head")
-    assert len(_domain_tables()) == 48
+    assert len(_domain_tables()) == 60
 
 
 def test_gitlab_ci_parser_anchors_extends_rules_matrix_and_cycles(tmp_path: Path) -> None:

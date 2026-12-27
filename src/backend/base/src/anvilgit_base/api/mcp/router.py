@@ -1,4 +1,4 @@
-"""Native MCP HTTP & JSON-RPC 2.0 router exposing 80 AnvilGit tools, resources, and strict SSRF URL guard."""
+"""Native MCP HTTP & JSON-RPC 2.0 router exposing 100 AnvilGit tools, resources, and strict SSRF URL guard."""
 
 from __future__ import annotations
 
@@ -71,10 +71,10 @@ def mcp_server_manifest() -> dict[str, Any]:
 
 @router.get("/health")
 def mcp_health() -> dict[str, Any]:
-    """Verify 80 MCP tools are registered and SSRF guard rejects metadata URLs."""
+    """Verify 100 MCP tools are registered and SSRF guard rejects metadata URLs."""
     ssrf_blocked = not ssrf_eng.audit_outbound_url("http://169.254.169.254/latest/meta-data/").allowed
     return {
-        "status": "ok" if (len(MCP_TOOL_SPECS) == 80 and ssrf_blocked) else "degraded",
+        "status": "ok" if (len(MCP_TOOL_SPECS) == 100 and ssrf_blocked) else "degraded",
         "tool_count": len(MCP_TOOL_SPECS),
         "ssrf_guard_active": ssrf_blocked,
         "version": __version__,
@@ -92,7 +92,7 @@ def list_all_tools(
     category: str | None = Query(default=None),
     risk_tier: str | None = Query(default=None),
     read_only: bool | None = Query(default=None),
-    limit: int = Query(default=80, ge=1, le=100),
+    limit: int = Query(default=100, ge=1, le=100),
 ) -> dict[str, Any]:
     """List AnvilGit MCP tools with optional category, risk tier, and mutability filters."""
     items = search_mcp_tools(category=category, risk_tier=risk_tier, read_only=read_only, limit=limit)
@@ -106,7 +106,7 @@ def search_tools_get(
     category: str | None = Query(default=None),
     risk_tier: str | None = Query(default=None),
     read_only: bool | None = Query(default=None),
-    limit: int = Query(default=80, ge=1, le=100),
+    limit: int = Query(default=100, ge=1, le=100),
 ) -> dict[str, Any]:
     """Search registered MCP tools by keyword across name, category, and description."""
     matched = search_mcp_tools(query=q, category=category, risk_tier=risk_tier, read_only=read_only, limit=limit)
@@ -115,7 +115,7 @@ def search_tools_get(
 
 @router.post("/tools/search")
 def search_tools_post(payload: McpSearchToolsRequest) -> dict[str, Any]:
-    """Structured POST search across the 80 AnvilGit MCP tools."""
+    """Structured POST search across the 100 AnvilGit MCP tools."""
     matched = search_mcp_tools(
         query=payload.query,
         category=payload.category,
@@ -144,6 +144,10 @@ def invoke_tool_endpoint(payload: McpInvokeRequest, db: Session = Depends(get_db
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"MCP tool '{chosen_tool}' not found")
     if chosen_tool in {"validate_outbound_url", "validate_ci_include_url"}:
         ssrf_eng.enforce_safe_url(str(payload.arguments.get("url", "")), allow_http=bool(payload.arguments.get("allow_http", True)))
+    elif chosen_tool in {"lint_github_action_yaml", "dry_run_github_action"} and payload.arguments.get("raw_yaml"):
+        from anvilgit_base.api.utils.engines.github_actions_engine import compile_workflow_yaml
+
+        compile_workflow_yaml(str(payload.arguments["raw_yaml"]))
     outcome = invoke_mcp_tool(
         db,
         chosen_tool,
@@ -510,7 +514,7 @@ def get_session_mcp_trace(session_id: str, db: Session = Depends(get_db)) -> dic
 
 @router.get("/diagnostics")
 def mcp_diagnostics(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Run live self-test verifying 80 tools, resources, and SSRF guard posture."""
+    """Run live self-test verifying 100 tools, resources, and SSRF guard posture."""
     from anvilgit_base.api.mcp.resources import MCP_RESOURCE_TEMPLATES
 
     ssrf_probes = (
@@ -527,7 +531,7 @@ def mcp_diagnostics(db: Session = Depends(get_db)) -> dict[str, Any]:
     kpis = invoke_mcp_tool(db, "get_platform_kpis", {}, record_invocation=False)
     return {
         "tool_count": len(MCP_TOOL_SPECS),
-        "exact_80_tools": len(MCP_TOOL_SPECS) == 80,
+        "exact_100_tools": len(MCP_TOOL_SPECS) == 100,
         "resource_templates": len(MCP_RESOURCE_TEMPLATES),
         "ssrf_probes_tested": len(ssrf_probes),
         "ssrf_probes_blocked": audit["blocked_count"],

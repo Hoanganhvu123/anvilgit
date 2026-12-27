@@ -79,6 +79,11 @@ ASYNC_RESOURCE_PATHS: dict[str, str] = {
     "gitlab_ci": "/api/v1/gitlab-ci",
     "wiki_snippets": "/api/v1/wiki-pages",
     "agent_flows": "/api/v1/agent-flows",
+    "pull_requests": "/api/v1/pull-requests",
+    "lfs": "/api/v1/lfs-objects",
+    "github_actions": "/api/v1/github-actions",
+    "community": "/api/v1/repo-stars",
+    "eval_hub": "/api/v1/agent-cards",
 }
 
 
@@ -181,6 +186,11 @@ class AsyncAnvilGitClient:
         self.gitlab_ci = self._bridges["gitlab_ci"]
         self.wiki_snippets = self._bridges["wiki_snippets"]
         self.agent_flows = self._bridges["agent_flows"]
+        self.pull_requests = self._bridges["pull_requests"]
+        self.lfs = self._bridges["lfs"]
+        self.github_actions = self._bridges["github_actions"]
+        self.community = self._bridges["community"]
+        self.eval_hub = self._bridges["eval_hub"]
 
     @classmethod
     def from_env(

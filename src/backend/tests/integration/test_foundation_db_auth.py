@@ -1,4 +1,4 @@
-"""Integration tests for 48-table ORM schema, Alembic round-trip, seed idempotency, SSRF guard, CORS, and credential middleware."""
+"""Integration tests for 60-table ORM schema, Alembic round-trip, seed idempotency, SSRF guard, CORS, and credential middleware."""
 
 from __future__ import annotations
 
@@ -82,11 +82,11 @@ def test_schema_completeness_and_seed_idempotency(tmp_path: Path) -> None:
     init_db(engine)
     report = validate_schema_completeness(34)
     assert report["meets_minimum"] is True
-    assert report["table_count"] == 48
-    assert len(ALL_MODEL_TABLES) == 48
+    assert report["table_count"] == 60
+    assert len(ALL_MODEL_TABLES) == 60
     assert report["missing_in_registry"] == []
     assert report["extra_in_registry"] == []
-    assert len(build_foreign_key_graph()) == 48
+    assert len(build_foreign_key_graph()) == 60
 
     SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
     with SessionLocal() as s1:

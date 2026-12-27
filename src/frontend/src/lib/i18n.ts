@@ -1,13 +1,25 @@
 export type Locale = "en" | "vi";
-export type WorkbenchMode = "trails" | "queue" | "code" | "ci" | "security" | "gitlab";
+export type WorkbenchMode =
+  | "explore"
+  | "code"
+  | "prs"
+  | "trails"
+  | "queue"
+  | "lfs"
+  | "ci"
+  | "gitlab"
+  | "security";
 export type StatusTone = "teal" | "amber" | "crimson" | "cobalt" | "neutral";
 
 const EN_DICT = {
   "brand.name": "AnvilGit",
-  "brand.tagline": "Agent-Native Git Forge",
+  "brand.tagline": "Open-Source GitHub for AI Agents",
+  "nav.explore": "Explore & AI Hub",
   "nav.trails": "Trails",
   "nav.queue": "Queue & Stacks",
   "nav.code": "Code & Memory",
+  "nav.prs": "PRs & Actions",
+  "nav.lfs": "LFS & SSH",
   "nav.ci": "CI & Registry",
   "nav.security": "MCP & Security",
   "nav.gitlab": "GitLab & Duo",
@@ -134,16 +146,64 @@ const EN_DICT = {
   "gitlab.advanceFlow": "Advance Stage",
   "gitlab.rollbackFlow": "Rollback Checkpoint",
   "gitlab.budgetCap": "Circuit-Breaker Budget Caps",
+  "explore.title": "Explore & AI Hub",
+  "explore.tabTrending": "Explore & Trending",
+  "explore.tabCards": "Agent Card Grader",
+  "explore.tabLeaderboard": "Eval Leaderboard",
+  "explore.tabSearch": "Semantic AST Search",
+  "explore.starRepo": "Star",
+  "explore.unstarRepo": "Starred",
+  "explore.forkRepo": "Fork",
+  "explore.velocityLabel": "Star Velocity",
+  "explore.gradeCard": "Grade Card",
+  "explore.submitEval": "Submit Run",
+  "explore.searchBtn": "Search AST",
+  "explore.redosBlocked": "ReDoS 400 blocked unsafe regex pattern",
+  "prs.title": "Pull Requests, Actions & Community",
+  "prs.tabPrs": "Pull Requests",
+  "prs.tabActions": "Actions Workflows",
+  "prs.tabReleases": "Releases",
+  "prs.tabDiscussions": "Discussions",
+  "prs.newPr": "New PR",
+  "prs.approve": "Approve",
+  "prs.requestChanges": "Request Changes",
+  "prs.mergeBtn": "Merge PR",
+  "prs.openTrail": "Open Trail",
+  "prs.openQueue": "Open Merge Train",
+  "prs.dryRun": "Run Dry-Run",
+  "prs.ssrfBlocked": "SSRF 400 blocked remote action/webhook URL",
+  "prs.newRelease": "Draft Release",
+  "prs.publishRelease": "Publish",
+  "prs.newDiscussion": "New Discussion",
+  "prs.markAnswer": "Mark Answer",
+  "lfs.title": "Git LFS, File Locks & SSH Access",
+  "lfs.tabLfs": "LFS Objects & Pointers",
+  "lfs.tabLocks": "File Locks FSM",
+  "lfs.tabSsh": "SSH Keys",
+  "lfs.tabClone": "Clone Switcher",
+  "lfs.registerObj": "Register Object",
+  "lfs.verifySha": "Verify SHA-256",
+  "lfs.acquireLock": "Acquire Lock",
+  "lfs.releaseLock": "Release",
+  "lfs.forceUnlock": "Force Unlock",
+  "lfs.addSshKey": "Add SSH Key",
+  "lfs.revokeKey": "Revoke",
+  "lfs.cloneHttps": "HTTPS Smart HTTP",
+  "lfs.cloneSsh": "SSH (git@anvilgit)",
+  "lfs.cloneCli": "AnvilGit CLI",
 } as const;
 
 export type TranslationKey = keyof typeof EN_DICT;
 
 const VI_DICT: Record<TranslationKey, string> = {
   "brand.name": "AnvilGit",
-  "brand.tagline": "Nền tảng Git bản địa cho AI Agent",
+  "brand.tagline": "GitHub mã nguồn mở cho AI Agent",
+  "nav.explore": "Khám phá & AI Hub",
   "nav.trails": "Trails",
   "nav.queue": "Hàng đợi & Stack",
   "nav.code": "Mã nguồn & Bộ nhớ",
+  "nav.prs": "PR & Actions",
+  "nav.lfs": "LFS & SSH",
   "nav.ci": "CI & Registry",
   "nav.security": "MCP & Bảo mật",
   "nav.gitlab": "GitLab & Duo",
@@ -270,6 +330,51 @@ const VI_DICT: Record<TranslationKey, string> = {
   "gitlab.advanceFlow": "Bước tiếp theo",
   "gitlab.rollbackFlow": "Quay lui Checkpoint",
   "gitlab.budgetCap": "Ngưỡng Ngắt mạch Ngân sách",
+  "explore.title": "Khám phá & AI Hub",
+  "explore.tabTrending": "Thịnh hành AI",
+  "explore.tabCards": "Chấm điểm Agent Card",
+  "explore.tabLeaderboard": "Bảng xếp hạng Eval",
+  "explore.tabSearch": "Tìm mã AST Ngữ nghĩa",
+  "explore.starRepo": "Gắn sao",
+  "explore.unstarRepo": "Đã sao",
+  "explore.forkRepo": "Fork",
+  "explore.velocityLabel": "Tốc độ Sao",
+  "explore.gradeCard": "Chấm điểm Card",
+  "explore.submitEval": "Gửi kết quả",
+  "explore.searchBtn": "Tìm AST",
+  "explore.redosBlocked": "ReDoS 400 chặn biểu thức regex nguy hiểm",
+  "prs.title": "Pull Requests, Actions & Cộng đồng",
+  "prs.tabPrs": "Pull Requests",
+  "prs.tabActions": "Workflows Actions",
+  "prs.tabReleases": "Bản phát hành",
+  "prs.tabDiscussions": "Thảo luận",
+  "prs.newPr": "Tạo PR",
+  "prs.approve": "Phê duyệt",
+  "prs.requestChanges": "Yêu cầu sửa",
+  "prs.mergeBtn": "Merge PR",
+  "prs.openTrail": "Mở Trail",
+  "prs.openQueue": "Mở Merge Train",
+  "prs.dryRun": "Chạy Dry-Run",
+  "prs.ssrfBlocked": "SSRF 400 chặn URL remote action/webhook",
+  "prs.newRelease": "Soạn Release",
+  "prs.publishRelease": "Phát hành",
+  "prs.newDiscussion": "Thảo luận mới",
+  "prs.markAnswer": "Đánh dấu Đáp án",
+  "lfs.title": "Git LFS, Khóa File & SSH",
+  "lfs.tabLfs": "LFS Objects & Pointers",
+  "lfs.tabLocks": "FSM Khóa File",
+  "lfs.tabSsh": "Khóa SSH",
+  "lfs.tabClone": "Chuyển URL Clone",
+  "lfs.registerObj": "Đăng ký Object",
+  "lfs.verifySha": "Xác minh SHA-256",
+  "lfs.acquireLock": "Khóa File",
+  "lfs.releaseLock": "Mở khóa",
+  "lfs.forceUnlock": "Cưỡng chế mở",
+  "lfs.addSshKey": "Thêm khóa SSH",
+  "lfs.revokeKey": "Thu hồi",
+  "lfs.cloneHttps": "HTTPS Smart HTTP",
+  "lfs.cloneSsh": "SSH (git@anvilgit)",
+  "lfs.cloneCli": "AnvilGit CLI",
 };
 
 const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
@@ -431,6 +536,56 @@ const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
       rolled_back: "ROLLED BACK",
       cancelled: "CANCELLED",
     },
+    pr_state: {
+      draft: "DRAFT",
+      open: "OPEN",
+      in_review: "IN REVIEW",
+      approved: "APPROVED",
+      changes_requested: "CHANGES REQ",
+      queued: "QUEUED",
+      merged: "MERGED",
+      closed: "CLOSED",
+    },
+    release_status: {
+      draft: "DRAFT",
+      prerelease: "PRERELEASE",
+      published: "PUBLISHED",
+      yanked: "YANKED",
+      archived: "ARCHIVED",
+    },
+    discussion_state: {
+      open: "OPEN",
+      answered: "ANSWERED",
+      locked: "LOCKED",
+      closed: "CLOSED",
+    },
+    lfs_object_state: {
+      pending: "PENDING",
+      uploading: "UPLOADING",
+      verified: "VERIFIED",
+      corrupt: "CORRUPT",
+      deleted: "DELETED",
+    },
+    lfs_lock_state: {
+      active: "ACTIVE",
+      released: "RELEASED",
+      force_unlocked: "FORCE UNLOCKED",
+      expired: "EXPIRED",
+    },
+    ssh_key_state: {
+      active: "ACTIVE",
+      revoked: "REVOKED",
+      expired: "EXPIRED",
+      pending_verify: "PENDING VERIFY",
+    },
+    gha_run_conclusion: {
+      pending: "PENDING",
+      success: "SUCCESS",
+      failure: "FAILURE",
+      cancelled: "CANCELLED",
+      skipped: "SKIPPED",
+      timed_out: "TIMED OUT",
+    },
   },
   vi: {
     trail_status: {
@@ -590,6 +745,56 @@ const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
       rolled_back: "ĐÃ QUAY LUI",
       cancelled: "ĐÃ HỦY",
     },
+    pr_state: {
+      draft: "NHÁP",
+      open: "MỞ",
+      in_review: "ĐANG DUYỆT",
+      approved: "ĐÃ DUYỆT",
+      changes_requested: "CẦN SỬA",
+      queued: "TRONG QUEUE",
+      merged: "ĐÃ MERGE",
+      closed: "ĐÃ ĐÓNG",
+    },
+    release_status: {
+      draft: "NHÁP",
+      prerelease: "THỬ NGHIỆM",
+      published: "ĐÃ PHÁT HÀNH",
+      yanked: "ĐÃ RÚT",
+      archived: "LƯU TRỮ",
+    },
+    discussion_state: {
+      open: "MỞ",
+      answered: "ĐÃ TRẢ LỜI",
+      locked: "ĐÃ KHÓA",
+      closed: "ĐÃ ĐÓNG",
+    },
+    lfs_object_state: {
+      pending: "CHỜ",
+      uploading: "ĐANG TẢI",
+      verified: "ĐÃ XÁC MINH",
+      corrupt: "HỎNG",
+      deleted: "ĐÃ XÓA",
+    },
+    lfs_lock_state: {
+      active: "ĐANG KHÓA",
+      released: "ĐÃ MỞ",
+      force_unlocked: "CƯỠNG CHẾ MỞ",
+      expired: "HẾT HẠN",
+    },
+    ssh_key_state: {
+      active: "HOẠT ĐỘNG",
+      revoked: "ĐÃ THU HỒI",
+      expired: "HẾT HẠN",
+      pending_verify: "CHỜ XÁC MINH",
+    },
+    gha_run_conclusion: {
+      pending: "CHỜ",
+      success: "THÀNH CÔNG",
+      failure: "THẤT BẠI",
+      cancelled: "ĐÃ HỦY",
+      skipped: "BỎ QUA",
+      timed_out: "QUÁ GIỜ",
+    },
   },
 };
 
@@ -632,6 +837,14 @@ export function statusTone(value: string): StatusTone {
     case "closed":
     case "cosign_verified":
     case "kms_signed":
+    case "success":
+    case "verified":
+    case "published":
+    case "answered":
+    case "in_sync":
+    case "released":
+    case "A+":
+    case "A":
       return "teal";
     case "warn":
     case "warning":
@@ -649,6 +862,16 @@ export function statusTone(value: string): StatusTone {
     case "rebasing":
     case "planned":
     case "in_review":
+    case "draft":
+    case "prerelease":
+    case "behind":
+    case "ahead":
+    case "pending_verify":
+    case "expired":
+    case "force_unlocked":
+    case "flagged":
+    case "B":
+    case "C":
       return "amber";
     case "fail":
     case "failed":
@@ -665,6 +888,17 @@ export function statusTone(value: string): StatusTone {
     case "invalid":
     case "cosign_failed":
     case "rolled_back":
+    case "changes_requested":
+    case "failure":
+    case "timed_out":
+    case "corrupt":
+    case "revoked":
+    case "yanked":
+    case "diverged":
+    case "conflict":
+    case "disqualified":
+    case "D":
+    case "F":
       return "crimson";
     case "queued":
     case "running":
@@ -678,7 +912,9 @@ export function statusTone(value: string): StatusTone {
     case "bidirectional":
     case "pypi":
     case "opened":
+    case "open":
     case "in_progress":
+    case "uploading":
       return "cobalt";
     default:
       return "neutral";
@@ -691,12 +927,15 @@ export function pillClass(tone: StatusTone): string {
 
 export const KEYBOARD_SHORTCUTS: Array<{ keys: string; en: string; vi: string }> = [
   { keys: "Ctrl/Cmd + K", en: "Open command palette", vi: "Mở bảng lệnh nhanh" },
+  { keys: "g e", en: "Jump to Explore & AI Hub", vi: "Đi tới Khám phá & AI Hub" },
+  { keys: "g c", en: "Jump to Code & Memory", vi: "Đi tới Mã nguồn & Bộ nhớ" },
+  { keys: "g r", en: "Jump to PRs & Actions", vi: "Đi tới PRs & Actions" },
   { keys: "g t", en: "Jump to Trails Workbench", vi: "Đi tới Trails Workbench" },
   { keys: "g q", en: "Jump to Queue & Stacks", vi: "Đi tới Hàng đợi & Stack" },
-  { keys: "g c", en: "Jump to Code & Memory", vi: "Đi tới Mã nguồn & Bộ nhớ" },
+  { keys: "g f", en: "Jump to LFS & SSH", vi: "Đi tới LFS & SSH" },
   { keys: "g p", en: "Jump to CI & Registry", vi: "Đi tới CI & Registry" },
-  { keys: "g m", en: "Jump to MCP & Security", vi: "Đi tới MCP & Bảo mật" },
   { keys: "g l", en: "Jump to GitLab & Duo Suite", vi: "Đi tới Bộ công cụ GitLab & Duo" },
+  { keys: "g m", en: "Jump to MCP & Security", vi: "Đi tới MCP & Bảo mật" },
   { keys: "j / k", en: "Navigate active list rows", vi: "Di chuyển lên / xuống danh sách" },
   { keys: "] / [", en: "Jump between tamper hunks", vi: "Chuyển giữa các hunk tamper" },
   { keys: "Esc", en: "Close drawer / palette", vi: "Đóng drawer / bảng lệnh" },

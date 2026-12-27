@@ -4,7 +4,7 @@ All reference repositories below were discovered via **https://www.opensourcealt
 
 > **Isolation invariant**: `reference/repos/` is listed in `.gitignore` and MUST never be committed. We study real architecture, protocols, and state machines — we do NOT copy third-party code verbatim.
 
-## Catalog of 12 Cloned OSS Repositories (`416.98 MB` total)
+## Catalog of 15 Cloned OSS Repositories (`416.98 MB` base + compact sparse clones)
 
 | # | Repo | Remote URL | Commit SHA (HEAD) | License | Key Inspected Paths | Concrete Architectural Lessons Adopted into AnvilGit |
 |---|---|---|---|---|---|---|
@@ -21,6 +21,8 @@ All reference repositories below were discovered via **https://www.opensourcealt
 | 11 | `git-town` | `https://github.com/git-town/git-town.git` | `7fd0e99f9df46e6f7f987bc1d19234be7512cb96` | MIT | `internal/vm/opcodes/`, `internal/git/`, `internal/config/` | Stacked branch lineage graph (`parent → child` sync), reversible opcode VM plan for safe automated stack rebases |
 | 12 | `bors-ng` | `https://github.com/bors-ng/bors-ng.git` | `ca725797e53a88e954998de0bbb14a8a5acb13ab` | Apache-2.0 | `lib/` | Speculative batch merge queue FSM (`waiting → running → ok/err`), deterministic binary bisection (`[left, right]`) to eject culprit commits without starving healthy stacks |
 | 13 | `gitlabhq` (sparse) | `https://github.com/gitlabhq/gitlabhq.git` | `d7b9a6176ab4e279465ba3ee09922cde2b74de47` | MIT | `lib/gitlab/ci`, `lib/gitlab/git`, `app/services/merge_requests`, `app/models/merge_trains`, `app/models/wiki_page` | **AnvilGit `v2.0.0` GitLab-Parity**: Merge Trains speculative car queue, `.gitlab-ci.yml` DAG compiler (`stages`, `needs`, `rules`, SSRF-guarded `include`), Issue Boards/Epics/Milestones, Wiki/Snippets, OCI/Helm Registry, Duo-style Agent Flow Runner |
+| 14 | `git-lfs` (sparse) | `https://github.com/git-lfs/git-lfs.git` | `70ab27b7190ed1ff46675cee08bcac90390f5072` | MIT | `lfsapi`, `lfs`, `docs/api` | **AnvilGit `v3.0.0` GitHub-for-AI**: Git LFS Batch API protocol, pointer spec, chunked S3/local SHA-256 object store & file locking FSM for large AI datasets/weights/checkpoints |
+| 15 | `act` (sparse) | `https://github.com/nektos/act.git` | `9ae6f10002ba61c3af7112d2a2df1458e22d872a` | MIT | `pkg/model`, `pkg/runner` | **AnvilGit `v3.0.0` GitHub-for-AI**: `.github/workflows/*.yml` Actions DAG compiler (`needs`, `strategy.matrix`, `if:` expressions, reusable workflows, SSRF-guarded remote actions & dry-run runner) |
 
 ## License Compatibility Summary
 - **AnvilGit** repository source license: **Apache-2.0** (copied verbatim from `jj/LICENSE` into repo root `LICENSE`).

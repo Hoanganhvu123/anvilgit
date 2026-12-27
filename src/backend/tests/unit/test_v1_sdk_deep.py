@@ -208,7 +208,7 @@ def test_sdk_config_root_probe_url_edge_cases() -> None:
 def test_all_15_sdk_resources_match_openapi_paths() -> None:
     spec = json.loads(OPENAPI_PATH.read_text(encoding="utf-8"))
     openapi_paths = set(spec["paths"].keys())
-    assert len(RESOURCE_ROUTE_MAP) == 20
+    assert len(RESOURCE_ROUTE_MAP) == 25
     assert RESOURCE_ROUTE_MAP == ASYNC_RESOURCE_PATHS
     for attr_name, prefix in RESOURCE_ROUTE_MAP.items():
         assert prefix in openapi_paths, f"{attr_name} prefix {prefix} missing in openapi.json"
@@ -295,7 +295,7 @@ def test_sync_client_mounts_all_15_resources_and_auth_lifecycle() -> None:
         assert client.config.bearer_token is None
         diag = client.diagnostics()
         assert diag.authenticated_via == "anonymous"
-        assert len(diag.mounted_resources) == 20
+        assert len(diag.mounted_resources) == 25
 
 
 def test_repositories_branches_commits_worktrees_domain_logic() -> None:

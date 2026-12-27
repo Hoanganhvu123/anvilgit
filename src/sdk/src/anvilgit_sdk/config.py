@@ -19,7 +19,7 @@ class SDKConfig:
     timeout_seconds: float = 30.0
     max_retries: int = 3
     retry_backoff_seconds: float = 0.25
-    user_agent: str = "anvilgit-sdk/2.0.0"
+    user_agent: str = "anvilgit-sdk/3.0.0"
     default_headers: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:

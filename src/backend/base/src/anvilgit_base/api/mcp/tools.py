@@ -1,4 +1,4 @@
-"""Native 80-tool MCP tool catalog and real execution dispatch backed by SQLAlchemy and AnvilGit engines."""
+"""Native 100-tool MCP tool catalog and real execution dispatch backed by SQLAlchemy and AnvilGit engines."""
 
 from __future__ import annotations
 
@@ -12,6 +12,10 @@ from typing import Any
 from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session
 
+from anvilgit_base.api.mcp.tools_github_ai import (
+    build_github_ai_mcp_handlers,
+    build_github_ai_mcp_specs,
+)
 from anvilgit_base.api.utils.engines import audit_chain_engine as audit_eng
 from anvilgit_base.api.utils.engines import ci_dag_engine as ci_eng
 from anvilgit_base.api.utils.engines import duo_agent_flow_engine as flow_eng
@@ -189,7 +193,7 @@ MCP_TOOL_SPECS: tuple[McpToolSpec, ...] = (
     McpToolSpec("get_registry_security_posture", "gitlab_delivery", "Aggregate OCI/Helm signing coverage and weighted CVE risk scores", "low", True, _obj_schema({"repo_id": {"type": "string"}})),
     McpToolSpec("list_agent_flow_runs", "gitlab_duo", "List autonomous Duo Agent Flow runs with stages and budget consumption", "low", True, _obj_schema({"repo_id": {"type": "string"}, "status": {"type": "string"}})),
     McpToolSpec("preview_duo_flow_plan", "gitlab_duo", "Preview 6-stage Duo Agent Flow plan, scope globs, and cost estimate", "low", True, _obj_schema({"issue_code": {"type": "string"}, "title": {"type": "string"}, "weight": {"type": "integer"}})),
-)
+) + build_github_ai_mcp_specs(McpToolSpec)
 
 TOOL_SPEC_MAP: dict[str, McpToolSpec] = {spec.name: spec for spec in MCP_TOOL_SPECS}
 
@@ -559,6 +563,7 @@ def _build_handlers() -> dict[str, Callable[[Session, dict[str, Any]], dict[str,
         "get_registry_security_posture": _h_gl_registry_posture,
         "list_agent_flow_runs": lambda db, a: {"items": [{"id": f.id, "flow_code": f.flow_code, "current_stage": f.current_stage, "status": f.status, "spent_budget_usd": f.spent_budget_usd} for f in db.execute((select(AgentFlowRun).where(AgentFlowRun.status == a["status"]) if a.get("status") else select(AgentFlowRun)).limit(30)).scalars().all()]},
         "preview_duo_flow_plan": lambda _db, a: flow_eng.build_flow_plan(issue_code=str(a.get("issue_code", "ISS-MCP01")), title=str(a.get("title", "MCP Planned Task")), weight=int(a.get("weight", 3))).to_dict(),
+        **build_github_ai_mcp_handlers(),
     }
 
 
@@ -571,9 +576,9 @@ def search_mcp_tools(
     category: str | None = None,
     risk_tier: str | None = None,
     read_only: bool | None = None,
-    limit: int = 80,
+    limit: int = 100,
 ) -> list[dict[str, Any]]:
-    """Filter and rank the 80 AnvilGit MCP tools by keyword, category, risk, and mutability."""
+    """Filter and rank the 100 AnvilGit MCP tools by keyword, category, risk, and mutability."""
     needle = (query or "").strip().lower()
     cat = category.strip().lower() if category else None
     risk = risk_tier.strip().lower() if risk_tier else None

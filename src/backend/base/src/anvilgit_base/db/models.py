@@ -1,4 +1,4 @@
-"""SQLAlchemy 2.0 ORM schema (48 tables: 38 core + 10 GitLab-parity v2.0.0) for AnvilGit."""
+"""SQLAlchemy 2.0 ORM schema (60 tables: 38 core + 10 GitLab v2.0 + 12 GitHub-for-AI v3.0) for AnvilGit."""
 
 from __future__ import annotations
 
@@ -702,6 +702,23 @@ class McpToolInvocation(Base):
     invoked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now_utc, nullable=False)
 
 
+from anvilgit_base.db.models_github_ai import (  # noqa: E402, F401
+    GITHUB_AI_MODEL_REGISTRY,
+    GITHUB_AI_STATUS_ENUMS,
+    GITHUB_AI_TABLE_DOMAIN_GROUPS,
+    AgentRepoCard,
+    DiscussionThread,
+    EvalLeaderboardEntry,
+    GitHubActionRun,
+    GitHubActionWorkflow,
+    LfsLock,
+    LfsObject,
+    PullRequestRecord,
+    ReleaseRecord,
+    RepoFork,
+    RepoStar,
+    SshKeyRecord,
+)
 from anvilgit_base.db.models_gitlab import (  # noqa: E402, F401
     GITLAB_MODEL_REGISTRY,
     GITLAB_STATUS_ENUMS,
@@ -760,6 +777,7 @@ MODEL_REGISTRY: dict[str, type[Base]] = {
     "audit_logs": AuditLog,
     "mcp_tool_invocations": McpToolInvocation,
     **GITLAB_MODEL_REGISTRY,
+    **GITHUB_AI_MODEL_REGISTRY,
 }
 
 DOMAIN_STATUS_ENUMS: dict[str, tuple[str, ...]] = {
@@ -783,6 +801,7 @@ DOMAIN_STATUS_ENUMS: dict[str, tuple[str, ...]] = {
     "role_name": ("viewer", "developer", "reviewer", "maintainer", "admin"),
     "ecosystem": ("pypi", "npm", "oci", "cargo", "generic"),
     **GITLAB_STATUS_ENUMS,
+    **GITHUB_AI_STATUS_ENUMS,
 }
 
 TABLE_DOMAIN_GROUPS: dict[str, tuple[str, ...]] = {
@@ -825,6 +844,7 @@ TABLE_DOMAIN_GROUPS: dict[str, tuple[str, ...]] = {
         "mcp_tool_invocations",
     ),
     **GITLAB_TABLE_DOMAIN_GROUPS,
+    **GITHUB_AI_TABLE_DOMAIN_GROUPS,
 }
 
 

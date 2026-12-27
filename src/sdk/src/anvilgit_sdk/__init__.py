@@ -36,13 +36,17 @@ from .models import (
 )
 from .pagination import AsyncPaginator, CursorPage, Page, SyncPaginator, parse_page_dict
 from .resources import (
+    AgentFlowsResource,
     AuditLogsResource,
     BaseSyncResource,
     BisectRunsResource,
     BranchesResource,
     CommitsResource,
+    GitLabCiResource,
     ImmutableAuditLogError,
+    IssuesResource,
     MergeQueueResource,
+    MergeTrainsResource,
     MirrorsResource,
     PackagesResource,
     PipelinesResource,
@@ -52,6 +56,7 @@ from .resources import (
     TamperFindingsResource,
     TrailsResource,
     WebhooksResource,
+    WikiSnippetsResource,
     WorktreesResource,
 )
 from .transport import AsyncTransport, SyncTransport
@@ -60,6 +65,7 @@ __version__ = SDK_VERSION
 
 __all__ = [
     "ASYNC_RESOURCE_PATHS",
+    "AgentFlowsResource",
     "AgentTrailModel",
     "AnvilGitAuthError",
     "AnvilGitBadRequestError",
@@ -89,9 +95,12 @@ __all__ = [
     "CommitsResource",
     "CursorPage",
     "DiffStackModel",
+    "GitLabCiResource",
     "ImmutableAuditLogError",
+    "IssuesResource",
     "MergeBatchModel",
     "MergeQueueResource",
+    "MergeTrainsResource",
     "MirrorsResource",
     "PackagesResource",
     "Page",
@@ -111,6 +120,7 @@ __all__ = [
     "TamperFindingsResource",
     "TrailsResource",
     "WebhooksResource",
+    "WikiSnippetsResource",
     "WorktreesResource",
     "__version__",
     "error_from_response",

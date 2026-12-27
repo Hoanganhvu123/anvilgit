@@ -74,6 +74,11 @@ ASYNC_RESOURCE_PATHS: dict[str, str] = {
     "mirrors": "/api/v1/mirrors",
     "webhooks": "/api/v1/webhooks",
     "audit_logs": "/api/v1/audit-logs",
+    "issues": "/api/v1/issues",
+    "merge_trains": "/api/v1/merge-trains",
+    "gitlab_ci": "/api/v1/gitlab-ci",
+    "wiki_snippets": "/api/v1/wiki-pages",
+    "agent_flows": "/api/v1/agent-flows",
 }
 
 
@@ -171,6 +176,11 @@ class AsyncAnvilGitClient:
         self._bridges: dict[str, AsyncTypedBridge] = {
             name: AsyncTypedBridge(self._transport, path) for name, path in ASYNC_RESOURCE_PATHS.items()
         }
+        self.issues = self._bridges["issues"]
+        self.merge_trains = self._bridges["merge_trains"]
+        self.gitlab_ci = self._bridges["gitlab_ci"]
+        self.wiki_snippets = self._bridges["wiki_snippets"]
+        self.agent_flows = self._bridges["agent_flows"]
 
     @classmethod
     def from_env(

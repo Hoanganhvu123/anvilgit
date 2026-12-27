@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from anvilgit_stepflow.dag.engine import topological_layers
+
+__version__ = "2.0.0"
 from anvilgit_stepflow.pipelines import (
     CancelToken,
     CheckpointStore,
@@ -27,6 +29,7 @@ from anvilgit_stepflow.pipelines import (
 )
 
 __all__ = [
+    "__version__",
     "CancelToken",
     "CheckpointStore",
     "ErrorPolicy",

@@ -1,4 +1,4 @@
-"""Aggregate API v1 router mounting all 39 AnvilGit domain routers under /api/v1."""
+"""Aggregate API v1 router mounting all 49 AnvilGit domain routers under /api/v1."""
 
 from __future__ import annotations
 
@@ -52,7 +52,20 @@ V1_B_ROUTE_MODULES: tuple[str, ...] = (
     "webhook_deliveries",
 )
 
-V1_ROUTE_MODULES: tuple[str, ...] = V1_A_ROUTE_MODULES + V1_B_ROUTE_MODULES
+V1_GITLAB_ROUTE_MODULES: tuple[str, ...] = (
+    "issues",
+    "issue_boards",
+    "epics",
+    "project_milestones",
+    "merge_trains",
+    "gitlab_ci_configs",
+    "wiki_pages",
+    "code_snippets",
+    "container_helm_registry",
+    "agent_flows",
+)
+
+V1_ROUTE_MODULES: tuple[str, ...] = V1_A_ROUTE_MODULES + V1_B_ROUTE_MODULES + V1_GITLAB_ROUTE_MODULES
 
 
 def _load_child_router(module_name: str) -> APIRouter | None:
@@ -69,8 +82,14 @@ def _load_child_router(module_name: str) -> APIRouter | None:
     return None
 
 
+_EXPLICIT_MOUNT_PREFIXES: dict[str, str] = {
+    "gitlab_ci_configs": "/gitlab-ci",
+    "container_helm_registry": "/container-helm",
+}
+
+
 def _resolve_mount_prefix(child: APIRouter, module_name: str) -> str:
-    expected = "/" + module_name.replace("_", "-")
+    expected = _EXPLICIT_MOUNT_PREFIXES.get(module_name, "/" + module_name.replace("_", "-"))
     routes = list(child.routes)
     if not routes:
         return f"/api/v1{expected}"

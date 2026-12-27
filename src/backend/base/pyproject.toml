@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "anvilgit-base"
-version = "1.0.0"
+version = "2.0.0"
 description = "Core backend platform, SQLAlchemy 2.0 ORM, FastAPI APIs, Smart HTTP CGI bridge, and pure-Python git_core engine for AnvilGit"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"

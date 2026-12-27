@@ -1,4 +1,4 @@
-"""Top-level API v2 Control Plane router mounting all 7 enterprise hub routers."""
+"""Top-level API v2 Control Plane router mounting all 8 enterprise hub routers."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from anvilgit_base.api.utils.engines import (
 from anvilgit_base.api.v2 import (
     ci_registry,
     exports,
+    gitlab_parity,
     memory_graph,
     mirrors_security,
     queue_simulator,
@@ -127,6 +128,7 @@ ROUTE_GROUP_SUMMARIES: tuple[dict[str, str], ...] = (
     {"prefix": "/api/v2/security", "tag": "v2-mirrors-security", "owner": "mirrors_security"},
     {"prefix": "/api/v2/search", "tag": "v2-search", "owner": "search"},
     {"prefix": "/api/v2/exports", "tag": "v2-exports", "owner": "exports"},
+    {"prefix": "/api/v2/gitlab", "tag": "v2-gitlab-parity", "owner": "gitlab_parity"},
     {"prefix": "/api/v2/mcp", "tag": "mcp", "owner": "api.mcp.router"},
 )
 
@@ -148,7 +150,7 @@ def api_v2_index() -> dict[str, Any]:
         "api_version": "v2",
         "app_version": __version__,
         "engine_count": len(ENGINE_REGISTRY_META),
-        "mcp_tool_count": 64,
+        "mcp_tool_count": 80,
         "route_groups": list(ROUTE_GROUP_SUMMARIES),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
@@ -216,7 +218,7 @@ def get_capabilities() -> CapabilityMatrixResponse:
         version=__version__,
         api_surface="v2+mcp",
         engine_count=len(ENGINE_REGISTRY_META),
-        mcp_tool_count=64,
+        mcp_tool_count=80,
         max_stack_depth=settings.max_stack_depth,
         ssrf_guard_active=True,
         audit_chain_algorithm="SHA-256+Merkle",
@@ -256,7 +258,7 @@ def get_sla_targets() -> dict[str, Any]:
 @router.get("/schema/summary", tags=["v2-meta"])
 def get_schema_summary() -> dict[str, Any]:
     """Report SQLAlchemy ORM table coverage, domain groupings, and FK graph statistics."""
-    completeness = validate_schema_completeness(expected_min_tables=38)
+    completeness = validate_schema_completeness(expected_min_tables=48)
     fk_graph = build_foreign_key_graph()
     edge_count = sum(len(parents) for parents in fk_graph.values())
     return {
@@ -283,7 +285,7 @@ def get_fk_dependency_graph() -> dict[str, Any]:
 
 @router.get("/schema/table-counts", tags=["v2-meta"])
 def get_table_row_counts(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Return live row counts across all 38 registered ORM tables."""
+    """Return live row counts across all 48 registered ORM tables."""
     counts = collect_table_row_counts(db)
     return {
         "table_count": len(counts),
@@ -350,7 +352,7 @@ def run_fleet_diagnostics(payload: FleetDiagnosticsRequest, db: Session = Depend
     all_passed = True
 
     if "db" in requested:
-        comp = validate_schema_completeness(expected_min_tables=38)
+        comp = validate_schema_completeness(expected_min_tables=48)
         ok = bool(comp["meets_minimum"] and not comp["missing_in_registry"])
         all_passed = all_passed and ok
         results["db"] = {"passed": ok, "table_count": comp["table_count"]}
@@ -391,7 +393,7 @@ def run_fleet_diagnostics(payload: FleetDiagnosticsRequest, db: Session = Depend
     if "mcp" in requested:
         from anvilgit_base.api.mcp.tools import MCP_TOOL_SPECS
 
-        ok = len(MCP_TOOL_SPECS) == 64
+        ok = len(MCP_TOOL_SPECS) == 80
         all_passed = all_passed and ok
         results["mcp"] = {"passed": ok, "tool_count": len(MCP_TOOL_SPECS)}
 
@@ -441,7 +443,7 @@ def metrics_json_snapshot(db: Session = Depends(get_db)) -> dict[str, Any]:
         "service": "anvilgit",
         "version": __version__,
         "engine_count": len(ENGINE_REGISTRY_META),
-        "mcp_tool_count": 64,
+        "mcp_tool_count": 80,
         "total_db_rows": sum(counts.values()),
         "table_counts": counts,
         "feature_flags_enabled": sum(1 for v in FEATURE_FLAGS.values() if v),
@@ -489,9 +491,9 @@ def get_platform_topology() -> dict[str, Any]:
     return {
         "dependency_direction": "anvilgit -> anvilgit-core -> anvilgit-base -> lfx",
         "api_surfaces": [
-            {"name": "rest-v1", "prefix": "/api/v1", "router_count": 39},
-            {"name": "enterprise-v2", "prefix": "/api/v2", "router_count": 7},
-            {"name": "mcp-hub", "prefix": "/api/v2/mcp", "tool_count": 64},
+            {"name": "rest-v1", "prefix": "/api/v1", "router_count": 49},
+            {"name": "enterprise-v2", "prefix": "/api/v2", "router_count": 8},
+            {"name": "mcp-hub", "prefix": "/api/v2/mcp", "tool_count": 80},
             {"name": "git-smart-http", "prefix": "/git/{org}/{repo}.git", "protocol": "pkt-line v1/v2"},
         ],
         "engine_ids": [e["id"] for e in ENGINE_REGISTRY_META],
@@ -519,3 +521,4 @@ router.include_router(ci_registry.router)
 router.include_router(mirrors_security.router)
 router.include_router(search.router)
 router.include_router(exports.router)
+router.include_router(gitlab_parity.router)

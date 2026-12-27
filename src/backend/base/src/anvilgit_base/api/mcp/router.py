@@ -1,4 +1,4 @@
-"""Native MCP HTTP & JSON-RPC 2.0 router exposing 64 AnvilGit tools, resources, and strict SSRF URL guard."""
+"""Native MCP HTTP & JSON-RPC 2.0 router exposing 80 AnvilGit tools, resources, and strict SSRF URL guard."""
 
 from __future__ import annotations
 
@@ -71,10 +71,10 @@ def mcp_server_manifest() -> dict[str, Any]:
 
 @router.get("/health")
 def mcp_health() -> dict[str, Any]:
-    """Verify 64 MCP tools are registered and SSRF guard rejects metadata URLs."""
+    """Verify 80 MCP tools are registered and SSRF guard rejects metadata URLs."""
     ssrf_blocked = not ssrf_eng.audit_outbound_url("http://169.254.169.254/latest/meta-data/").allowed
     return {
-        "status": "ok" if (len(MCP_TOOL_SPECS) == 64 and ssrf_blocked) else "degraded",
+        "status": "ok" if (len(MCP_TOOL_SPECS) == 80 and ssrf_blocked) else "degraded",
         "tool_count": len(MCP_TOOL_SPECS),
         "ssrf_guard_active": ssrf_blocked,
         "version": __version__,
@@ -92,7 +92,7 @@ def list_all_tools(
     category: str | None = Query(default=None),
     risk_tier: str | None = Query(default=None),
     read_only: bool | None = Query(default=None),
-    limit: int = Query(default=64, ge=1, le=100),
+    limit: int = Query(default=80, ge=1, le=100),
 ) -> dict[str, Any]:
     """List AnvilGit MCP tools with optional category, risk tier, and mutability filters."""
     items = search_mcp_tools(category=category, risk_tier=risk_tier, read_only=read_only, limit=limit)
@@ -106,7 +106,7 @@ def search_tools_get(
     category: str | None = Query(default=None),
     risk_tier: str | None = Query(default=None),
     read_only: bool | None = Query(default=None),
-    limit: int = Query(default=64, ge=1, le=100),
+    limit: int = Query(default=80, ge=1, le=100),
 ) -> dict[str, Any]:
     """Search registered MCP tools by keyword across name, category, and description."""
     matched = search_mcp_tools(query=q, category=category, risk_tier=risk_tier, read_only=read_only, limit=limit)
@@ -115,7 +115,7 @@ def search_tools_get(
 
 @router.post("/tools/search")
 def search_tools_post(payload: McpSearchToolsRequest) -> dict[str, Any]:
-    """Structured POST search across the 64 AnvilGit MCP tools."""
+    """Structured POST search across the 80 AnvilGit MCP tools."""
     matched = search_mcp_tools(
         query=payload.query,
         category=payload.category,
@@ -142,7 +142,7 @@ def invoke_tool_endpoint(payload: McpInvokeRequest, db: Session = Depends(get_db
     chosen_tool = payload.tool_name.strip() or "get_platform_kpis"
     if chosen_tool not in TOOL_SPEC_MAP:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"MCP tool '{chosen_tool}' not found")
-    if chosen_tool == "validate_outbound_url":
+    if chosen_tool in {"validate_outbound_url", "validate_ci_include_url"}:
         ssrf_eng.enforce_safe_url(str(payload.arguments.get("url", "")), allow_http=bool(payload.arguments.get("allow_http", True)))
     outcome = invoke_mcp_tool(
         db,
@@ -171,7 +171,7 @@ def invoke_tools_batch_endpoint(payload: McpBatchInvokeRequest, db: Session = De
             if payload.stop_on_error:
                 break
             continue
-        if name == "validate_outbound_url":
+        if name in {"validate_outbound_url", "validate_ci_include_url"}:
             verdict = ssrf_eng.audit_outbound_url(str(call.arguments.get("url", "")), allow_http=bool(call.arguments.get("allow_http", True)))
             if not verdict.allowed:
                 errors += 1
@@ -510,7 +510,7 @@ def get_session_mcp_trace(session_id: str, db: Session = Depends(get_db)) -> dic
 
 @router.get("/diagnostics")
 def mcp_diagnostics(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Run live self-test verifying 64 tools, resources, and SSRF guard posture."""
+    """Run live self-test verifying 80 tools, resources, and SSRF guard posture."""
     from anvilgit_base.api.mcp.resources import MCP_RESOURCE_TEMPLATES
 
     ssrf_probes = (
@@ -527,7 +527,7 @@ def mcp_diagnostics(db: Session = Depends(get_db)) -> dict[str, Any]:
     kpis = invoke_mcp_tool(db, "get_platform_kpis", {}, record_invocation=False)
     return {
         "tool_count": len(MCP_TOOL_SPECS),
-        "exact_64_tools": len(MCP_TOOL_SPECS) == 64,
+        "exact_80_tools": len(MCP_TOOL_SPECS) == 80,
         "resource_templates": len(MCP_RESOURCE_TEMPLATES),
         "ssrf_probes_tested": len(ssrf_probes),
         "ssrf_probes_blocked": audit["blocked_count"],

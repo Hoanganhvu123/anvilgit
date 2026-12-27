@@ -7,6 +7,7 @@ import {
   Layers,
   RefreshCw,
   ShieldCheck,
+  Sparkles,
   Terminal,
   Workflow,
   X,
@@ -36,6 +37,7 @@ import StackedQueueView from "./views/StackedQueueView";
 import RepoExplorerMemoryView from "./views/RepoExplorerMemoryView";
 import CiRegistryView from "./views/CiRegistryView";
 import McpSecurityView from "./views/McpSecurityView";
+import GitLabParityView from "./views/GitLabParityView";
 
 export interface DockLogEntry {
   id: string;
@@ -65,7 +67,7 @@ type PaletteItem = {
   action: () => void;
 };
 
-const MODE_ORDER: WorkbenchMode[] = ["trails", "queue", "code", "ci", "security"];
+const MODE_ORDER: WorkbenchMode[] = ["trails", "queue", "code", "ci", "security", "gitlab"];
 
 function initialDockLogs(): DockLogEntry[] {
   return [
@@ -227,6 +229,7 @@ export default function App() {
           c: "code",
           p: "ci",
           m: "security",
+          l: "gitlab",
         };
         const targetMode = keyMap[evt.key.toLowerCase()];
         if (targetMode) {
@@ -273,6 +276,7 @@ export default function App() {
       { id: "v-code", group: "Views", label: `${t(locale, "nav.code")} (g c)`, meta: "Smart HTTP explorer & memory", action: () => setMode("code") },
       { id: "v-ci", group: "Views", label: `${t(locale, "nav.ci")} (g p)`, meta: "Selective DAG CI & registry", action: () => setMode("ci") },
       { id: "v-sec", group: "Views", label: `${t(locale, "nav.security")} (g m)`, meta: "MCP tools, SSRF, mirrors & audit", action: () => setMode("security") },
+      { id: "v-gitlab", group: "Views", label: `${t(locale, "nav.gitlab")} (g l)`, meta: "Boards, CI YAML, Merge Trains, Wiki & Duo Flows", action: () => setMode("gitlab") },
       { id: "act-lang", group: "Actions", label: locale === "en" ? "Switch UI to Tiếng Việt" : "Switch UI to English", meta: "EN / VI toggle", action: () => setLocale((l) => (l === "en" ? "vi" : "en")) },
       { id: "act-refresh", group: "Actions", label: t(locale, "common.refresh"), meta: "Reload live API snapshot", action: () => void refreshWorkspace() },
       { id: "act-dock", group: "Actions", label: dockExpanded ? t(locale, "dock.collapse") : t(locale, "dock.expand"), meta: "Bottom terminal dock", action: () => setDockExpanded((x) => !x) },
@@ -338,6 +342,8 @@ export default function App() {
         return <Workflow size={13} aria-hidden="true" />;
       case "security":
         return <ShieldCheck size={13} aria-hidden="true" />;
+      case "gitlab":
+        return <Sparkles size={13} aria-hidden="true" />;
     }
   };
 
@@ -348,6 +354,7 @@ export default function App() {
       code: "nav.code",
       ci: "nav.ci",
       security: "nav.security",
+      gitlab: "nav.gitlab",
     };
     return t(locale, keyMap[m]);
   };
@@ -469,6 +476,7 @@ export default function App() {
         {mode === "code" && <RepoExplorerMemoryView {...sharedProps} />}
         {mode === "ci" && <CiRegistryView {...sharedProps} />}
         {mode === "security" && <McpSecurityView {...sharedProps} />}
+        {mode === "gitlab" && <GitLabParityView {...sharedProps} />}
       </main>
 
       <footer

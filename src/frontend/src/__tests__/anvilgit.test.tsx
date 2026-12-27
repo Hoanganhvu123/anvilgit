@@ -24,7 +24,17 @@ import {
   validateStackDepthPolicy,
   verifyClientChainLinks,
 } from "../lib/gitProtocol";
-import { createSeedSnapshot, DIFF_TAMPER_SAMPLE, SEED_IDS } from "../lib/seed";
+import { createSeedSnapshot, DIFF_TAMPER_SAMPLE, GITLAB_SEED_IDS, SEED_IDS } from "../lib/seed";
+import {
+  buildBurndownChartModel,
+  computeEpicRollup,
+  computeTrainCascadePreview,
+  detectIssueBlockerCycles,
+  evaluateFlowBudgetStatus,
+  lintGitLabCiYaml,
+  resolveWikiBySlugOrAlias,
+  summarizeRegistryPosture,
+} from "../lib/gitlabEngine";
 
 describe("AnvilGit v1.0.0 Frontend Workbench", () => {
   const originalFetch = globalThis.fetch;
@@ -332,9 +342,159 @@ describe("AnvilGit v1.0.0 Frontend Workbench", () => {
 
     render(<App />);
     await waitFor(() => expect(screen.getByTestId("api-mode-badge")).toHaveTextContent(/Live API/i));
-    await waitFor(() => expect(screen.getByText(/broad_except_swallow/i)).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText(/skip_marker_added/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText(/broad_except_swallow/i).length).toBeGreaterThanOrEqual(1));
+    await waitFor(() => expect(screen.getAllByText(/skip_marker_added/i).length).toBeGreaterThanOrEqual(1));
     fireEvent.click(screen.getByTestId("nav-tab-security"));
     expect(screen.getAllByText(/ruff, pytest, trail-gate/i)).toHaveLength(2);
+  });
+
+  it("switches to 6th GitLab & Duo tab and supports g l shortcut with zero aside/CDN", async () => {
+    const { container } = render(<App />);
+    fireEvent.keyDown(window, { key: "g" });
+    fireEvent.keyDown(window, { key: "l" });
+    expect(screen.getByTestId("view-gitlab")).toBeInTheDocument();
+    expect(screen.getByTestId("gitlab-panel-boards")).toBeInTheDocument();
+    expect(container.querySelectorAll("aside").length).toBe(0);
+    expect(container.innerHTML).not.toMatch(/fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com/i);
+  });
+
+  it("renders WIP limit warning banner on Kanban board and guards moves without override", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    expect(screen.getByTestId("wip-warning-banner")).toBeInTheDocument();
+    expect(screen.getByTestId("wip-warning-banner")).toHaveTextContent(/in_progress/i);
+    expect(screen.getAllByText(/Milestone Burndown/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByLabelText(/Burndown chart for MS-0201/i)).toBeInTheDocument();
+  });
+
+  it("compiles .gitlab-ci.yml DAG and blocks SSRF remote include URLs with HTTP 400", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    fireEvent.click(screen.getByTestId("gitlab-subtab-ci"));
+    expect(screen.getByTestId("ci-ssrf-badge")).toHaveTextContent("HTTP 400");
+    expect(screen.getByTestId("ci-status-pill")).toHaveTextContent("VALID");
+
+    fireEvent.change(screen.getByTestId("ci-ssrf-input"), { target: { value: "https://gitlab.example.com/ci/base.yml" } });
+    fireEvent.click(screen.getByTestId("ci-ssrf-test-btn"));
+    expect(screen.getByTestId("ci-ssrf-badge")).toHaveTextContent("HTTP 200");
+
+    fireEvent.change(screen.getByTestId("ci-yaml-editor"), {
+      target: { value: "include:\n  - remote: http://169.254.169.254/latest/meta-data\nstages:\n  - test\njob_a:\n  stage: test\n  script:\n    - echo hi\n" },
+    });
+    expect(screen.getByTestId("ci-status-pill")).toHaveTextContent("BLOCKED SSRF");
+  });
+
+  it("displays Merge Train refs, supports car ejection cascade rebase and train advance", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    fireEvent.click(screen.getByTestId("gitlab-subtab-trains"));
+    expect(screen.getByTestId("merge-train-table")).toHaveTextContent("refs/merge-requests/main/train-CAR-0002-p2");
+    fireEvent.click(screen.getByTestId("eject-car-CAR-0002"));
+    expect(screen.getByTestId("merge-train-table")).toHaveTextContent("REBASING");
+    fireEvent.click(screen.getByTestId("advance-train-btn"));
+    expect(screen.getByTestId("merge-train-table")).toHaveTextContent("CAR-0004");
+  });
+
+  it("resolves Wiki alias slug with canonical redirect notice and renders OCI/Helm registry", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    fireEvent.click(screen.getByTestId("gitlab-subtab-knowledge"));
+    fireEvent.change(screen.getByTestId("wiki-alias-input"), { target: { value: "arch-overview" } });
+    fireEvent.click(screen.getByTestId("wiki-alias-btn"));
+    expect(screen.getByTestId("wiki-redirect-banner")).toHaveTextContent(/architecture\/overview/i);
+    expect(screen.getByTestId("oci-helm-table")).toHaveTextContent("anvil-labs/charts/anvilgit:2.0.0");
+    expect(screen.getByTestId("oci-helm-table")).toHaveTextContent("COSIGN OK");
+  });
+
+  it("advances and rolls back Duo Agent Flow with budget bars", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    fireEvent.click(screen.getByTestId("gitlab-subtab-duo"));
+    fireEvent.click(screen.getByTestId("flow-chip-FLW-0002"));
+    fireEvent.click(screen.getByTestId("flow-advance-btn"));
+    expect(screen.getByTestId("flow-chip-FLW-0002")).toHaveTextContent("merge_train");
+    fireEvent.click(screen.getByTestId("flow-rollback-btn"));
+    expect(screen.getByText(/Rolled back to checkpoint/i)).toBeInTheDocument();
+  });
+
+  it("enforces strict UUID guards and zero trailing-slash routes on GitLab-parity mutations", async () => {
+    expect(() => anvilApi.moveIssueColumn("ISS-0001", { target_column: "done" })).toThrow(/Invalid UUID/);
+    expect(() => anvilApi.ejectMergeTrainCar("CAR-0002")).toThrow(/Invalid UUID/);
+    expect(() => anvilApi.advanceMergeTrain("anvil-core")).toThrow(/Invalid UUID/);
+    expect(() => anvilApi.advanceAgentFlow("FLW-0002")).toThrow(/Invalid UUID/);
+    expect(() => anvilApi.rollbackAgentFlow("FLW-0002")).toThrow(/Invalid UUID/);
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } }),
+    );
+    await anvilApi.moveIssueColumn(GITLAB_SEED_IDS.iss1, { target_column: "in_review", allow_wip_override: true });
+    await anvilApi.validateCiInclude("https://gitlab.example.com/ci.yml");
+    await anvilApi.compileGitLabCi({ raw_yaml: "stages:\n  - test\n" });
+    await anvilApi.advanceMergeTrain(SEED_IDS.repoCore, "main");
+    const urls = fetchSpy.mock.calls.map((c) => String(c[0]));
+    expect(urls).toEqual([
+      `/api/v1/issues/${GITLAB_SEED_IDS.iss1}/move-board`,
+      "/api/v1/gitlab-ci/validate-include",
+      "/api/v1/gitlab-ci/lint",
+      "/api/v1/merge-trains/advance",
+    ]);
+    expect(urls.every((u) => !u.endsWith("/"))).toBe(true);
+  });
+
+  it("detects cyclic CI needs and unsafe YAML tags in GitLabParityView compiler", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    fireEvent.click(screen.getByTestId("gitlab-subtab-ci"));
+    fireEvent.change(screen.getByTestId("ci-yaml-editor"), {
+      target: { value: "stages:\n  - test\na:\n  stage: test\n  needs:\n    - b\nb:\n  stage: test\n  needs:\n    - a\nbad: !!python/object/apply:os.system\n" },
+    });
+    expect(screen.getByTestId("ci-status-pill")).toHaveTextContent("INVALID");
+    expect(screen.getByText(/Cyclic 'needs:' dependency graph/i)).toBeInTheDocument();
+    expect(screen.getByText(/unsafe YAML deserialization tag/i)).toBeInTheDocument();
+  });
+
+  it("toggles Vietnamese labels for GitLab & Duo tabs cleanly", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId("nav-tab-gitlab"));
+    expect(screen.getByTestId("gitlab-subtab-boards")).toHaveTextContent("Issue Boards & Epics");
+    fireEvent.click(screen.getByTestId("lang-toggle"));
+    expect(screen.getByTestId("gitlab-subtab-boards")).toHaveTextContent("Bảng Issue & Epic");
+    expect(screen.getByTestId("gitlab-subtab-ci")).toHaveTextContent("Trình biên dịch .gitlab-ci.yml");
+  });
+
+  it("validates gitlabEngine cycle guards, burndown model, cascade preview, and registry posture", () => {
+    const seed = createSeedSnapshot();
+    const epicRollup = computeEpicRollup(seed.epics[0], seed.epics, seed.issues);
+    expect(epicRollup.totalWeight).toBeGreaterThan(0);
+    expect(epicRollup.pct).toBeGreaterThanOrEqual(0);
+    expect(epicRollup.pct).toBeLessThanOrEqual(100);
+
+    const cyclicIssues = seed.issues.slice(0, 2).map((iss, idx) => ({
+      ...iss,
+      blocked_by_codes_json: [idx === 0 ? seed.issues[1].issue_code : seed.issues[0].issue_code],
+    }));
+    expect(detectIssueBlockerCycles(cyclicIssues).length).toBeGreaterThanOrEqual(1);
+
+    const chart = buildBurndownChartModel(seed.milestones[0]);
+    expect(chart.coords.length).toBeGreaterThanOrEqual(2);
+
+    const cascade = computeTrainCascadePreview(seed.mergeTrainCars, GITLAB_SEED_IDS.car2);
+    expect(cascade.upstreamSafe).toContain("CAR-0001");
+    expect(cascade.downstreamRebase).toContain("CAR-0004");
+
+    const wiki = resolveWikiBySlugOrAlias(seed.wikiPages, "merge-train-guide");
+    expect(wiki.redirectedFrom).toBe("merge-train-guide");
+    expect(wiki.canonicalSlug).toBe("runbooks/merge-trains");
+
+    const posture = summarizeRegistryPosture(seed.containerHelmArtifacts);
+    expect(posture.verifiedCount).toBe(3);
+    expect(posture.unsignedCount).toBe(1);
+
+    const budget = evaluateFlowBudgetStatus(seed.agentFlowRuns[2]);
+    expect(budget.anyWarn).toBe(true);
+
+    const matrixCi = lintGitLabCiYaml("stages:\n  - test\njob_m:\n  stage: test\n  parallel:\n    matrix:\n      - PY: ['3.11', '3.12']\n        OS: ['linux', 'alpine']\n");
+    expect(matrixCi.matrixJobsTotal).toBe(4);
+    expect(matrixCi.status).toBe("valid");
   });
 });

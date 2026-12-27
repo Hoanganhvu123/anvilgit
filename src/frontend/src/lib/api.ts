@@ -20,6 +20,37 @@ export const DOMAIN_STATUS_ENUMS = {
   ecosystem: ["pypi", "npm", "oci", "cargo", "generic"],
 } as const;
 
+export const GITLAB_STATUS_ENUMS = {
+  epic_status: ["open", "in_progress", "blocked", "closed"],
+  milestone_state: ["active", "closed", "planned"],
+  issue_type: ["issue", "incident", "task", "test_case", "objective"],
+  issue_state: ["opened", "in_progress", "in_review", "blocked", "closed"],
+  issue_priority: ["low", "medium", "high", "critical"],
+  merge_train_status: ["waiting", "rebasing", "running", "merged", "ejected", "cancelled"],
+  ci_validation_status: ["valid", "warning", "invalid", "blocked_ssrf"],
+  wiki_format: ["markdown", "rdoc", "asciidoc", "org"],
+  snippet_visibility: ["private", "internal", "public"],
+  artifact_kind: ["oci_image", "helm_chart", "sbom_bundle", "cosign_sig"],
+  artifact_signature_status: ["unsigned", "cosign_verified", "cosign_failed", "kms_signed"],
+  agent_flow_stage: ["issue", "plan", "worktree", "patch", "trail_gate", "merge_train", "completed"],
+  agent_flow_status: ["queued", "running", "paused", "completed", "failed", "rolled_back", "cancelled"],
+} as const;
+
+export type GitLabEnumKey = keyof typeof GITLAB_STATUS_ENUMS;
+export type EpicStatus = (typeof GITLAB_STATUS_ENUMS.epic_status)[number];
+export type MilestoneState = (typeof GITLAB_STATUS_ENUMS.milestone_state)[number];
+export type IssueType = (typeof GITLAB_STATUS_ENUMS.issue_type)[number];
+export type IssueState = (typeof GITLAB_STATUS_ENUMS.issue_state)[number];
+export type IssuePriority = (typeof GITLAB_STATUS_ENUMS.issue_priority)[number];
+export type MergeTrainStatus = (typeof GITLAB_STATUS_ENUMS.merge_train_status)[number];
+export type CiValidationStatus = (typeof GITLAB_STATUS_ENUMS.ci_validation_status)[number];
+export type WikiFormat = (typeof GITLAB_STATUS_ENUMS.wiki_format)[number];
+export type SnippetVisibility = (typeof GITLAB_STATUS_ENUMS.snippet_visibility)[number];
+export type ArtifactKind = (typeof GITLAB_STATUS_ENUMS.artifact_kind)[number];
+export type ArtifactSignatureStatus = (typeof GITLAB_STATUS_ENUMS.artifact_signature_status)[number];
+export type AgentFlowStage = (typeof GITLAB_STATUS_ENUMS.agent_flow_stage)[number];
+export type AgentFlowStatus = (typeof GITLAB_STATUS_ENUMS.agent_flow_status)[number];
+
 export type DomainEnumKey = keyof typeof DOMAIN_STATUS_ENUMS;
 export type TrailStatus = (typeof DOMAIN_STATUS_ENUMS.trail_status)[number];
 export type GateDecision = (typeof DOMAIN_STATUS_ENUMS.gate_decision)[number];
@@ -210,6 +241,103 @@ export interface McpToolInvocationDto {
   status: string; duration_ms: number; invoked_at: string | null;
 }
 
+export interface EpicRecordDto {
+  id: string; org_id: string; repo_id: string | null; parent_epic_id: string | null;
+  epic_code: string; title: string; description: string; status: EpicStatus;
+  color_hex: string; labels_json: string[]; weight_total: number; completed_weight: number;
+  remaining_weight?: number; issue_count: number; closed_issue_count: number; progress_pct: number;
+  overdue?: boolean; confidential: boolean; author_id?: string | null;
+  start_date: string | null; due_date: string | null; metadata_json: Record<string, unknown>;
+  created_at: string | null; updated_at: string | null;
+}
+export interface ProjectMilestoneDto {
+  id: string; org_id: string; repo_id: string; milestone_code: string; title: string;
+  description: string; state: MilestoneState; start_date: string | null; due_date: string | null;
+  days_remaining?: number | null; total_issues: number; closed_issues: number;
+  total_weight: number; completed_weight: number; issue_progress_pct?: number; weight_progress_pct?: number;
+  burndown_snapshot_json: Array<{ day: number; date: string; ideal_remaining_weight: number; actual_remaining_weight: number }>;
+  owner_id?: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface IssueBoardDto {
+  id: string; org_id: string; repo_id: string; milestone_id: string | null; board_code: string;
+  name: string; description: string; columns_json: string[]; column_count?: number;
+  wip_limits_json: Record<string, number>; total_wip_cap?: number;
+  labels_filter_json: string[]; assignee_filter: string | null; sort_order: string; is_default: boolean;
+  created_by?: string | null; created_at: string | null; updated_at: string | null;
+}
+export interface IssueItemDto {
+  id: string; org_id: string; repo_id: string; board_id: string | null; epic_id: string | null;
+  milestone_id: string | null; linked_trail_id: string | null; worktree_id: string | null;
+  issue_iid: number; issue_code: string; title: string; description: string; issue_type: IssueType;
+  state: IssueState; board_column: string; priority: IssuePriority; severity: string; weight: number;
+  priority_score?: number; labels_json: string[]; confidential: boolean;
+  author_id: string | null; assignee_id: string | null; triage_confidence: number; triage_rationale: string;
+  time_estimate_sec: number; time_spent_sec: number; time_overrun_sec?: number;
+  discussion_count: number; upvotes: number; blocked_by_codes_json: string[]; is_blocked?: boolean;
+  due_date: string | null; closed_at: string | null; metadata_json?: Record<string, unknown>;
+  created_at: string | null; updated_at: string | null;
+}
+export interface MergeTrainCarDto {
+  id: string; org_id: string; repo_id: string; trail_id: string | null; batch_id: string | null;
+  pipeline_run_id: string | null; worktree_id: string | null; author_id?: string | null; car_code: string;
+  target_branch: string; source_branch: string; source_sha: string; target_sha: string;
+  speculative_sha: string; merged_ref: string; position: number; status: MergeTrainStatus;
+  changed_files_json: string[]; changed_file_count?: number; auto_merge_enabled: boolean;
+  rebase_required: boolean; conflict_detected: boolean; eject_reason: string; duration_seconds: number;
+  is_terminal?: boolean; enqueued_at: string | null; started_at: string | null; completed_at: string | null;
+  created_at?: string | null; updated_at?: string | null;
+}
+export interface GitLabCiConfigDto {
+  id: string; org_id: string; repo_id: string; pipeline_run_id: string | null; created_by?: string | null;
+  config_code: string; ref_name: string; file_path: string; raw_yaml: string; content_sha256: string;
+  stages_json: string[]; variables_json: Record<string, string>;
+  includes_json: Array<Record<string, unknown>>; compiled_dag_json: Record<string, unknown>;
+  validation_status: CiValidationStatus; validation_errors_json: string[];
+  validation_warnings_json: string[]; error_count?: number; warning_count?: number;
+  include_count: number; job_count: number; version_number: number; is_active: boolean;
+  created_at: string | null; updated_at: string | null;
+}
+export interface WikiPageDto {
+  id: string; org_id: string; repo_id: string; author_id?: string | null; last_editor_id?: string | null;
+  slug: string; canonical_slug: string; alias_slugs_json: string[]; title: string; format: WikiFormat;
+  content: string; content_sha256: string; summary: string; parent_slug: string | null;
+  hierarchy_depth?: number; commit_sha: string; front_matter_json?: Record<string, unknown>;
+  version_number: number; word_count: number; reading_time_min?: number; is_home: boolean; is_archived: boolean;
+  created_at: string | null; updated_at: string | null;
+}
+export interface CodeSnippetDto {
+  id: string; org_id: string; repo_id: string | null; author_id?: string | null; snippet_code: string;
+  title: string; description: string; file_name: string; language: string; content: string;
+  content_sha256: string; visibility: SnippetVisibility; files_json?: Array<Record<string, unknown>>;
+  file_count?: number; labels_json: string[]; line_count: number; byte_size: number;
+  fork_count: number; view_count: number; secret_flagged: boolean; is_archived: boolean;
+  created_at: string | null; updated_at: string | null;
+}
+export interface ContainerHelmArtifactDto {
+  id: string; org_id: string; repo_id: string; pipeline_run_id: string | null; published_by?: string | null;
+  artifact_code: string; artifact_kind: ArtifactKind; repository_path: string; tag: string;
+  pull_ref?: string; digest_sha256: string; media_type: string; architecture: string; os_name: string;
+  size_bytes: number; size_mb?: number; layer_count: number;
+  manifest_json?: Record<string, unknown>; chart_metadata_json?: Record<string, unknown>;
+  vuln_critical: number; vuln_high: number; vuln_medium: number; vuln_low: number;
+  total_vulns?: number; vuln_risk_score?: number; signature_status: ArtifactSignatureStatus;
+  sbom_uri: string; is_immutable: boolean; pull_count: number;
+  expires_at: string | null; pushed_at: string | null; created_at?: string | null;
+}
+export interface AgentFlowRunDto {
+  id: string; org_id: string; repo_id: string; issue_id: string | null; trail_id: string | null;
+  worktree_id: string | null; session_id: string | null; pipeline_run_id: string | null;
+  merge_train_car_id: string | null; triggered_by?: string | null; flow_code: string; flow_kind: string;
+  current_stage: AgentFlowStage; status: AgentFlowStatus; branch_name: string;
+  plan_json: Record<string, unknown>; patch_diff: string; patch_line_count?: number;
+  stage_history_json: Array<Record<string, unknown>>; checkpoints_json: Array<Record<string, unknown>>;
+  max_budget_usd: number; spent_budget_usd: number; budget_utilization_pct?: number;
+  max_tokens: number; tokens_used: number; token_utilization_pct?: number;
+  max_steps: number; steps_executed: number; step_utilization_pct?: number;
+  rollback_ref: string; error_summary: string;
+  started_at: string | null; completed_at: string | null; created_at: string | null; updated_at: string | null;
+}
+
 export interface WorkspaceSnapshot {
   mode: "live" | "fallback";
   latencyMs: number;
@@ -251,6 +379,16 @@ export interface WorkspaceSnapshot {
   auditLogs: AuditLogDto[];
   mcpTools: McpToolSpecDto[];
   mcpInvocations: McpToolInvocationDto[];
+  epics: EpicRecordDto[];
+  milestones: ProjectMilestoneDto[];
+  issueBoards: IssueBoardDto[];
+  issues: IssueItemDto[];
+  mergeTrainCars: MergeTrainCarDto[];
+  gitlabCiConfigs: GitLabCiConfigDto[];
+  wikiPages: WikiPageDto[];
+  codeSnippets: CodeSnippetDto[];
+  containerHelmArtifacts: ContainerHelmArtifactDto[];
+  agentFlowRuns: AgentFlowRunDto[];
 }
 
 export const UUID_PATTERN =
@@ -498,6 +636,56 @@ export const anvilApi = {
     guardBodyUuids(body as Record<string, unknown>, ["org_id", "session_id"]);
     return requestJson<Record<string, unknown>>("/api/v2/mcp/invoke", { method: "POST", body });
   },
+  listEpics: () => requestJson<unknown>("/api/v1/epics").then(unwrapItems<EpicRecordDto>),
+  listMilestones: () => requestJson<unknown>("/api/v1/project-milestones").then(unwrapItems<ProjectMilestoneDto>),
+  listIssueBoards: () => requestJson<unknown>("/api/v1/issue-boards").then(unwrapItems<IssueBoardDto>),
+  listIssues: () => requestJson<unknown>("/api/v1/issues").then(unwrapItems<IssueItemDto>),
+  createIssue: (body: Partial<IssueItemDto>) => {
+    guardBodyUuids(body as Record<string, unknown>, ["org_id", "repo_id", "board_id", "epic_id", "milestone_id", "linked_trail_id"]);
+    return requestJson<IssueItemDto>("/api/v1/issues", { method: "POST", body });
+  },
+  moveIssueColumn: (issueId: string, body: { target_column: string; board_id?: string | null; allow_wip_override?: boolean }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["board_id"]);
+    return requestJson<IssueItemDto>(`/api/v1/issues/${assertUuid(issueId, "issue_id")}/move-board`, { method: "POST", body });
+  },
+  listMergeTrainCars: () => requestJson<unknown>("/api/v1/merge-trains").then(unwrapItems<MergeTrainCarDto>),
+  enqueueMergeTrainCar: (body: { repo_id: string; source_branch: string; target_branch?: string; trail_id?: string | null; changed_files_json?: string[] }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id", "trail_id"]);
+    return requestJson<MergeTrainCarDto>("/api/v1/merge-trains/admit", { method: "POST", body });
+  },
+  ejectMergeTrainCar: (carId: string, reason = "Ejected by reviewer") =>
+    requestJson<Record<string, unknown>>(`/api/v1/merge-trains/${assertUuid(carId, "car_id")}/eject`, { method: "POST", body: { reason } }),
+  advanceMergeTrain: (repoId: string, targetBranch = "main") => {
+    assertUuid(repoId, "repo_id");
+    return requestJson<Record<string, unknown>>("/api/v1/merge-trains/advance", { method: "POST", body: { repo_id: repoId, target_branch: targetBranch } });
+  },
+  listGitLabCiConfigs: () => requestJson<unknown>("/api/v1/gitlab-ci").then(unwrapItems<GitLabCiConfigDto>),
+  compileGitLabCi: (body: { raw_yaml: string; ref_name?: string; changed_files?: string[] }) =>
+    requestJson<Record<string, unknown>>("/api/v1/gitlab-ci/lint", { method: "POST", body }),
+  validateCiInclude: (url: string) =>
+    requestJson<Record<string, unknown>>("/api/v1/gitlab-ci/validate-include", { method: "POST", body: { url } }),
+  getGitLabV2Overview: () =>
+    requestJson<Record<string, unknown>>("/api/v2/gitlab/overview"),
+  listWikiPages: () => requestJson<unknown>("/api/v1/wiki-pages").then(unwrapItems<WikiPageDto>),
+  createWikiPage: (body: { repo_id: string; title: string; slug?: string; content: string; format?: WikiFormat }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<WikiPageDto>("/api/v1/wiki-pages", { method: "POST", body });
+  },
+  listCodeSnippets: () => requestJson<unknown>("/api/v1/code-snippets").then(unwrapItems<CodeSnippetDto>),
+  createCodeSnippet: (body: { repo_id?: string | null; title: string; file_name: string; language: string; content: string; visibility?: SnippetVisibility }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id"]);
+    return requestJson<CodeSnippetDto>("/api/v1/code-snippets", { method: "POST", body });
+  },
+  listContainerHelmArtifacts: () => requestJson<unknown>("/api/v1/container-helm").then(unwrapItems<ContainerHelmArtifactDto>),
+  listAgentFlowRuns: () => requestJson<unknown>("/api/v1/agent-flows").then(unwrapItems<AgentFlowRunDto>),
+  startAgentFlow: (body: { repo_id: string; issue_id?: string | null; max_budget_usd?: number; max_tokens?: number; max_steps?: number }) => {
+    guardBodyUuids(body as Record<string, unknown>, ["repo_id", "issue_id"]);
+    return requestJson<AgentFlowRunDto>("/api/v1/agent-flows", { method: "POST", body });
+  },
+  advanceAgentFlow: (flowId: string, body: Record<string, unknown> = {}) =>
+    requestJson<Record<string, unknown>>(`/api/v1/agent-flows/${assertUuid(flowId, "flow_id")}/advance`, { method: "POST", body }),
+  rollbackAgentFlow: (flowId: string, reason = "Manual operator rollback") =>
+    requestJson<Record<string, unknown>>(`/api/v1/agent-flows/${assertUuid(flowId, "flow_id")}/rollback`, { method: "POST", body: { reason } }),
 };
 
 export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promise<WorkspaceSnapshot> {
@@ -522,6 +710,8 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     stacks, stackLayers, changeIds, mergeBatches, mergeQueue, bisectRuns, conflicts,
     runners, pipelines, stages, jobs, artifacts, packages, packageVersions,
     mirrors, secrets, webhooks, deliveries, auditLogs, mcpTools, mcpInvocations,
+    epics, milestones, issueBoards, issues, mergeTrainCars, gitlabCiConfigs,
+    wikiPages, codeSnippets, containerHelmArtifacts, agentFlowRuns,
   ] = await Promise.all([
     settle("orgs", anvilApi.listOrgs, fallback.organizations),
     settle("repos", anvilApi.listRepos, fallback.repositories),
@@ -559,6 +749,16 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     settle("auditLogs", anvilApi.listAuditLogs, fallback.auditLogs),
     settle("mcpTools", anvilApi.listMcpTools, fallback.mcpTools),
     settle("mcpInvocations", anvilApi.listMcpInvocations, fallback.mcpInvocations),
+    settle("epics", anvilApi.listEpics, fallback.epics),
+    settle("milestones", anvilApi.listMilestones, fallback.milestones),
+    settle("issueBoards", anvilApi.listIssueBoards, fallback.issueBoards),
+    settle("issues", anvilApi.listIssues, fallback.issues),
+    settle("mergeTrainCars", anvilApi.listMergeTrainCars, fallback.mergeTrainCars),
+    settle("gitlabCiConfigs", anvilApi.listGitLabCiConfigs, fallback.gitlabCiConfigs),
+    settle("wikiPages", anvilApi.listWikiPages, fallback.wikiPages),
+    settle("codeSnippets", anvilApi.listCodeSnippets, fallback.codeSnippets),
+    settle("containerHelmArtifacts", anvilApi.listContainerHelmArtifacts, fallback.containerHelmArtifacts),
+    settle("agentFlowRuns", anvilApi.listAgentFlowRuns, fallback.agentFlowRuns),
   ]);
 
   return {
@@ -571,5 +771,7 @@ export async function loadWorkspaceSnapshot(fallback: WorkspaceSnapshot): Promis
     stacks, stackLayers, changeIds, mergeBatches, mergeQueue, bisectRuns, conflicts,
     runners, pipelines, stages, jobs, artifacts, packages, packageVersions,
     mirrors, secrets, webhooks, deliveries, auditLogs, mcpTools, mcpInvocations,
+    epics, milestones, issueBoards, issues, mergeTrainCars, gitlabCiConfigs,
+    wikiPages, codeSnippets, containerHelmArtifacts, agentFlowRuns,
   };
 }

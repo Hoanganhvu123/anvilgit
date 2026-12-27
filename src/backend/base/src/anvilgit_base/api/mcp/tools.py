@@ -1,4 +1,4 @@
-"""Native 64-tool MCP tool catalog and real execution dispatch backed by SQLAlchemy and AnvilGit engines."""
+"""Native 80-tool MCP tool catalog and real execution dispatch backed by SQLAlchemy and AnvilGit engines."""
 
 from __future__ import annotations
 
@@ -14,7 +14,11 @@ from sqlalchemy.orm import Session
 
 from anvilgit_base.api.utils.engines import audit_chain_engine as audit_eng
 from anvilgit_base.api.utils.engines import ci_dag_engine as ci_eng
+from anvilgit_base.api.utils.engines import duo_agent_flow_engine as flow_eng
+from anvilgit_base.api.utils.engines import gitlab_ci_parser_engine as gl_ci_eng
+from anvilgit_base.api.utils.engines import issue_board_engine as board_eng
 from anvilgit_base.api.utils.engines import memory_graph_engine as mg_eng
+from anvilgit_base.api.utils.engines import merge_train_engine as train_eng
 from anvilgit_base.api.utils.engines import registry_mirror_engine as reg_eng
 from anvilgit_base.api.utils.engines import stack_bisect_engine as sb_eng
 from anvilgit_base.api.utils.engines import tamper_detector_engine as tamper_eng
@@ -22,6 +26,7 @@ from anvilgit_base.api.utils.engines import trail_gate_engine as gate_eng
 from anvilgit_base.api.utils.engines import webhooks_ssrf_engine as ssrf_eng
 from anvilgit_base.db.models import (
     DOMAIN_STATUS_ENUMS,
+    AgentFlowRun,
     AgentSession,
     AgentTrail,
     ApiKey,
@@ -30,17 +35,24 @@ from anvilgit_base.db.models import (
     Branch,
     BranchProtectionRule,
     CiRunner,
+    CodeSnippet,
     CommitRecord,
+    ContainerHelmArtifact,
     DiffStack,
+    EpicRecord,
     GitTag,
+    IssueBoard,
+    IssueItem,
     McpToolInvocation,
     MemoryEdge,
     MergeQueueItem,
+    MergeTrainCar,
     Organization,
     PackageRecord,
     PackageVersion,
     PipelineJob,
     PipelineRun,
+    ProjectMilestone,
     RepoMirror,
     Repository,
     ReviewWaiver,
@@ -49,6 +61,7 @@ from anvilgit_base.db.models import (
     StackLayer,
     User,
     WebhookEndpoint,
+    WikiPage,
     Worktree,
     collect_table_row_counts,
     validate_schema_completeness,
@@ -157,6 +170,25 @@ MCP_TOOL_SPECS: tuple[McpToolSpec, ...] = (
     McpToolSpec("list_webhook_endpoints", "security_audit", "List webhook destinations and circuit-breaker states", "low", True, _obj_schema({"org_id": {"type": "string"}})),
     McpToolSpec("verify_audit_chain", "security_audit", "Verify immutable SHA-256 hash chain and compute Merkle root", "high", True, _obj_schema({"org_id": {"type": "string"}})),
     McpToolSpec("get_audit_merkle_proof", "security_audit", "Build and self-verify Merkle inclusion proof for audit sequence", "medium", True, _obj_schema({"org_id": {"type": "string"}, "sequence": {"type": "integer"}})),
+    # 9. GitLab Parity: Issues, Boards, Epics, Milestones (6)
+    McpToolSpec("list_issues", "gitlab_planning", "List GitLab-parity issues filtered by repo, state, or board column", "low", True, _obj_schema({"repo_id": {"type": "string"}, "state": {"type": "string"}, "limit": {"type": "integer"}})),
+    McpToolSpec("triage_issue_text", "gitlab_planning", "Run deterministic AI auto-triage classifier on issue title and description", "low", True, _obj_schema({"title": {"type": "string"}, "description": {"type": "string"}})),
+    McpToolSpec("get_board_kanban_snapshot", "gitlab_planning", "Inspect Kanban board columns, WIP limits, and overflow warnings", "low", True, _obj_schema({"board_id": {"type": "string"}})),
+    McpToolSpec("list_epics", "gitlab_planning", "List organizational Epics with rolled-up Decimal progress percentages", "low", True, _obj_schema({"org_id": {"type": "string"}, "limit": {"type": "integer"}})),
+    McpToolSpec("list_milestones", "gitlab_planning", "List repository milestones with issue and weight completion totals", "low", True, _obj_schema({"repo_id": {"type": "string"}, "limit": {"type": "integer"}})),
+    McpToolSpec("detect_issue_blocker_cycles", "gitlab_planning", "Detect circular blocked_by dependency chains across repo issues", "low", True, _obj_schema({"repo_id": {"type": "string"}})),
+    # 10. GitLab Parity: Merge Trains & .gitlab-ci.yml (4)
+    McpToolSpec("list_merge_train_cars", "gitlab_delivery", "List ordered merge train cars with speculative SHAs and pipeline refs", "low", True, _obj_schema({"repo_id": {"type": "string"}, "target_branch": {"type": "string"}})),
+    McpToolSpec("simulate_merge_train_chain", "gitlab_delivery", "Build speculative merge train SHA chain and overlap risk matrix", "low", True, _obj_schema({"repo_id": {"type": "string"}, "target_branch": {"type": "string"}})),
+    McpToolSpec("lint_gitlab_ci_yaml", "gitlab_delivery", "Parse and compile .gitlab-ci.yml with strict SSRF include validation (400)", "high", True, _obj_schema({"raw_yaml": {"type": "string"}, "ref_name": {"type": "string"}})),
+    McpToolSpec("validate_ci_include_url", "gitlab_delivery", "Validate remote .gitlab-ci.yml include URL against SSRF rules (HTTP 400)", "high", True, _obj_schema({"url": {"type": "string"}})),
+    # 11. GitLab Parity: Wiki, Snippets, Container/Helm & Duo Flows (6)
+    McpToolSpec("list_wiki_pages", "gitlab_knowledge", "List hierarchical wiki pages with canonical slugs and word counts", "low", True, _obj_schema({"repo_id": {"type": "string"}, "limit": {"type": "integer"}})),
+    McpToolSpec("list_code_snippets", "gitlab_knowledge", "List multi-file code snippets with language and secret-flag metadata", "low", True, _obj_schema({"org_id": {"type": "string"}, "limit": {"type": "integer"}})),
+    McpToolSpec("list_container_helm_artifacts", "gitlab_delivery", "List OCI container images, Helm charts, SBOMs, and Cosign statuses", "low", True, _obj_schema({"repo_id": {"type": "string"}, "artifact_kind": {"type": "string"}})),
+    McpToolSpec("get_registry_security_posture", "gitlab_delivery", "Aggregate OCI/Helm signing coverage and weighted CVE risk scores", "low", True, _obj_schema({"repo_id": {"type": "string"}})),
+    McpToolSpec("list_agent_flow_runs", "gitlab_duo", "List autonomous Duo Agent Flow runs with stages and budget consumption", "low", True, _obj_schema({"repo_id": {"type": "string"}, "status": {"type": "string"}})),
+    McpToolSpec("preview_duo_flow_plan", "gitlab_duo", "Preview 6-stage Duo Agent Flow plan, scope globs, and cost estimate", "low", True, _obj_schema({"issue_code": {"type": "string"}, "title": {"type": "string"}, "weight": {"type": "integer"}})),
 )
 
 TOOL_SPEC_MAP: dict[str, McpToolSpec] = {spec.name: spec for spec in MCP_TOOL_SPECS}
@@ -403,6 +435,48 @@ def _h_merkle_proof(db: Session, args: dict[str, Any]) -> dict[str, Any]:
     return proof
 
 
+def _h_gl_board_snapshot(db: Session, args: dict[str, Any]) -> dict[str, Any]:
+    board = db.get(IssueBoard, args["board_id"]) if args.get("board_id") else db.execute(select(IssueBoard)).scalars().first()
+    if board is None:
+        return {"found": False}
+    issues = list(db.execute(select(IssueItem).where(IssueItem.repo_id == board.repo_id)).scalars().all())
+    cols: dict[str, int] = {c: 0 for c in (board.columns_json or [])}
+    for iss in issues:
+        cols[iss.board_column] = cols.get(iss.board_column, 0) + 1
+    return {"found": True, "board_id": board.id, "board_code": board.board_code, "column_counts": cols, "wip_limits": dict(board.wip_limits_json or {})}
+
+
+def _h_gl_ci_lint(_db: Session, args: dict[str, Any]) -> dict[str, Any]:
+    raw_yaml = str(args.get("raw_yaml") or "stages:\n  - test\nunit:\n  stage: test\n  script:\n    - pytest\n")
+    parsed = gl_ci_eng.parse_gitlab_ci_yaml(raw_yaml)
+    for inc in gl_ci_eng.normalize_includes(parsed.get("include")):
+        if inc.kind == "remote" and inc.location:
+            safe = ssrf_eng.enforce_safe_url(inc.location, allow_http=True)
+            gl_ci_eng.validate_remote_include_url(safe)
+    return gl_ci_eng.compile_gitlab_ci(raw_yaml, context_vars={"CI_COMMIT_BRANCH": str(args.get("ref_name", "main"))}).to_dict()
+
+
+def _h_gl_train_sim(db: Session, args: dict[str, Any]) -> dict[str, Any]:
+    repo = _first_repo(db, args.get("repo_id"))
+    if repo is None:
+        return {"active_cars": 0, "chain": []}
+    branch = str(args.get("target_branch") or repo.default_branch)
+    cars = list(db.execute(select(MergeTrainCar).where(MergeTrainCar.repo_id == repo.id, MergeTrainCar.target_branch == branch).order_by(MergeTrainCar.position.asc())).scalars().all())
+    active = [c for c in cars if c.status in train_eng.ACTIVE_TRAIN_STATUSES]
+    base_sha = active[0].target_sha if (active and active[0].target_sha) else "a" * 40
+    chain = train_eng.build_speculative_chain(active, target_branch=branch, base_sha=base_sha)
+    return {"target_branch": branch, "active_cars": len(active), "chain": [n.to_dict() for n in chain]}
+
+
+def _h_gl_registry_posture(db: Session, args: dict[str, Any]) -> dict[str, Any]:
+    stmt = select(ContainerHelmArtifact).where(ContainerHelmArtifact.repo_id == args["repo_id"]) if args.get("repo_id") else select(ContainerHelmArtifact)
+    rows = list(db.execute(stmt).scalars().all())
+    crit = sum(r.vuln_critical for r in rows)
+    high = sum(r.vuln_high for r in rows)
+    signed = sum(1 for r in rows if r.signature_status in {"cosign_verified", "kms_signed"})
+    return {"total_artifacts": len(rows), "signed_count": signed, "vuln_critical": crit, "vuln_high": high}
+
+
 def _build_handlers() -> dict[str, Callable[[Session, dict[str, Any]], dict[str, Any]]]:
     return {
         "list_orgs": _h_list_orgs,
@@ -469,6 +543,22 @@ def _build_handlers() -> dict[str, Callable[[Session, dict[str, Any]], dict[str,
         "list_webhook_endpoints": lambda db, a: {"items": [{"id": w.id, "name": w.name, "target_url": w.target_url, "breaker": ssrf_eng.evaluate_circuit_breaker(w.failure_count)} for w in db.execute(select(WebhookEndpoint).where(WebhookEndpoint.org_id == a["org_id"]) if a.get("org_id") else select(WebhookEndpoint)).scalars().all()[:50]]},
         "verify_audit_chain": lambda db, a: audit_eng.verify_org_audit_chain(db, _first_org(db, a.get("org_id")).id).to_dict() if _first_org(db, a.get("org_id")) else {"valid": True, "checked_count": 0},
         "get_audit_merkle_proof": _h_merkle_proof,
+        "list_issues": lambda db, a: {"items": [{"id": i.id, "issue_code": i.issue_code, "title": i.title, "state": i.state, "board_column": i.board_column, "priority": i.priority} for i in db.execute((select(IssueItem).where(IssueItem.state == a["state"]) if a.get("state") else select(IssueItem)).limit(int(a.get("limit", 30)))).scalars().all()]},
+        "triage_issue_text": lambda _db, a: asdict(board_eng.auto_triage_issue(str(a.get("title", "Investigate bug")), str(a.get("description", "")))),
+        "get_board_kanban_snapshot": _h_gl_board_snapshot,
+        "list_epics": lambda db, a: {"items": [{"id": e.id, "epic_code": e.epic_code, "title": e.title, "status": e.status, "progress_pct": e.progress_pct} for e in db.execute((select(EpicRecord).where(EpicRecord.org_id == a["org_id"]) if a.get("org_id") else select(EpicRecord)).limit(int(a.get("limit", 25)))).scalars().all()]},
+        "list_milestones": lambda db, a: {"items": [{"id": m.id, "milestone_code": m.milestone_code, "title": m.title, "state": m.state, "closed_issues": m.closed_issues, "total_issues": m.total_issues} for m in db.execute((select(ProjectMilestone).where(ProjectMilestone.repo_id == a["repo_id"]) if a.get("repo_id") else select(ProjectMilestone)).limit(int(a.get("limit", 25)))).scalars().all()]},
+        "detect_issue_blocker_cycles": lambda db, a: {"cycles": board_eng.detect_blocker_cycles(list(db.execute(select(IssueItem).where(IssueItem.repo_id == a["repo_id"]) if a.get("repo_id") else select(IssueItem)).scalars().all()))},
+        "list_merge_train_cars": lambda db, a: {"items": [{"id": c.id, "car_code": c.car_code, "target_branch": c.target_branch, "position": c.position, "status": c.status, "merged_ref": c.merged_ref} for c in db.execute((select(MergeTrainCar).where(MergeTrainCar.target_branch == a["target_branch"]) if a.get("target_branch") else select(MergeTrainCar)).order_by(MergeTrainCar.position.asc()).limit(40)).scalars().all()]},
+        "simulate_merge_train_chain": _h_gl_train_sim,
+        "lint_gitlab_ci_yaml": _h_gl_ci_lint,
+        "validate_ci_include_url": lambda _db, a: (lambda u: {"allowed": True, "url": u})(gl_ci_eng.validate_remote_include_url(ssrf_eng.enforce_safe_url(str(a.get("url") or "https://gitlab.example.com/ci/base.yml"), allow_http=True)) or str(a.get("url") or "https://gitlab.example.com/ci/base.yml")),
+        "list_wiki_pages": lambda db, a: {"items": [{"id": w.id, "canonical_slug": w.canonical_slug, "title": w.title, "format": w.format, "version_number": w.version_number} for w in db.execute((select(WikiPage).where(WikiPage.repo_id == a["repo_id"]) if a.get("repo_id") else select(WikiPage)).limit(int(a.get("limit", 30)))).scalars().all()]},
+        "list_code_snippets": lambda db, a: {"items": [{"id": s.id, "snippet_code": s.snippet_code, "title": s.title, "language": s.language, "secret_flagged": s.secret_flagged} for s in db.execute((select(CodeSnippet).where(CodeSnippet.org_id == a["org_id"]) if a.get("org_id") else select(CodeSnippet)).limit(int(a.get("limit", 30)))).scalars().all()]},
+        "list_container_helm_artifacts": lambda db, a: {"items": [{"id": ar.id, "artifact_code": ar.artifact_code, "artifact_kind": ar.artifact_kind, "pull_ref": f"{ar.repository_path}:{ar.tag}", "signature_status": ar.signature_status} for ar in db.execute((select(ContainerHelmArtifact).where(ContainerHelmArtifact.artifact_kind == a["artifact_kind"]) if a.get("artifact_kind") else select(ContainerHelmArtifact)).limit(40)).scalars().all()]},
+        "get_registry_security_posture": _h_gl_registry_posture,
+        "list_agent_flow_runs": lambda db, a: {"items": [{"id": f.id, "flow_code": f.flow_code, "current_stage": f.current_stage, "status": f.status, "spent_budget_usd": f.spent_budget_usd} for f in db.execute((select(AgentFlowRun).where(AgentFlowRun.status == a["status"]) if a.get("status") else select(AgentFlowRun)).limit(30)).scalars().all()]},
+        "preview_duo_flow_plan": lambda _db, a: flow_eng.build_flow_plan(issue_code=str(a.get("issue_code", "ISS-MCP01")), title=str(a.get("title", "MCP Planned Task")), weight=int(a.get("weight", 3))).to_dict(),
     }
 
 
@@ -481,9 +571,9 @@ def search_mcp_tools(
     category: str | None = None,
     risk_tier: str | None = None,
     read_only: bool | None = None,
-    limit: int = 64,
+    limit: int = 80,
 ) -> list[dict[str, Any]]:
-    """Filter and rank the 64 AnvilGit MCP tools by keyword, category, risk, and mutability."""
+    """Filter and rank the 80 AnvilGit MCP tools by keyword, category, risk, and mutability."""
     needle = (query or "").strip().lower()
     cat = category.strip().lower() if category else None
     risk = risk_tier.strip().lower() if risk_tier else None

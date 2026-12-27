@@ -1,5 +1,5 @@
 export type Locale = "en" | "vi";
-export type WorkbenchMode = "trails" | "queue" | "code" | "ci" | "security";
+export type WorkbenchMode = "trails" | "queue" | "code" | "ci" | "security" | "gitlab";
 export type StatusTone = "teal" | "amber" | "crimson" | "cobalt" | "neutral";
 
 const EN_DICT = {
@@ -10,6 +10,7 @@ const EN_DICT = {
   "nav.code": "Code & Memory",
   "nav.ci": "CI & Registry",
   "nav.security": "MCP & Security",
+  "nav.gitlab": "GitLab & Duo",
   "omni.searchPlaceholder": "Search trails, SHAs…",
   "omni.live": "Live API",
   "omni.fallback": "Local Snapshot",
@@ -117,6 +118,22 @@ const EN_DICT = {
   "sec.auditTitle": "Immutable SHA-256 Audit Chain",
   "sec.verifyChain": "Verify Chain",
   "sec.exportAudit": "Export Audit CSV",
+  "gitlab.title": "GitLab & Duo Suite",
+  "gitlab.tabBoards": "Issue Boards & Epics",
+  "gitlab.tabCi": ".gitlab-ci.yml Compiler",
+  "gitlab.tabTrains": "Merge Trains",
+  "gitlab.tabKnowledge": "Wiki, Snippets & Registry",
+  "gitlab.tabDuo": "Duo Agent Flows",
+  "gitlab.wipWarning": "WIP cap exceeded on {col}: {count}/{limit}. Enable override to move.",
+  "gitlab.ssrfTester": "SSRF Remote include: Guard Tester",
+  "gitlab.compileBtn": "Lint & Compile DAG",
+  "gitlab.cascadePreview": "Cascade Rebase Preview",
+  "gitlab.ejectCar": "Eject & Cascade",
+  "gitlab.advanceTrain": "Advance Train",
+  "gitlab.canonicalRedirect": "Redirected alias '{alias}' -> canonical slug '{canonical}'.",
+  "gitlab.advanceFlow": "Advance Stage",
+  "gitlab.rollbackFlow": "Rollback Checkpoint",
+  "gitlab.budgetCap": "Circuit-Breaker Budget Caps",
 } as const;
 
 export type TranslationKey = keyof typeof EN_DICT;
@@ -129,6 +146,7 @@ const VI_DICT: Record<TranslationKey, string> = {
   "nav.code": "Mã nguồn & Bộ nhớ",
   "nav.ci": "CI & Registry",
   "nav.security": "MCP & Bảo mật",
+  "nav.gitlab": "GitLab & Duo",
   "omni.searchPlaceholder": "Tìm trail, SHA…",
   "omni.live": "API Trực tiếp",
   "omni.fallback": "Dữ liệu cục bộ",
@@ -236,6 +254,22 @@ const VI_DICT: Record<TranslationKey, string> = {
   "sec.auditTitle": "Chuỗi Audit SHA-256 Bất biến",
   "sec.verifyChain": "Xác minh Chuỗi",
   "sec.exportAudit": "Xuất Audit CSV",
+  "gitlab.title": "Bộ công cụ GitLab & Duo",
+  "gitlab.tabBoards": "Bảng Issue & Epic",
+  "gitlab.tabCi": "Trình biên dịch .gitlab-ci.yml",
+  "gitlab.tabTrains": "Merge Trains",
+  "gitlab.tabKnowledge": "Wiki, Snippet & Registry",
+  "gitlab.tabDuo": "Duo Agent Flows",
+  "gitlab.wipWarning": "Vượt giới hạn WIP cột {col}: {count}/{limit}. Bật ghi đè để chuyển.",
+  "gitlab.ssrfTester": "Kiểm thử chặn SSRF cho include: từ xa",
+  "gitlab.compileBtn": "Kiểm tra & Biên dịch DAG",
+  "gitlab.cascadePreview": "Xem trước Rebase Dây chuyền",
+  "gitlab.ejectCar": "Loại & Rebase",
+  "gitlab.advanceTrain": "Tiến hành Train",
+  "gitlab.canonicalRedirect": "Đã chuyển hướng bí danh '{alias}' -> slug chính '{canonical}'.",
+  "gitlab.advanceFlow": "Bước tiếp theo",
+  "gitlab.rollbackFlow": "Quay lui Checkpoint",
+  "gitlab.budgetCap": "Ngưỡng Ngắt mạch Ngân sách",
 };
 
 const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
@@ -361,6 +395,42 @@ const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
       cargo: "Cargo",
       generic: "Generic",
     },
+    issue_state: {
+      opened: "OPENED",
+      in_progress: "IN PROGRESS",
+      in_review: "IN REVIEW",
+      blocked: "BLOCKED",
+      closed: "CLOSED",
+    },
+    merge_train_status: {
+      waiting: "WAITING",
+      rebasing: "REBASING",
+      running: "RUNNING",
+      merged: "MERGED",
+      ejected: "EJECTED",
+      cancelled: "CANCELLED",
+    },
+    ci_validation_status: {
+      valid: "VALID",
+      warning: "WARNING",
+      invalid: "INVALID",
+      blocked_ssrf: "BLOCKED SSRF",
+    },
+    artifact_signature_status: {
+      unsigned: "UNSIGNED",
+      cosign_verified: "COSIGN OK",
+      cosign_failed: "COSIGN FAIL",
+      kms_signed: "KMS SIGNED",
+    },
+    agent_flow_status: {
+      queued: "QUEUED",
+      running: "RUNNING",
+      paused: "PAUSED",
+      completed: "COMPLETED",
+      failed: "FAILED",
+      rolled_back: "ROLLED BACK",
+      cancelled: "CANCELLED",
+    },
   },
   vi: {
     trail_status: {
@@ -484,6 +554,42 @@ const ENUM_LABELS: Record<Locale, Record<string, Record<string, string>>> = {
       cargo: "Cargo",
       generic: "Generic",
     },
+    issue_state: {
+      opened: "MỞ",
+      in_progress: "ĐANG LÀM",
+      in_review: "ĐANG DUYỆT",
+      blocked: "BỊ CHẶN",
+      closed: "ĐÃ ĐÓNG",
+    },
+    merge_train_status: {
+      waiting: "CHỜ",
+      rebasing: "REBASE",
+      running: "ĐANG CHẠY",
+      merged: "ĐÃ MERGE",
+      ejected: "ĐÃ LOẠI",
+      cancelled: "ĐÃ HỦY",
+    },
+    ci_validation_status: {
+      valid: "HỢP LỆ",
+      warning: "CẢNH BÁO",
+      invalid: "KHÔNG HỢP LỆ",
+      blocked_ssrf: "CHẶN SSRF",
+    },
+    artifact_signature_status: {
+      unsigned: "CHƯA KÝ",
+      cosign_verified: "COSIGN ĐẠT",
+      cosign_failed: "COSIGN LỖI",
+      kms_signed: "KMS ĐÃ KÝ",
+    },
+    agent_flow_status: {
+      queued: "CHỜ",
+      running: "ĐANG CHẠY",
+      paused: "TẠM DỪNG",
+      completed: "HOÀN TẤT",
+      failed: "LỖI",
+      rolled_back: "ĐÃ QUAY LUI",
+      cancelled: "ĐÃ HỦY",
+    },
   },
 };
 
@@ -521,6 +627,11 @@ export function statusTone(value: string): StatusTone {
     case "resolved":
     case "active":
     case "false_positive":
+    case "valid":
+    case "completed":
+    case "closed":
+    case "cosign_verified":
+    case "kms_signed":
       return "teal";
     case "warn":
     case "warning":
@@ -533,6 +644,11 @@ export function statusTone(value: string): StatusTone {
     case "partial":
     case "locked":
     case "waived":
+    case "unsigned":
+    case "paused":
+    case "rebasing":
+    case "planned":
+    case "in_review":
       return "amber";
     case "fail":
     case "failed":
@@ -546,6 +662,9 @@ export function statusTone(value: string): StatusTone {
     case "error":
     case "offline":
     case "rejected":
+    case "invalid":
+    case "cosign_failed":
+    case "rolled_back":
       return "crimson";
     case "queued":
     case "running":
@@ -558,6 +677,8 @@ export function statusTone(value: string): StatusTone {
     case "acknowledged":
     case "bidirectional":
     case "pypi":
+    case "opened":
+    case "in_progress":
       return "cobalt";
     default:
       return "neutral";
@@ -575,6 +696,7 @@ export const KEYBOARD_SHORTCUTS: Array<{ keys: string; en: string; vi: string }>
   { keys: "g c", en: "Jump to Code & Memory", vi: "Đi tới Mã nguồn & Bộ nhớ" },
   { keys: "g p", en: "Jump to CI & Registry", vi: "Đi tới CI & Registry" },
   { keys: "g m", en: "Jump to MCP & Security", vi: "Đi tới MCP & Bảo mật" },
+  { keys: "g l", en: "Jump to GitLab & Duo Suite", vi: "Đi tới Bộ công cụ GitLab & Duo" },
   { keys: "j / k", en: "Navigate active list rows", vi: "Di chuyển lên / xuống danh sách" },
   { keys: "] / [", en: "Jump between tamper hunks", vi: "Chuyển giữa các hunk tamper" },
   { keys: "Esc", en: "Close drawer / palette", vi: "Đóng drawer / bảng lệnh" },

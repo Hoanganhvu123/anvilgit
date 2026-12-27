@@ -1,4 +1,4 @@
-"""Idempotent demo dataset seeder for AnvilGit v1.0.0 across all 38 ORM tables."""
+"""Idempotent demo dataset seeder for AnvilGit v2.0.0 across all 48 ORM tables."""
 
 from __future__ import annotations
 
@@ -51,6 +51,8 @@ from anvilgit_base.db.models import (
     Worktree,
     compute_audit_log_hash,
 )
+from anvilgit_base.db.seed_gitlab import seed_gitlab_demo_data
+from anvilgit_base.db.seed_gitlab import upsert_by_id as _upsert
 from anvilgit_base.security import hash_api_key, hash_password
 
 SEED_NS = uuid.UUID("7f3c8e20-62ab-4c4e-92c1-0a9f55b70100")
@@ -67,15 +69,6 @@ def _det_sha(seed_text: str) -> str:
 
 def _det_sha256(seed_text: str) -> str:
     return hashlib.sha256(seed_text.encode("utf-8")).hexdigest()
-
-
-def _upsert(session: Session, model: type[Any], obj_id: str, **fields: Any) -> tuple[Any, bool]:
-    existing = session.get(model, obj_id)
-    if existing is not None:
-        return existing, False
-    instance = model(id=obj_id, **fields)
-    session.add(instance)
-    return instance, True
 
 
 def _sample_diff_tamper() -> str:
@@ -930,6 +923,8 @@ def seed_demo_data(session: Session) -> dict[str, int]:
     stack_ctx = _seed_stacks_queue_bisect(session, ids, repo_ctx, trail_ctx, now)
     session.flush()
     _seed_ci_registry_security(session, ids, repo_ctx, stack_ctx, now)
+    session.flush()
+    gitlab_counts = seed_gitlab_demo_data(session)
     session.commit()
     return {
         "organizations": session.query(Organization).count(),
@@ -940,4 +935,5 @@ def seed_demo_data(session: Session) -> dict[str, int]:
         "merge_batches": session.query(MergeBatch).count(),
         "pipeline_runs": session.query(PipelineRun).count(),
         "audit_logs": session.query(AuditLog).count(),
+        **gitlab_counts,
     }

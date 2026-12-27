@@ -1,155 +1,299 @@
-# AnvilGit `v3.0.0` — Open-Source GitHub for AI Agents
+<div align="center">
 
-**English** | **Tiếng Việt**
+# AnvilGit
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-1D4ED8.svg)](LICENSE)
-[![Release: v3.0.0](https://img.shields.io/badge/Release-v3.0.0-0F172A.svg)](https://github.com/Hoanganhvu123/anvilgit/releases/tag/v3.0.0)
-[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI_3.1-1%2C405_Paths_%7C_1%2C605_Ops-059669.svg)](docs/openapi.json)
-[![MCP Hub](https://img.shields.io/badge/MCP_Tools-100_Live_Tools-7C3AED.svg)](src/backend/base/src/anvilgit_base/api/mcp/tools.py)
-[![Tests](https://img.shields.io/badge/Tests-482_Pytest_%2B_46_Vitest-16A34A.svg)](.github/workflows/ci.yml)
+**The Open-Source, Agent-Native GitHub & GitLab Alternative for AI Coding Agents**
 
-> **AnvilGit `v3.0.0`** is the **Open-Source GitHub for AI Agents** (`Apache-2.0`) — a self-hosted, agent-native Git forge unifying real **Git Smart HTTP** (`git push` / `git clone`), **Git LFS Batch API** & file locking FSM, **SSH Keys & `SSHSIG` verification**, **Pull Requests** with review quorum & Trail/Merge-Train cross-links, **`.github/workflows` Actions matrix compiler & dry-run runner**, **`.gitlab-ci.yml` DAG compiler**, **Agent Repo Cards** (`AGENTS.md` / `SKILL.md` / Model Card rubric grader), **Eval Leaderboard** (Wilson 95% CI & Pareto frontier), **Semantic AST Code Search** (ReDoS-guarded), **Deterministic Agent Trails** with AST assertion-tamper detection, Jujutsu-style `Change-Id` stacked diffs, `bors-ng` speculative merge queues + GitLab-parity Merge Trains, Issue Boards/Epics/Milestones, Wiki/Snippets/OCI & Helm Registry, **Duo Agent Flows**, SHA-256 hash-chained immutable audit logs, a **100-tool MCP Hub**, and **25 typed Python SDK resources**.
->
-> **AnvilGit `v3.0.0`** là nền tảng **GitHub Mã Nguồn Mở dành cho AI Agents** (`Apache-2.0`) tự lưu trữ (self-hosted), hợp nhất đầy đủ **Git Smart HTTP thực** (`git push` / `git clone`), **Git LFS Batch API** & máy trạng thái khóa tệp (file locking FSM), quản trị **SSH Keys & chữ ký `SSHSIG`**, **Pull Requests** kèm review quorum và liên kết chéo Agent Trails / Merge Trains, trình biên dịch **`.github/workflows` Actions matrix & dry-run** song song với **`.gitlab-ci.yml` DAG**, chấm điểm **Agent Repo Cards** (`AGENTS.md` / `SKILL.md`), **Bảng xếp hạng Eval Leaderboard** (khoảng tin cậy Wilson 95% & biên Pareto), **Tìm kiếm mã ngữ nghĩa AST** (chống ReDoS), **Agent Trails** kiểm định diff bằng AST chống gian lận assertion, stacked diffs giữ nguyên `Change-Id`, hàng đợi merge suy đoán + **Merge Trains**, Issue Boards/Epics/Milestones, Wiki/Snippets/Kho OCI & Helm, **Duo Agent Flows**, nhật ký kiểm toán bất biến chuỗi băm SHA-256, **MCP Hub 100 công cụ** và **25 tài nguyên Python SDK định kiểu chặt**.
+Self-hosted Git Smart HTTP · Git LFS & Locks · Pull Requests · GitHub Actions · GitLab Merge Trains & Duo · Deterministic Agent Trails · 100-Tool MCP Hub · 25-Resource Python SDK
 
----
+<p>
+  <a href="https://github.com/Hoanganhvu123/anvilgit/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0-0F172A.svg" alt="Release v3.0.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-1D4ED8.svg" alt="License Apache-2.0" /></a>
+  <a href="docs/openapi.json"><img src="https://img.shields.io/badge/OpenAPI_3.1-1%2C405_Paths_%7C_1%2C605_Ops-059669.svg" alt="OpenAPI 3.1" /></a>
+  <a href="src/backend/base/src/anvilgit_base/api/mcp/tools.py"><img src="https://img.shields.io/badge/MCP_Hub-100_Tools-7C3AED.svg" alt="100 MCP Tools" /></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Tests-528_Passing-16A34A.svg" alt="528 Tests Passing" /></a>
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB.svg" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB.svg" alt="React 19" />
+</p>
 
-## Release Evolution / Lộ trình nâng cấp (`v1.0.0 -> v2.0.0 -> v3.0.0`)
+<p>
+  <a href="#product-tour">Screenshots</a> ·
+  <a href="#key-features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#python-sdk">Python SDK</a> ·
+  <a href="#mcp-hub">MCP Hub</a> ·
+  <a href="#tiếng-việt">Tiếng Việt</a>
+</p>
 
-| Release | Theme / Trọng tâm | ORM Tables | v1 Routers | v2 Hubs | Engines | MCP Tools | SDK Resources | UI Tabs | OpenAPI Paths / Ops |
-|---|---|---|---|---|---|---|---|---|---|
-| **`v1.0.0`** | **Agent-Native Git Forge** — Pure-Python Git Smart HTTP, Agent Trails & AST Tamper Gate, Stacked Diffs (`Change-Id`), Speculative Merge Queue & Bisect, Selective DAG CI, Packages, Mirrors, Immutable Audit Chain | `38` | `39` | `7` | `8` | `64` | `16` | `5` | `876` / `998` |
-| **`v2.0.0`** | **GitLab-Parity + Duo Flows** — Merge Trains (`refs/merge-requests/.../train-*`), `.gitlab-ci.yml` DAG Compiler (SSRF-guarded `include:`), Issue Boards (WIP caps) / Epics / Milestones (burndown), Wiki / Snippets / OCI & Helm Registry, 6-Stage Duo Agent Flow Runner | `48` | `49` | `8` | `12` | `80` | `20` | `6` | `1,154` / `1,315` |
-| **`v3.0.0`** | **Public Open-Source GitHub for AI Agents** — Pull Requests & Quorum, Stars/Forks/Releases/Discussions, **Git LFS Batch API** & Locks, SSH Keys/`SSHSIG`, **`.github/workflows` Matrix Compiler & Dry-Run**, **Agent Repo Cards** (`AGENTS.md`/`SKILL.md`), **Eval Leaderboard**, **Semantic AST Code Search**, Docker Compose + PostgreSQL + MinIO LFS + CI | **`60`** | **`61`** | **`9`** | **`18`** | **`100`** | **`25`** | **`9`** | **`1,405`** / **`1,605`** |
-
----
-
-## Verified v3.0.0 Audit Scoreboard / Bảng kiểm định độc lập v3.0.0
-
-| Dimension / Hạng mục | Verified Result / Kết quả kiểm chứng thực tế |
-|---|---|
-| **Monorepo Scale (`src/` & Repo)** | **`1,340`** dirs · **`6,495`** source files in `src/` (**`1,349`** dirs · **`6,518`** files repo-wide, excl. gitignored `reference/repos/`) |
-| **Substantive Core Depth (`check_v2_depth.py`)** | **`168`** core files (`153` Python + `15` React/TS) · **`108,746`** LOC (`94,509` effective) · `AST_ERR=0`, `CROSS_DUP=0`, `INTRA_DUP=0`, `TS_CROSS_DUP=0`, `FAILURES=0` |
-| **OpenAPI 3.1 Contract (`docs/openapi.json`)** | **`1,405`** paths · **`1,605`** operations · `info.version="3.0.0"` · `SHADOWED=0` · `PARITY=True` · `EXACT_EQUAL=True` · `DUP_OP_WARNINGS=0` |
-| **Database & Reversible Migrations** | **`60`** SQLAlchemy 2.0 ORM tables (`38` core + `10` GitLab + `12` GitHub-for-AI) · Alembic 3-step round-trip verified: **`60 -> 48 -> 38 -> 0 -> 60`** (`0003_github_ai_hub_v3`) |
-| **Real Git Smart HTTP + Git LFS Batch API** | Live `uvicorn` + `git-http-backend`: real `git clone` -> commit -> `git push` -> verify `git clone` PASS · Full Git LFS Batch `upload` -> `PUT` -> `verify` -> `download` byte-exact SHA-256 PASS · LFS Lock acquire (`201`) -> conflict (`409`) -> verify -> unlock (`200`) PASS · **`6/6`** raw/encoded traversal & bad-OID probes blocked (`400`) |
-| **Security & Hardening** | `CORSMiddleware` outermost (**`10/10`** `401`+ACAO across `GET`/`POST`/`PUT`/`PATCH`/`DELETE` for forged Bearer & `X-API-Key`) · **`110/110`** SSRF vectors blocked (`400`) across v1, v2, MCP, `.gitlab-ci.yml` & `.github/workflows` · **`8/8`** ReDoS probes blocked (`400`) on Semantic Code Search · `audit_logs` strict immutability (`PATCH`/`PUT`/`DELETE` = **`403`**) + SHA-256 tamper detection · `ruff=0` · `0` `shell=True` · `0` true High/Critical security findings |
-| **Automated Test Suites & FE↔BE Parity** | **`482/482`** `pytest` passed (backend + SDK + StepFlow + 64 bundles) · Frontend `tsc=0`, **`46/46`** `vitest` passed, `vite build=0` · **`96/96`** `anvilApi` calls verified (`MISSING=0`, `BAD_METHOD=0`, `TRAILING_SLASH=0`, `59/59` live GETs `200`, `0` `307` redirects, `0` DTO mismatches) · `0` `<aside>` · `0` external CDN |
+</div>
 
 ---
 
-## Architecture / Kiến trúc hệ thống (5-Package Monorepo)
+![AnvilGit Explore & AI Hub](docs/screenshots/01-explore-ai-hub.png)
+
+---
+
+## Why AnvilGit?
+
+Traditional Git forges treat AI coding agents like human developers clicking buttons in a browser. **AnvilGit `v3.0.0`** (`Apache-2.0`) is built from the ground up so **human teams and autonomous AI agents** (Claude Code, Codex, OpenHands, Cursor) collaborate safely on real Git repositories:
+
+- **Stop silent test tampering.** Every agent patch runs through **Deterministic Agent Trails** with an AST assertion-tamper gate that flags weakened or deleted assertions (`assert res == 108.0 → assert True`) before code ever touches your merge queue.
+- **Unify GitHub & GitLab workflows in one self-hosted forge.** Pull Requests, Stars/Forks/Releases/Discussions, `.github/workflows` matrix builds, **Git LFS Batch API** with file locks, SSH keys/`SSHSIG` verification, **and** GitLab-parity Merge Trains, Kanban Issue Boards (with WIP caps), Epics/Milestones, Wiki/Snippets/OCI & Helm Registry, and 6-stage Duo Agent Flows.
+- **Give agents first-class protocol access.** Native **100-Tool MCP Hub**, **25 typed sync/async Python SDK resources**, **1,405 OpenAPI 3.1 paths**, and real **Git Smart HTTP** (`git clone` / `git push`) out of the box.
+- **Hardened by default.** Outermost CORS enforcement, SSRF-guarded CI/webhook URLs, ReDoS-guarded Semantic AST Code Search, strict path-traversal guards on Git/LFS storage, and SHA-256 hash-chained immutable audit logs (`PATCH`/`PUT`/`DELETE` blocked with `403`).
+
+---
+
+## Product Tour
+
+All screenshots below are captured directly from a live `AnvilGit v3.0.0` instance running FastAPI (`:8930`) + React 19 Workbench (`:5173`) with seeded demo repositories.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/03-trails-diff-gate.png" alt="Agent Trails and AST Tamper Gate" />
+      <br />
+      <strong>Agent Trails &amp; AST Tamper Gate</strong><br />
+      Unified diff review, 4-axis eval rubric, edit-radius tracking, waiver workflow, and real-time assertion-tamper detection.
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/02-prs-github-actions.png" alt="Pull Requests, GitHub Actions and Community" />
+      <br />
+      <strong>Pull Requests, Actions &amp; Community</strong><br />
+      Review quorum, check badges, direct Trail &amp; Merge Train cross-links, <code>.github/workflows</code> matrix runner, Releases &amp; Discussions.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/04-lfs-ssh-registry.png" alt="Git LFS, File Locks and SSH Keys" />
+      <br />
+      <strong>Git LFS, File Locks &amp; SSH Access</strong><br />
+      Git LFS v1 pointer inspector, SHA-256 chunked storage verification, lock conflict FSM, SSH keys, and HTTPS/SSH clone switcher.
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/05-gitlab-duo.png" alt="GitLab Suite and Duo Agent Flows" />
+      <br />
+      <strong>GitLab-Parity Suite &amp; Duo Flows</strong><br />
+      Kanban Issue Boards with WIP caps, Epics &amp; Milestone burndown, <code>.gitlab-ci.yml</code> DAG linter, Merge Trains &amp; 6-stage Duo Flows.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/06-mcp-security-100.png" alt="100-Tool MCP Hub and Security Console" width="96%" />
+      <br />
+      <strong>100-Tool MCP Hub &amp; Security Console</strong><br />
+      Interactive JSON-RPC 2.0 playground for all 100 MCP tools, live SSRF URL guard probe, bidirectional mirrors, secret scan findings, HMAC webhook deliveries, and SHA-256 hash-chained audit log verifier.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/07-mobile-workbench.png" alt="Responsive Mobile Workbench" width="320" />
+      <br />
+      <strong>Responsive Mobile Workbench (390×844)</strong><br />
+      Clean single-column navigation for triaging Agent Trails, CI streams, and review queues on mobile.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Key Features
+
+### Real Git Protocol & Large File Storage
+- **Git Smart HTTP (`git clone` / `git push`)** backed by real `git-http-backend` with strict slug & traversal guards.
+- **Git LFS Batch API & Transfer Routes** (`/info/lfs/objects/batch`, chunked local or MinIO/S3-compatible storage, SHA-256 verification).
+- **LFS File Lock FSM** (`201` acquire → `409` conflict → `verify` → `unlock` / `force-unlock`) and expiry management.
+- **SSH Keys & `SSHSIG`** parser (`ssh-ed25519`, `ssh-rsa`, `ecdsa-sha2-*`), fingerprint generator, restricted `authorized_keys` command builder, revocation, and rotation.
+
+### GitHub-for-AI & GitLab-Parity Workflows
+- **Explore & AI Hub**: Trending AI repositories ranked by star velocity, Star/Fork network management, **Agent Repo Card Grader** (`AGENTS.md` / `SKILL.md` / Model Cards scored `A+`..`F`), **Eval Leaderboard** (Wilson 95% CI & Pareto frontier), and **Semantic AST Code Search** with ReDoS protection.
+- **Pull Requests & Actions**: Multi-reviewer quorum, draft/locked states, Trail & Merge Train cross-links, **`.github/workflows` matrix compiler** (`needs:` DAG, `strategy.matrix`, `if:` expression evaluator, dry-run executor), SemVer Releases with checksum manifests, and Q&A Discussions.
+- **GitLab Suite**: Kanban **Issue Boards** (WIP caps & weights), Epics & Milestones with burndown, **`.gitlab-ci.yml` DAG linter**, **Merge Trains**, Wiki/Snippets/OCI & Helm Registry, and 6-stage **Duo Agent Flows**.
+
+### Agent Governance & Security
+- **Deterministic Agent Trails**: Diff eval scoring, AST assertion-tamper detection, collateral edit-radius classification, and explicit waiver approvals.
+- **Stacked Diffs & Speculative Merge Queue**: Jujutsu-style `Change-Id` stack cascades (`MAX_STACK_DEPTH = 5`), `bors-ng` speculative batches, and automated binary bisection.
+- **Defense in Depth**: Outermost `CORSMiddleware`, Bearer & `X-API-Key` auth, **SSRF blocking** across CI includes/actions/webhooks/MCP, **ReDoS blocking** on code search, high-entropy secret scanning, and **immutable SHA-256 hash-chained audit logs**.
+
+---
+
+## Architecture
+
+AnvilGit ships as a modular **5-package monorepo** (`1,340` directories / `6,495` source files in `src/`):
 
 ```mermaid
 flowchart LR
-    UI["React 19 Editorial Workbench\n9 Top-Ribbon Tabs · Zero <aside> · Zero CDN"] -->|REST / JSON| API["FastAPI Server (:8930)\n61 v1 Routers · 9 v2 Hubs · Outermost CORS"]
-    GIT["git CLI & git-lfs Client"] -->|Smart HTTP + LFS Batch| PROTOCOL["Git Smart HTTP Bridge & Git LFS Engine\ngit-http-backend + SHA-256 Chunk Store + Lock FSM"]
-    AGENTS["AI Coding Agents\nClaude / Codex / OpenHands / Cursor"] -->|JSON-RPC / REST| MCP["Native 100-Tool MCP Hub\n/api/v2/mcp/*"]
-    SDK["Typed Python SDK\n25 Sync & Async Resources"] -->|httpx| API
-    PROTOCOL --> API
-    MCP --> ENG["18 Domain Engines\nTrail Gate · Merge Train · GHA & GitLab CI DAG\nSemantic AST Search · Agent Cards · SSH · LFS"]
+    UI["React 19 Workbench<br/>9 Top-Ribbon Views"] -->|REST / JSON| API["FastAPI Server (:8930)<br/>61 v1 Routers · 9 v2 Hubs"]
+    GIT["git CLI & git-lfs"] -->|Smart HTTP + LFS Batch| PROTO["Git Smart HTTP & LFS Bridge<br/>git-http-backend + Lock FSM"]
+    AGENTS["AI Coding Agents<br/>Claude · Codex · Cursor · OpenHands"] -->|JSON-RPC 2.0 / REST| MCP["100-Tool MCP Hub<br/>/api/v2/mcp/*"]
+    SDK["Typed Python SDK<br/>25 Sync & Async Resources"] -->|httpx| API
+    PROTO --> API
+    MCP --> ENG["18 Domain Engines<br/>Trail Gate · Merge Train · GHA & GitLab CI DAG<br/>AST Search · Agent Cards · SSH · LFS"]
     API --> ENG
-    ENG --> DB["SQLAlchemy 2.0 (60 Tables)\nSQLite / PostgreSQL 16 + Alembic 0001..0003"]
-    PROTOCOL --> STORE["Bare Git Storage & MinIO S3-Compatible LFS"]
+    ENG --> DB["SQLAlchemy 2.0 (60 Tables)<br/>SQLite / PostgreSQL 16 · Alembic 0001..0003"]
+    PROTO --> STORE["Bare Git Storage & MinIO S3-Compatible LFS"]
 ```
 
 ```text
 anvilgit/
 ├── src/
 │   ├── backend/
-│   │   ├── base/src/anvilgit_base/   # FastAPI (:8930), 60-table ORM (models.py + models_gitlab.py + models_github_ai.py),
-│   │   │                             # 3-step Alembic (0001..0003), 6 git_core engines, 8 Git LFS HTTP routes,
-│   │   │                             # 61 api/v1 routers, 9 api/v2 hubs, 100 MCP tools, 18 domain engines
+│   │   ├── base/src/anvilgit_base/   # FastAPI (:8930), 60-table ORM, Alembic 0001..0003,
+│   │   │                             # 61 v1 routers, 9 v2 hubs, 100 MCP tools, 18 engines, LFS HTTP
 │   │   └── tests/                    # Backend unit & live integration tests
-│   ├── lfx/src/anvilgit_lfx/         # Lightweight execution primitives (33 packages, 24 component categories)
-│   ├── bundles/                      # 64 curated provider & VCS/CI/AI/sandbox bundles
-│   ├── sdk/src/anvilgit_sdk/         # Sync & async typed Python SDK (25 domain resources)
-│   ├── anvilgit-stepflow/            # Deterministic DAG workflow engine & StepFlow pipelines
-│   └── frontend/                     # React 19 + TypeScript + Vite — "Forged Graphite & Signal Cobalt" Workbench
-├── docs/openapi.json                 # Canonical OpenAPI 3.1 contract (v3.0.0 · 1,405 paths / 1,605 ops)
-├── wireframe/                        # Market research, design system, IA flows & 5 standalone zero-CDN HTML screens
-├── reference/SOURCES.md              # 15 cloned OSS reference repositories (reference/repos/ strictly gitignored)
-├── Dockerfile                        # Multi-stage Node 22 + Python 3.12 production container with git-http-backend
-├── docker-compose.yml                # FastAPI (:8930) + PostgreSQL 16 + MinIO S3-compatible LFS + healthchecks
-├── .github/workflows/ci.yml          # Ruff + Alembic round-trip + Pytest + OpenAPI drift + FE build + Docker CI
-├── CONTRIBUTING.md · SECURITY.md · CODE_OF_CONDUCT.md · LICENSE (Apache-2.0)
+│   ├── lfx/src/anvilgit_lfx/         # Lightweight execution primitives (33 packages)
+│   ├── bundles/                      # 64 curated VCS, CI, AI & sandbox provider bundles
+│   ├── sdk/src/anvilgit_sdk/         # Typed sync & async Python SDK (25 resources)
+│   ├── anvilgit-stepflow/            # Deterministic DAG workflow engine
+│   └── frontend/                     # React 19 + TypeScript + Vite editorial workbench
+├── docs/
+│   ├── openapi.json                  # OpenAPI 3.1 contract (1,405 paths / 1,605 ops)
+│   └── screenshots/                  # Live UI screenshots (desktop + mobile)
+├── wireframe/                        # Research, design system, IA flows & 5 HTML mockups
+├── reference/SOURCES.md              # 15 OSS reference repos (reference/repos/ is gitignored)
+├── Dockerfile                        # Multi-stage Node 22 + Python 3.12 + git-http-backend
+├── docker-compose.yml                # FastAPI (:8930) + PostgreSQL 16 + MinIO LFS
+└── .github/workflows/ci.yml          # Lint, migrations, pytest, OpenAPI drift, FE & Docker CI
 ```
-
-### 9 Editorial Top-Ribbon Workbench Views (Anti-Clone UI)
-- **Layout**: `40px` Top Global Omni-Ribbon + Resizable Multi-Pane IDE Workbench + Collapsible Bottom Dock (`CI Stream`, `MCP Trace`, `Git Smart HTTP`, `Audit Chain`) + Right Slide-Over Trail Gate Drawer — strictly **zero `<aside>`** and **zero external CDN links**.
-1. **Explore & AI Hub** (`g e`) — Trending AI repos, Star/Fork actions, `AGENTS.md`/`SKILL.md` Agent Card Rubric Grader (`A+`..`F`), Eval Leaderboard with Pareto scatter SVG, and ReDoS-guarded Semantic AST Code Search.
-2. **Code & Memory** — Bare repo Smart HTTP clone bar, file tree, signed commits, commit-bound agent memory provenance graph, pre-receive hook simulator.
-3. **PRs & Actions** (`g r`) — GitHub-style Pull Requests with review quorum & Agent Trail / Merge Train cross-links, `.github/workflows` matrix compiler & SSRF-guarded dry-run launcher, SemVer Releases, and Q&A Discussions.
-4. **Trails** — Live unified diff viewer, AST assertion-tamper jump (`]`/`[`), edit-radius telemetry, review waivers, OWASP CSV export.
-5. **Queue & Stacks** — `MAX_STACK_DEPTH = 5` guard, Jujutsu `Change-Id` rebase cascade, `bors-ng` speculative merge batch simulator & binary bisection DAG.
-6. **LFS & SSH** (`g f`) — Git LFS v1 pointer inspector, SHA-256 object registry, File Lock FSM (`acquire`/`409`/`release`/`force-unlock`), SSH `ssh-ed25519` fingerprint manager, and HTTPS / `git@anvilgit:org/repo.git` / CLI clone switcher.
-7. **CI & Registry** — Selective DAG CI (`stack-fast` vs `merge-queue`), runner fleet headroom, PyPI / npm / OCI package registry.
-8. **GitLab & Duo** (`g l`) — Kanban Issue Boards with WIP caps, Epics rollup & Milestone burndown SVG, `.gitlab-ci.yml` DAG linter, Merge Trains, Wiki/Snippets/OCI & Helm Registry, and 6-stage Duo Agent Flow runner.
-9. **MCP & Security** — Interactive 100-tool MCP playground, SSRF vector tester, mirrors & branch protections, secret scan probe, and SHA-256 audit chain verifier.
 
 ---
 
-## Quickstart / Khởi chạy nhanh
+## Quickstart
 
-### Option A: Docker Compose (Recommended Production Stack — FastAPI `:8930` + PostgreSQL 16 + MinIO LFS)
+### 1. Docker Compose (Recommended — FastAPI + PostgreSQL 16 + MinIO LFS)
+
 ```bash
-# Clone and launch AnvilGit v3.0.0 with PostgreSQL 16 & MinIO S3-compatible LFS
 git clone https://github.com/Hoanganhvu123/anvilgit.git
 cd anvilgit
 cp .env.example .env
-# Edit .env to set a strong ANVILGIT_JWT_SECRET and DB/MinIO credentials
+# Update ANVILGIT_JWT_SECRET and DB/MinIO credentials in .env
+
 docker compose up -d --build
 
-# Verify health, OpenAPI & MinIO console
+# Verify services
 curl http://127.0.0.1:8930/health
-# API & Swagger: http://127.0.0.1:8930/docs
-# MinIO Console: http://127.0.0.1:9001
 ```
 
-### Option B: Local Python & Node Development / Chạy trực tiếp trên máy cục bộ
+- **Workbench & API**: `http://127.0.0.1:8930`
+- **Swagger / OpenAPI Docs**: `http://127.0.0.1:8930/docs`
+- **MinIO LFS Console**: `http://127.0.0.1:9001`
+
+### 2. Local Development (Python 3.12+ & Node 20+)
+
 ```bash
-# 1. Backend API + Real Git Smart HTTP + Git LFS (:8930)
+# Terminal 1 — Backend API + Git Smart HTTP + Git LFS (:8930)
 uv sync --all-packages
 alembic -c alembic.ini upgrade head
 ANVILGIT_SEED_ON_STARTUP=true uvicorn anvilgit_base.main:app --host 127.0.0.1 --port 8930 --reload
 
-# 2. Frontend React 19 Workbench (:5173 -> proxies /api, /git, /health to :8930)
+# Terminal 2 — React 19 Workbench (:5173 proxies /api, /git, /health to :8930)
 cd src/frontend
 npm install
 npm run dev
 ```
 
-### Option C: Typed Python SDK (25 Sync & Async Resources)
+### 3. Real `git` & `git-lfs` Usage
+
+```bash
+# Standard Smart HTTP clone & push
+git clone http://127.0.0.1:8930/git/anvil-labs/anvil-core.git
+cd anvil-core
+
+# Git LFS batch endpoint (auto-negotiated via /info/lfs)
+git lfs track "*.safetensors"
+git add .gitattributes && git commit -m "chore: track weights with LFS"
+git push origin main
+```
+
+---
+
+## Python SDK
+
+AnvilGit ships a typed **sync and async Python SDK** with **25 domain resources**:
+
 ```python
 from anvilgit_sdk import AnvilGitClient
 
 with AnvilGitClient(base_url="http://127.0.0.1:8930") as client:
+    # List open Pull Requests
     prs = client.pull_requests.list()
-    grade = client.eval_hub.grade_agent_card(agents_md="# AGENTS.md\n## Architecture\n## Testing\n")
-    lfs_ptr = client.lfs.build_pointer(oid="a" * 64, size_bytes=4096)
-    dag = client.github_actions.lint(raw_yaml="name: CI\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: pytest\n")
+
+    # Grade AGENTS.md / SKILL.md readiness
+    grade = client.eval_hub.grade_agent_card(
+        agents_md="# AGENTS.md\n## Architecture\n## Testing\n"
+    )
+
+    # Generate a Git LFS v1 pointer
+    pointer = client.lfs.build_pointer(oid="a" * 64, size_bytes=4096)
+
+    # Lint & validate a .github/workflows YAML file (with SSRF guard)
+    dag = client.github_actions.lint(
+        raw_yaml="name: CI\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: pytest\n"
+    )
 ```
 
-### Run All Verification Suites / Chạy toàn bộ bộ kiểm thử
+---
+
+## MCP Hub
+
+Connect any MCP-compatible AI coding agent to AnvilGit's **100-tool native MCP Hub** (`/api/v2/mcp/*`) covering Git, Pull Requests, Trails, Stacked Diffs, Merge Trains, GitHub Actions, GitLab CI, LFS, SSH Keys, Agent Cards, Eval Leaderboard, Mirrors, and Security Audits:
+
+```json
+{
+  "mcpServers": {
+    "anvilgit": {
+      "url": "http://127.0.0.1:8930/api/v2/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ANVILGIT_API_KEY"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Platform Capabilities & Evolution
+
+| Release | Focus | ORM Tables | v1 Routers | v2 Hubs | Domain Engines | MCP Tools | SDK Resources | UI Views | OpenAPI Paths / Ops |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`v1.0.0`** | Agent-Native Git Forge & Trails | 38 | 39 | 7 | 8 | 64 | 16 | 5 | 876 / 998 |
+| **`v2.0.0`** | GitLab-Parity Suite & Duo Flows | 48 | 49 | 8 | 12 | 80 | 20 | 6 | 1,154 / 1,315 |
+| **`v3.0.0`** | **Open-Source GitHub for AI Agents** | **60** | **61** | **9** | **18** | **100** | **25** | **9** | **1,405 / 1,605** |
+
+### Running Tests
+
 ```bash
-# Static Lint (ruff=0)
+# Python lint
 ruff check --no-cache --target-version py311 --select E,F,I,W --ignore E501 src
 
-# Full Backend + SDK + StepFlow + 64 Bundles (482 tests)
+# Backend, SDK, StepFlow & Bundle tests (482 passing)
 pytest -p no:cacheprovider --import-mode=importlib src/backend/tests src/sdk/tests src/anvilgit-stepflow/tests src/bundles
 
-# Frontend Typecheck, Vitest (46 tests), and Production Build
+# Frontend typecheck, unit tests (46 passing) & production build
 cd src/frontend && npx tsc --noEmit && npx vitest run && npm run build
 ```
 
 ---
 
-## Open-Source Reference Provenance / Nguồn tham khảo mã nguồn mở
+## Tiếng Việt
 
-Architectural patterns and protocols were studied from **15 real open-source repositories** discovered via [opensourcealternatives.to](https://www.opensourcealternatives.to/) and cataloged with commit SHAs and licenses in [reference/SOURCES.md](reference/SOURCES.md): `dulwich`, `gitea`, `forgejo`, `onedev`, `gogs`, `jj`, `gitbutler`, `woodpecker`, `soft-serve`, `heartwood`, `git-town`, `bors-ng`, `gitlabhq`, `git-lfs`, and `act`. Cloned reference trees under `reference/repos/` are strictly gitignored and never shipped in this repository.
+**AnvilGit `v3.0.0`** là nền tảng **GitHub & GitLab mã nguồn mở dành riêng cho AI Coding Agents** (`Apache-2.0`), tự lưu trữ hoàn toàn (self-hosted):
 
-## Contributing, Security & License / Đóng góp, Bảo mật & Giấy phép
+- **Giao thức Git & LFS thực tế**: `git clone` / `git push` qua **Git Smart HTTP** (`git-http-backend`), **Git LFS Batch API** (lưu trữ phân mảnh cục bộ hoặc MinIO S3-compatible), **khóa tệp LFS FSM** và quản lý **SSH Keys / `SSHSIG`**.
+- **Đầy đủ nghiệp vụ GitHub + GitLab**: **Explore & AI Hub** (chấm điểm `AGENTS.md`/`SKILL.md`, Eval Leaderboard, tìm kiếm mã ngữ nghĩa AST chống ReDoS), **Pull Requests** liên kết trực tiếp Agent Trails & Merge Trains, trình biên dịch **`.github/workflows` matrix & dry-run**, **Releases**, **Discussions**, **Issue Boards (WIP cap) / Epics / Milestones**, **`.gitlab-ci.yml` DAG**, **Wiki / Snippets / OCI & Helm Registry**, và **Duo Agent Flows 6 giai đoạn**.
+- **Kiểm soát an toàn cho AI Agent**: **Agent Trails** kiểm định AST phát hiện hành vi làm yếu assertion test, **Stacked Diffs** giữ nguyên `Change-Id`, hàng đợi merge suy đoán kèm bisection, chặn **SSRF / ReDoS / path traversal**, nhật ký kiểm toán bất biến chuỗi băm **SHA-256** (`PATCH/PUT/DELETE` trả về `403`).
+- **Sẵn sàng tích hợp**: **MCP Hub 100 công cụ**, **Python SDK 25 tài nguyên** (sync & async), **OpenAPI 3.1 (`1,405` paths / `1,605` ops)**, **`528` tests pass** (`482` pytest + `46` Vitest) và `docker-compose.yml` khởi chạy 1 lệnh.
 
-- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-- **Security**: See [SECURITY.md](SECURITY.md) for vulnerability reporting and security guarantees.
-- **License**: Licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
+---
+
+## Open-Source Reference Provenance
+
+Architectural patterns and protocols were studied from **15 open-source repositories** discovered via [opensourcealternatives.to](https://www.opensourcealternatives.to/) and cataloged with licenses and commit SHAs in [reference/SOURCES.md](reference/SOURCES.md): `dulwich`, `gitea`, `forgejo`, `onedev`, `gogs`, `jj`, `gitbutler`, `woodpecker`, `soft-serve`, `heartwood`, `git-town`, `bors-ng`, `gitlabhq`, `git-lfs`, and `act`. Reference clones in `reference/repos/` are gitignored and never redistributed.
+
+## Contributing, Security & License
+
+- **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- **Security Policy**: [SECURITY.md](SECURITY.md)
+- **License**: [Apache License 2.0](LICENSE)
